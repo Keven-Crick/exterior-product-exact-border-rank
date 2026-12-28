@@ -1,0 +1,253 @@
+{
+ "about": "The Lean package of the reference runs is a tar archive with the SHA-256 below. Relative to that archive, 37 comment lines across three proof modules (WedgeRank.lean, WedgeRank/ExactBorderUB.lean, WedgeRank/KoszulBorderLB.lean) were edited under 'edited', and Audit.lean received one '#print axioms WedgeRank.finSum_zero' line plus its header comment update (168 -> 169) under 'audit_additions', with zero changes to any statement, definition, proof, or option. verify_all.py undoes both sets of edits and writes the archive again; the result has to have this SHA-256. The compiled declarations were also compared, see lean_verification_receipt.json.",
+ "archive": {
+  "sha256": "a8e9739f7182e8612d80145f1384690f53303da492ea00e66589b1c87e6ee4a6",
+  "format": "ustar, files in this order, mode 664, owner and group 0, time 0",
+  "order": [
+   "lean-toolchain",
+   "lake-manifest.json",
+   "lakefile.toml",
+   "WedgeRank.lean",
+   "Audit.lean",
+   "WedgeRank/Field.lean",
+   "WedgeRank/LinAlg.lean",
+   "WedgeRank/ExactRank.lean",
+   "WedgeRank/KoszulBorderLB.lean",
+   "WedgeRank/ExactBorderUB.lean"
+  ]
+ },
+ "unchanged": {
+  "WedgeRank/ExactRank.lean": "33c75cf01a7cad39bbd4fe83365f057df69dccecd7995b82291dd945b7ea3b06",
+  "WedgeRank/Field.lean": "470b076ac6caddf35beb200de265a1b351d0ef0bb667f9782a7eeac18dbef7af",
+  "WedgeRank/LinAlg.lean": "79f2e4578dd26a061c3ac66d1d7f0e4331ae56351ab77cb653b1e133c929d4e3",
+  "lake-manifest.json": "2d511a847e63481247b14d6088ea2a8e87a86a25a02c693f728103ca4c2bd4b5",
+  "lakefile.toml": "875e468fd9465c3b17545927efc777aa30d8012fe5a5e334dfe2e33ab4d198c1",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "edited": {
+  "WedgeRank.lean": {
+   "why": "The list of the main results: the labels of Theorems 2 and 3 now name the earlier results of Wu and Gondi and say for which n they are new, with the date of the search; the value 4 in characteristic 2 is mentioned; floor is written out.",
+   "sha256_before": "993a49adfd7a0ebb1f64c093171da212f16d36872cd2c3c6dfd0cfb9f0084a96",
+   "sha256_now": "46087e1ed0889ebd4b94e6c1c62c35847171d12fb736fcdf22d192855f72ff1f",
+   "sha256_without_comments": "fe599d6857309a53803b9a16c1de43b47fafdb879e8b505c0251a5b470fc3dab",
+   "lines": [
+    {
+     "line": 13,
+     "before": "1. **Theorem 1 (`wedge_exact_rank_all_fields`, Formalization):**",
+     "now": "1. **Theorem 1 (`wedge_exact_rank_all_fields`; Formalization).** Over every field `F` and for every"
+    },
+    {
+     "line": 14,
+     "before": "   Over EVERY field `F` of arbitrary characteristic (finite or infinite) and EVERY `n ≥ 2`,",
+     "now": "   `n ≥ 2`, `R_F(wedge_n) = C(n, 2) + n - 1`. Proved before by Liu (hexagon:2611.01113v1, Thm 6.1) and"
+    },
+    {
+     "line": 15,
+     "before": "   `R_F(wedge_n) = C(n, 2) + n - 1` (machine-checking Liu 2026 Thm 6.1 / Arab 2026b Thm 2;",
+     "now": "   Arab (doi:10.5281/zenodo.24876544, Thm 2), after Ye–Lim, Krishna–Makam and Fawzi et al."
+    },
+    {
+     "line": 16,
+     "before": "   citing Ye–Lim 2016 §15, Krishna–Makam 2018 Thm 1.3, Fawzi et al. 2022 Fig. 4).",
+     "now": "2. **Theorem 2a (`koszul_border_lb_all_n`; Rediscovery + Extension).** If `char F ≠ 2` and `n ≥ 2`, then"
+    },
+    {
+     "line": 17,
+     "before": "2. **Theorem 2 (`koszul_border_lb_all_n` & `koszul_wedge_char2_kernel_iff`, Original Discovery):**",
+     "now": "   `R_bar_F(wedge_n) ≥ ⌈n² / 2⌉`, by `C_n K_n = 2 I_N` for the Koszul flattening `K_n` and a kernel theorem"
+    },
+    {
+     "line": 18,
+     "before": "   Over EVERY field `F` with `char F ≠ 2` and EVERY `n ≥ 2`, `R_bar_F(wedge_n) ≥ ⌈n² / 2⌉`",
+     "now": "   over `F[[t]]`. Over `ℂ` this is in Wu (arXiv:2405.05895v1, Cor. 1) and Gondi (arXiv:2508.17845v2, Rem. 6.1.2)."
+    },
+    {
+     "line": 19,
+     "before": "   via the explicit block-diagonal (`1 × 1` + `3 × 3`) left inverse `C_n K_n = 2 I_N` of the",
+     "now": "   **Theorem 2b (`koszul_wedge_char2_kernel_iff`; Original Discovery).** If `char F = 2`, then `ker K_n` is"
+    },
+    {
+     "line": 20,
+     "before": "   signed-Hodge `p = n - 2` Mode-A Koszul flattening `K_n` and the DVR right-kernel theorem",
+     "now": "   the space of all vectors that are `0` at repeated indices and constant on each of the `C(n, 3)` triple"
+    },
+    {
+     "line": 21,
+     "before": "   over `F[[t]]`. In `char F = 2`, `ker K_n` is completely characterized as the `C(n, 3)`-",
+     "now": "   blocks. (For `n = 3`, Krishna–Makam 2021, §3.2, found that the rank drops from `9` to `8`.)"
+    },
+    {
+     "line": 22,
+     "before": "   dimensional triple-constant subspace (exact rank `n · C(n, 2) - C(n, 3)`).",
+     "now": "3. **Theorem 3 (`ExactBorderUB.wedge_exact_border_rank_all_n`; Original Discovery for `n ≥ 6`, Rediscovery +"
+    },
+    {
+     "line": 23,
+     "before": "3. **Theorem 3 (`ExactBorderUB.wedge_exact_border_rank_all_n`, Original Discovery):**",
+     "now": "   Extension for `n = 3, 4, 5`, known over `ℂ` from Wu, Props. 5–6 and Cor. 2).** If `char F ≠ 2` and `n ≥ 2`,"
+    },
+    {
+     "line": 24,
+     "before": "   Over EVERY field `F` with `char F ≠ 2` and EVERY `n ≥ 2`, the exact algebraic border rank is",
+     "now": "   then `R_bar_F(wedge_n) = ⌈n² / 2⌉ = ⌊(n² + 1) / 2⌋`, by an explicit monomial degeneration over `ℤ[1/2][t]` of"
+    },
+    {
+     "line": 25,
+     "before": "   `R_bar_F(wedge_n) = ⌈n² / 2⌉ = (n * n + 1) / 2`, witnessed by an explicit closed-form",
+     "now": "   degree `2⌊n / 2⌋`. If `char F = 2`, the value for `n = 3` is `4`, not `5` (doi:10.5281/zenodo.25594955)."
+    },
+    {
+     "line": 26,
+     "before": "   `ℤ[1/2][t]` monomial degeneration of linear degree `D = 2 * (n / 2)` (denominators divide `2`).",
+     "now": "4. **Theorem 4 (`ExactBorderUB.wedge_rank_border_separation_all_n`; Original Discovery).** If `char F ≠ 2` and"
+    },
+    {
+     "line": 27,
+     "before": "4. **Theorem 4 (`ExactBorderUB.wedge_rank_border_separation_all_n`, Original Discovery):**",
+     "now": "   `n ≥ 2`, then `R_F(wedge_n) - R_bar_F(wedge_n) = ⌊n / 2⌋ - 1`. For 2b, 3 (`n ≥ 6`) and 4 a search dated"
+    },
+    {
+     "line": 28,
+     "before": "   Over EVERY field `F` with `char F ≠ 2` and EVERY `n ≥ 2`,",
+     "now": "   2026-12-28 found no counterpart; MathSciNet, zbMATH and paywalled archives were not searched exhaustively."
+    },
+    {
+     "line": 29,
+     "before": "   `R_F(wedge_n) - R_bar_F(wedge_n) = ⌊n / 2⌋ - 1` (strict linear `Θ(n)` separation for all `n ≥ 4`).",
+     "now": "   In Lean, `/` on `Nat` rounds down, so `(n * n + 1) / 2 = ⌈n² / 2⌉`."
+    }
+   ]
+  },
+  "WedgeRank/ExactBorderUB.lean": {
+   "why": "Floor is written out in four places. Two working notes became plain remarks with the same content.",
+   "sha256_before": "612d947d0cf3e634ca7dd39a62a5108db35f81fc37397aea49a26c91f53b2107",
+   "sha256_now": "621ce7d0b1e3a592f82684b53b05b30bd57ab42077076a7d0b858dcade5befa2",
+   "sha256_without_comments": "d2b150df1d4b002f2c8883dab07e616ba5d776162ddb832a51db901268256e63",
+   "lines": [
+    {
+     "line": 7,
+     "before": "degeneration of rank `r = ⌈n² / 2⌉ = (n * n + 1) / 2` for the canonical exterior product",
+     "now": "degeneration of rank `r = ⌈n² / 2⌉ = ⌊(n² + 1) / 2⌋` for the canonical exterior product"
+    },
+    {
+     "line": 16,
+     "before": "   `R_bar_F(wedge_n) = ⌈n² / 2⌉ = (n * n + 1) / 2`.",
+     "now": "   `R_bar_F(wedge_n) = ⌈n² / 2⌉ = ⌊(n² + 1) / 2⌋`."
+    },
+    {
+     "line": 340,
+     "before": "-- LOOK HOW UNBELIEVABLY SIMPLE THOSE FOUR VECTORS ARE!!",
+     "now": "-- The definitions below use the simplified vectors on the right. They follow from the values of"
+    },
+    {
+     "line": 341,
+     "before": "-- Wait: double check those 4 simplified expressions!",
+     "now": "-- L_r, R_r, L_s and R_s by direct computation in the two cases:"
+    },
+    {
+     "line": 724,
+     "before": "Notice the ONLY difference from `r = 0` is replacing `ex0 → ex0 + wrx` and `ey0 → ey0 + wry`!!",
+     "now": "This is the identity for `r = 0` (`matched_B_alg_r0`) with `ex0` and `ey0` replaced by"
+    },
+    {
+     "line": 725,
+     "before": "WAIT A SECOND — CHECK THAT!!",
+     "now": "`ex0' = ex0 + wrx` and `ey0' = ey0 + wry`: every factor for `r ≥ 1` arises from the one for"
+    },
+    {
+     "line": 726,
+     "before": "Set `ex0' = ex0 + wrx`, `ey0' = ey0 + wry` in `matched_B_alg_r0`!!",
+     "now": "`r = 0` by this substitution."
+    },
+    {
+     "line": 727,
+     "before": "* `ex0' + exs + wrx + h wsx = ex0 + exs + 2 wrx + h wsx`  — EXACTLY `pPlusA` for `r ≥ 1`!!",
+     "now": "* `ex0' + exs + wrx + h wsx = ex0 + exs + 2 wrx + h wsx` is `pPlusA` for `r ≥ 1`;"
+    },
+    {
+     "line": 728,
+     "before": "* `-ey0' + eys + h wsy = -ey0 + eys - wry + h wsy`        — EXACTLY `pPlusB` for `r ≥ 1`!!",
+     "now": "* `-ey0' + eys + h wsy = -ey0 + eys - wry + h wsy` is `pPlusB` for `r ≥ 1`;"
+    },
+    {
+     "line": 729,
+     "before": "* `-ex0' + exs + h wsx = -ex0 + exs - wrx + h wsx`        — EXACTLY `pMinusA` for `r ≥ 1`!!",
+     "now": "* `-ex0' + exs + h wsx = -ex0 + exs - wrx + h wsx` is `pMinusA` for `r ≥ 1`;"
+    },
+    {
+     "line": 730,
+     "before": "* `ey0' + eys - wry + h wsy = ey0 + eys + h wsy`          — EXACTLY `pMinusB` for `r ≥ 1`!!",
+     "now": "* `ey0' + eys - wry + h wsy = ey0 + eys + h wsy` is `pMinusB` for `r ≥ 1`;"
+    },
+    {
+     "line": 731,
+     "before": "* `ex0' * ey0' = (ex0 + wrx) * (ey0 + wry)`                — EXACTLY `T_{r, 0}` for `r ≥ 1`!!",
+     "now": "* `ex0' * ey0' = (ex0 + wrx) * (ey0 + wry)` is `T_{r, 0}` for `r ≥ 1`;"
+    },
+    {
+     "line": 732,
+     "before": "* `(ex0' + wrx) * (ey0' - wry) = (ex0 + 2 wrx) * ey0`     — EXACTLY `T_{r, 1+r}` for `r ≥ 1`!!",
+     "now": "* `(ex0' + wrx) * (ey0' - wry) = (ex0 + 2 wrx) * ey0` is `T_{r, 1+r}` for `r ≥ 1`;"
+    },
+    {
+     "line": 733,
+     "before": "* `T_{s, 0}` and `T_{s, 1+r}` do NOT depend on `ex0, ey0`!",
+     "now": "* `T_{s, 0}` and `T_{s, 1+r}` do not depend on `ex0` and `ey0`."
+    },
+    {
+     "line": 734,
+     "before": "SO `matched_B_alg_rpos` IS A **3-LINE COROLLARY** OF `matched_B_alg_r0`!! -/",
+     "now": "So `matched_B_alg_rpos` is a corollary of `matched_B_alg_r0`. -/"
+    },
+    {
+     "line": 1454,
+     "before": "`wedge_n` satisfies `R_bar_F(wedge_n) ≤ ⌈n² / 2⌉ = (n * n + 1) / 2` (witnessed by an",
+     "now": "`wedge_n` satisfies `R_bar_F(wedge_n) ≤ ⌈n² / 2⌉ = ⌊(n² + 1) / 2⌋` (witnessed by an"
+    },
+    {
+     "line": 1471,
+     "before": "the canonical exterior product `wedge_n : F^n × F^n → Λ²(F^n)` is `⌈n² / 2⌉ = (n * n + 1) / 2`. -/",
+     "now": "the canonical exterior product `wedge_n : F^n × F^n → Λ²(F^n)` is `⌈n² / 2⌉ = ⌊(n² + 1) / 2⌋`. -/"
+    }
+   ]
+  },
+  "WedgeRank/KoszulBorderLB.lean": {
+   "why": "Floor is written out.",
+   "sha256_before": "3b59ee1d4a99de430330d45c3d0d5319e49e0f59ff1850ab8fc374ad64de3e1f",
+   "sha256_now": "a729b625d3de86423bd72b5f22b683782ec49abcd6f876f04d1975ef73ce03d6",
+   "sha256_without_comments": "a8f525cfda458f834b4e74e8c2e9793e413353e6ec22553ba56fee998c624d93",
+   "lines": [
+    {
+     "line": 6,
+     "before": "      R_bar_F(wedge_n) ≥ ⌈n² / 2⌉ = (n² + 1) / 2.",
+     "now": "      R_bar_F(wedge_n) ≥ ⌈n² / 2⌉ = ⌊(n² + 1) / 2⌋."
+    },
+    {
+     "line": 9,
+     "before": "  right-kernel theorem over F[[t]]. Also proves the exact characteristic-2",
+     "now": "  right-kernel theorem over F[[t]]. Also proves the exact coordinatewise"
+    },
+    {
+     "line": 10,
+     "before": "  Koszul flattening rank n(n - 1)(n + 1) / 3 and its C(n, 3)-dim kernel.",
+     "now": "  char-2 kernel characterization of K_n (dim ker = C(n, 3) follows on paper)."
+    }
+   ]
+  }
+ },
+ "audit_additions": {
+  "Audit.lean": {
+   "purpose": "Add #print axioms WedgeRank.finSum_zero (omitted from the reference Audit.lean because of its leading @[simp] attribute) and update the header comment from 168 to 169; zero proof modules changed.",
+   "sha256_before": "7bac7e999abc906bf36a781990d6b29375a55ce39a1317f81d57abe5bd0abf0f",
+   "sha256_now": "7ca900f44cfccd0c41e5e02b93838566e48b48d510cdd4c08953781cceec44f4",
+   "comment_line": {
+    "line": 4,
+    "before": "# 100% Axiom Audit for `WedgeRank` (168 public theorems across 6 modules)",
+    "now": "# 100% Axiom Audit for `WedgeRank` (169 public theorems across 6 modules)"
+   },
+   "added_print_axioms": [
+    "#print axioms WedgeRank.finSum_zero"
+   ]
+  }
+ }
+}

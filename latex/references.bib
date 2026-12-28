@@ -1,0 +1,740 @@
+% Verified Bibliography for:
+% "Exact Border Rank of the Exterior Product Tensor \wedge_n Over Every Field of
+%  Characteristic != 2: \underline{R}_F(\wedge_n) = \lceil n^2 / 2 \rceil,
+%  Characteristic-2 Koszul Kernel, and Linear Rank Separation"
+% 60 entries — live-verified on 2026-12-28 against Crossref, arXiv primary
+% LaTeX/PDF sources, Zenodo (Version and Concept DOIs on every Zenodo record),
+% Hexagon, and Theory of Computing.
+
+% =============================================================================
+% Section A: Direct Prior Art on Exterior Product / Skew-Symmetric Tensor Rank
+%            and Border Rank (10 entries)
+% =============================================================================
+
+@misc{Wu2024,
+  author        = {Wu, Derek},
+  title         = {Border rank bounds for {$GL(V)$}-invariant tensors arising from matrices of constant rank},
+  howpublished  = {arXiv preprint \texttt{arXiv:2405.05895v1}},
+  year          = {2024},
+  month         = may,
+  eprint        = {2405.05895},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG},
+  version       = {v1},
+  url           = {https://arxiv.org/abs/2405.05895v1},
+  note          = {9 May 2024; \S5 proves $\underline{R}_{\mathbb{C}}(T_k) \ge \lceil k^2/2 \rceil$ (Cor.~1), $\underline{R}_{\mathbb{C}}(T_3)=5$ (Prop.~5), $\underline{R}_{\mathbb{C}}(T_4)=8$ (Prop.~6 and Austin Conner's explicit $\mathbb{Z}[1/4]$ degree-3 degeneration in \S5.2), $\underline{R}_{\mathbb{C}}(T_k) \le \binom{k+1}{2}-2$ (Thm.~5), and $\underline{R}_{\mathbb{C}}(T_5)=13$ (Cor.~2), leaving $k \ge 6$ open}
+}
+
+@misc{Gondi2025,
+  author        = {Gondi, Suhas Vadan},
+  title         = {Border rank lower bounds for families of {$GL(V)$}-invariant tensors},
+  howpublished  = {arXiv preprint \texttt{arXiv:2508.17845v2}},
+  year          = {2025},
+  month         = aug,
+  eprint        = {2508.17845},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG},
+  version       = {v2},
+  url           = {https://arxiv.org/abs/2508.17845v2},
+  note          = {Submitted 25 Aug 2025; revised 22 Sep 2026; Remark~6.1.2, Eq.~(6.1.3) proves $\underline{R}_{\mathbb{C}}(T_{(1^r),(1^{r+1})}) \ge \binom{n}{r+1}\frac{n}{n-r}$ over $\mathbb{C}$ for $r < n - 1$ via equivariant pure free resolutions, specializing at $r = 1$ (for $n \ge 3$) to $\underline{R}_{\mathbb{C}}(\wedge_n) \ge \lceil n^2/2 \rceil$}
+}
+
+@article{YeLim2018,
+  author        = {Ye, Ke and Lim, Lek-Heng},
+  title         = {Fast Structured Matrix Computations: Tensor Rank and {Cohn}--{Umans} Method},
+  journal       = {Foundations of Computational Mathematics},
+  year          = {2018},
+  volume        = {18},
+  number        = {1},
+  pages         = {45--95},
+  doi           = {10.1007/s10208-016-9332-x},
+  eprint        = {1601.00292},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NA},
+  note          = {arXiv:1601.00292v2; \S15 treats skew-symmetric matrix--vector multiplication (Thm.~11, Prop.~12, Thm.~12 in published version; numbered Thm.~15.1, Prop.~15.2, Thm.~15.3 in arXiv~v2)}
+}
+
+@article{KrishnaMakam2021,
+  author        = {Krishna, Siddharth and Makam, Visu},
+  title         = {On the tensor rank of the {$3 \times 3$} permanent and determinant},
+  journal       = {The Electronic Journal of Linear Algebra},
+  year          = {2021},
+  volume        = {37},
+  pages         = {425--433},
+  doi           = {10.13001/ela.2021.5107},
+  eprint        = {1801.00496},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  note          = {arXiv:1801.00496v1; Thm.~1.3 proves $R_K(\det_3)=5$ over every field $K$; \S3.1 (Prop.~3.5; numbered \S3.2 in arXiv~v1) notes the char-2 rank drop of the full $9 \times 9$ Koszul flattening ($9 \to 8$, where the $3 \times 3$ block drops $3 \to 2$) and poses Problem~3.7 (Problem~3.5 in arXiv~v1)}
+}
+
+@article{DerksenMakam2019,
+  author        = {Derksen, Harm and Makam, Visu},
+  title         = {Explicit tensors of border rank at least {$2d - 2$} in {$K^d \otimes K^d \otimes K^d$} in arbitrary characteristic},
+  journal       = {Linear and Multilinear Algebra},
+  year          = {2019},
+  volume        = {67},
+  number        = {10},
+  pages         = {2104--2116},
+  doi           = {10.1080/03081087.2018.1484419},
+  eprint        = {1709.06131},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.RA},
+  note          = {arXiv:1709.06131v1; Lemma~1.11 and Cor.~1.12 prove $R_K(\det_3) = \underline{R}_K(\det_3) = 5$ across every $\operatorname{char} K \ne 2$ from the $1 \times 1$ and $3 \times 3$ block structure of the $9 \times 9$ flattening and note the char-2 rank drop by~$1$; Lemma~1.13 proves $\underline{R}_K(\operatorname{perm}_3) \ge 4$}
+}
+
+@article{FawziEtAl2022,
+  author        = {Fawzi, Alhussein and Balog, Matej and Huang, Aja and Hubert, Thomas and Romera-Paredes, Bernardino and Barekatain, Mohammadamin and Novikov, Alexander and Ruiz, Francisco J. R. and Schrittwieser, Julian and Swirszcz, Grzegorz and Silver, David and Hassabis, Demis and Kohli, Pushmeet},
+  title         = {Discovering faster matrix multiplication algorithms with reinforcement learning},
+  journal       = {Nature},
+  year          = {2022},
+  volume        = {610},
+  number        = {7930},
+  pages         = {47--53},
+  doi           = {10.1038/s41586-022-05172-4},
+  note          = {Fig.~4 exhibits a $\binom{n}{2} + n - 1$ bilinear algorithm for $n \times n$ skew-symmetric matrix--vector multiplication}
+}
+
+@misc{Liu2026PermanentRank,
+  author        = {Liu, Yilin},
+  title         = {The tensor rank of the permanent},
+  howpublished  = {Hexagon preprint \texttt{hexagon:2611.01113v1}},
+  year          = {2026},
+  month         = nov,
+  url           = {https://hexagonmath.org/2611.01113v1},
+  note          = {26 Nov 2026; \S6 Theorem~6.1 proves $R_F(\wedge_n) = \binom{n}{2} + n - 1$ over every field $F$ for all $n \ge 2$}
+}
+
+@misc{Liu2026FiveRowPermanent,
+  author        = {Liu, Yilin},
+  title         = {The border rank of the five-row permanent},
+  howpublished  = {Hexagon preprint \texttt{hexagon:2611.01116v1}},
+  year          = {2026},
+  month         = nov,
+  url           = {https://hexagonmath.org/2611.01116v1},
+  note          = {26 Nov 2026; treats $\underline{R}_F(\mathrm{per}_5)=16$ in characteristics $0$ and $2$}
+}
+
+@misc{Arab2026Clifford,
+  author        = {Arab, Mohammad},
+  title         = {Bilinear Rank of Vector {Clifford} Products over Rings and Fields},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  version       = {1.0.0},
+  doi           = {10.5281/zenodo.24876544},
+  url           = {https://doi.org/10.5281/zenodo.24876544},
+  note          = {Version DOI: 10.5281/zenodo.24876544 (v1.0.0, 6 Dec 2026); Concept DOI: 10.5281/zenodo.24876543; Theorem~2 proves all-$n$ ordinary bilinear rank bounds projecting to $\wedge_n$}
+}
+
+@misc{Pullagurla2026Char2Det3,
+  author        = {Pullagurla, Aditya Reddy},
+  title         = {Over every field of characteristic two, the weighted symmetric rank of an order-three symmetric tensor can exceed its rank by any amount},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  version       = {v1},
+  doi           = {10.5281/zenodo.25594955},
+  url           = {https://doi.org/10.5281/zenodo.25594955},
+  note          = {Version DOI: 10.5281/zenodo.25594955 (v1, 24 Dec 2026); Concept DOI: 10.5281/zenodo.25594954; Prop.~1.4 proves $\underline{R}_F(\det_3^{\oplus k}) = 4k$ over algebraically closed characteristic-$2$ fields, and its four-cube identity together with the Koszul flattening bound gives $\underline{R}_F(\wedge_3) = 4 < 5$ over arbitrary characteristic-$2$ fields}
+}
+
+% =============================================================================
+% Section B: Representation Theory, Constant-Rank Matrix Spaces & Resolutions
+%            (8 entries)
+% =============================================================================
+
+@article{LandsbergManivel2025,
+  author        = {Landsberg, J. M. and Manivel, Laurent},
+  title         = {Equivariant spaces of matrices of constant rank},
+  journal       = {Pure and Applied Mathematics Quarterly},
+  year          = {2025},
+  volume        = {21},
+  number        = {3},
+  pages         = {1209--1244},
+  doi           = {10.4310/pamq.250116020821},
+  eprint        = {2212.04228},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG}
+}
+
+@article{SamWeyman2011,
+  author        = {Sam, Steven V. and Weyman, Jerzy},
+  title         = {{Pieri} resolutions for classical groups},
+  journal       = {Journal of Algebra},
+  year          = {2011},
+  volume        = {329},
+  number        = {1},
+  pages         = {222--259},
+  doi           = {10.1016/j.jalgebra.2010.03.008}
+}
+
+@article{EisenbudFloystadWeyman2011,
+  author        = {Eisenbud, David and Fl{\o}ystad, Gunnar and Weyman, Jerzy},
+  title         = {The existence of equivariant pure free resolutions},
+  journal       = {Annales de l'Institut Fourier},
+  year          = {2011},
+  volume        = {61},
+  number        = {3},
+  pages         = {905--926},
+  doi           = {10.5802/aif.2632}
+}
+
+@article{FordLevinsonSam2018,
+  author        = {Ford, Nicolas and Levinson, Jake and Sam, Steven},
+  title         = {Towards {Boij}--{S}{\"o}derberg theory for {Grassmannians}: the case of square matrices},
+  journal       = {Algebra \& Number Theory},
+  year          = {2018},
+  volume        = {12},
+  number        = {2},
+  pages         = {285--303},
+  doi           = {10.2140/ant.2018.12.285}
+}
+
+@article{ManivelMezzetti2005,
+  author        = {Manivel, Laurent and Mezzetti, Emilia},
+  title         = {On linear spaces of skew-symmetric matrices of constant rank},
+  journal       = {Manuscripta Mathematica},
+  year          = {2005},
+  volume        = {117},
+  number        = {3},
+  pages         = {319--331},
+  doi           = {10.1007/s00229-005-0560-7}
+}
+
+@misc{MarchesiMiroRoig2025,
+  author        = {Marchesi, Simone and Mir{\'o}-Roig, Rosa Maria},
+  title         = {Characterization of linear spaces of matrices of constant rank from syzygy bundles},
+  howpublished  = {arXiv preprint \texttt{arXiv:2501.15635v2}},
+  year          = {2025},
+  month         = sep,
+  eprint        = {2501.15635},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG},
+  version       = {v2},
+  url           = {https://arxiv.org/abs/2501.15635v2}
+}
+
+@book{Fulton1997,
+  author        = {Fulton, William},
+  title         = {Young Tableaux: With Applications to Representation Theory and Geometry},
+  series        = {London Mathematical Society Student Texts},
+  volume        = {35},
+  publisher     = {Cambridge University Press},
+  address       = {Cambridge},
+  year          = {1997},
+  isbn          = {978-0-521-56144-0},
+  doi           = {10.1017/CBO9780511626241}
+}
+
+@book{Weyman2003,
+  author        = {Weyman, Jerzy},
+  title         = {Cohomology of Vector Bundles and Syzygies},
+  series        = {Cambridge Tracts in Mathematics},
+  volume        = {149},
+  publisher     = {Cambridge University Press},
+  address       = {Cambridge},
+  year          = {2003},
+  doi           = {10.1017/CBO9780511546556}
+}
+
+% =============================================================================
+% Section C: Koszul & Young Flattenings, Border Apolarity & Secant Varieties
+%            (15 entries)
+% =============================================================================
+
+@article{LandsbergOttaviani2013,
+  author        = {Landsberg, J. M. and Ottaviani, Giorgio},
+  title         = {Equations for secant varieties of {Veronese} and other varieties},
+  journal       = {Annali di Matematica Pura ed Applicata},
+  year          = {2013},
+  volume        = {192},
+  number        = {4},
+  pages         = {569--606},
+  doi           = {10.1007/s10231-011-0238-6},
+  eprint        = {1111.4567},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG}
+}
+
+@article{LandsbergOttaviani2015,
+  author        = {Landsberg, Joseph M. and Ottaviani, Giorgio},
+  title         = {New Lower Bounds for the Border Rank of Matrix Multiplication},
+  journal       = {Theory of Computing},
+  year          = {2015},
+  volume        = {11},
+  number        = {11},
+  pages         = {285--298},
+  doi           = {10.4086/toc.2015.v011a011},
+  eprint        = {1112.6007},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CC}
+}
+
+@article{Ottaviani2009,
+  author        = {Ottaviani, Giorgio},
+  title         = {An Invariant Regarding {Waring}'s Problem for Cubic Polynomials},
+  journal       = {Nagoya Mathematical Journal},
+  year          = {2009},
+  volume        = {193},
+  pages         = {95--110},
+  doi           = {10.1017/S0027763000026040}
+}
+
+@article{LandsbergTeitler2010,
+  author        = {Landsberg, J. M. and Teitler, Zach},
+  title         = {On the Ranks and Border Ranks of Symmetric Tensors},
+  journal       = {Foundations of Computational Mathematics},
+  year          = {2010},
+  volume        = {10},
+  number        = {3},
+  pages         = {339--366},
+  doi           = {10.1007/s10208-009-9055-3}
+}
+
+@article{Landsberg2015Explicit,
+  author        = {Landsberg, J. M.},
+  title         = {Nontriviality of equations and explicit tensors in {$\mathbb{C}^m \otimes \mathbb{C}^m \otimes \mathbb{C}^m$} of border rank at least {$2m - 2$}},
+  journal       = {Journal of Pure and Applied Algebra},
+  year          = {2015},
+  volume        = {219},
+  number        = {8},
+  pages         = {3677--3684},
+  doi           = {10.1016/j.jpaa.2014.12.016}
+}
+
+@article{Farnsworth2016,
+  author        = {Farnsworth, Cameron},
+  title         = {{Koszul}--{Young} flattenings and symmetric border rank of the determinant},
+  journal       = {Journal of Algebra},
+  year          = {2016},
+  volume        = {447},
+  pages         = {664--676},
+  doi           = {10.1016/j.jalgebra.2015.11.011}
+}
+
+@article{LandsbergMichalek2017,
+  author        = {Landsberg, J. M. and Micha{\l}ek, Mateusz},
+  title         = {On the Geometry of Border Rank Decompositions for Matrix Multiplication and Other Tensors with Symmetry},
+  journal       = {SIAM Journal on Applied Algebra and Geometry},
+  year          = {2017},
+  volume        = {1},
+  number        = {1},
+  pages         = {2--19},
+  doi           = {10.1137/16M1067457}
+}
+
+@article{BuczynskiJelisiejew2017,
+  author        = {Buczy{\'n}ski, Jaros{\l}aw and Jelisiejew, Joachim},
+  title         = {Finite schemes and secant varieties over arbitrary characteristic},
+  journal       = {Differential Geometry and its Applications},
+  year          = {2017},
+  volume        = {55},
+  pages         = {13--67},
+  doi           = {10.1016/j.difgeo.2017.08.004}
+}
+
+@article{BuczynskaBuczynski2021,
+  author        = {Buczy{\'n}ska, Weronika and Buczy{\'n}ski, Jaros{\l}aw},
+  title         = {Apolarity, border rank, and multigraded {Hilbert} scheme},
+  journal       = {Duke Mathematical Journal},
+  year          = {2021},
+  volume        = {170},
+  number        = {16},
+  pages         = {3659--3702},
+  doi           = {10.1215/00127094-2021-0048}
+}
+
+@article{ConnerGesmundoLandsbergVentura2022,
+  author        = {Conner, Austin and Gesmundo, Fulvio and Landsberg, Joseph M. and Ventura, Emanuele},
+  title         = {Rank and border rank of {Kronecker} powers of tensors and {Strassen}'s laser method},
+  journal       = {Computational Complexity},
+  year          = {2022},
+  volume        = {31},
+  number        = {1},
+  pages         = {1},
+  doi           = {10.1007/s00037-021-00217-y},
+  eprint        = {1909.04785},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CC},
+  note          = {Paper No.~1, 40~pp.}
+}
+
+@article{ConnerHarperLandsberg2023,
+  author        = {Conner, Austin and Harper, Alicia and Landsberg, J. M.},
+  title         = {New lower bounds for matrix multiplication and {$\det_3$}},
+  journal       = {Forum of Mathematics, Pi},
+  year          = {2023},
+  volume        = {11},
+  pages         = {e17},
+  doi           = {10.1017/fmp.2023.14}
+}
+
+@article{JelisiejewLandsbergPal2024,
+  author        = {Jelisiejew, Joachim and Landsberg, J. M. and Pal, Arpan},
+  title         = {Concise tensors of minimal border rank},
+  journal       = {Mathematische Annalen},
+  year          = {2024},
+  volume        = {388},
+  number        = {3},
+  pages         = {2473--2517},
+  doi           = {10.1007/s00208-023-02569-y},
+  eprint        = {2205.05713},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG}
+}
+
+@misc{HanJuKim2025,
+  author        = {Han, Jong In and Ju, Jeong-Hoon and Kim, Yeongrak},
+  title         = {Recursive {Koszul} flattenings of determinant and permanent tensors},
+  howpublished  = {arXiv preprint \texttt{arXiv:2503.12032v1}},
+  year          = {2025},
+  month         = mar,
+  eprint        = {2503.12032},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AC},
+  version       = {v1},
+  url           = {https://arxiv.org/abs/2503.12032v1}
+}
+
+@misc{Lovitz2026Barrier,
+  author        = {Lovitz, Benjamin},
+  title         = {Explicit tensors beyond the linear flattening barrier},
+  howpublished  = {arXiv preprint \texttt{arXiv:2610.08504v1}},
+  year          = {2026},
+  month         = oct,
+  eprint        = {2610.08504},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DS},
+  version       = {v1},
+  url           = {https://arxiv.org/abs/2610.08504v1}
+}
+
+@misc{Mesawi2026FlatteningBarriers,
+  author        = {Mesawi, Albaraa},
+  title         = {Barriers for Linear and {Kronecker}--{Koszul} Flattenings of 3-Tensors},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  doi           = {10.5281/zenodo.25461014},
+  url           = {https://doi.org/10.5281/zenodo.25461014},
+  note          = {Version DOI: 10.5281/zenodo.25461014 (20 Dec 2026); Concept DOI: 10.5281/zenodo.25335262}
+}
+
+% =============================================================================
+% Section D: Classical Bilinear Complexity, Tensor Rank & Border Rank
+%            (18 entries)
+% =============================================================================
+
+@article{Strassen1969,
+  author        = {Strassen, Volker},
+  title         = {{Gaussian} elimination is not optimal},
+  journal       = {Numerische Mathematik},
+  year          = {1969},
+  volume        = {13},
+  number        = {4},
+  pages         = {354--356},
+  doi           = {10.1007/BF02165411}
+}
+
+@article{Strassen1973,
+  author        = {Strassen, Volker},
+  title         = {Vermeidung von {Divisionen}},
+  journal       = {Journal f{\"u}r die reine und angewandte Mathematik},
+  year          = {1973},
+  volume        = {264},
+  pages         = {184--202},
+  doi           = {10.1515/crll.1973.264.184}
+}
+
+@article{Strassen1983,
+  author        = {Strassen, Volker},
+  title         = {Rank and optimal computation of generic tensors},
+  journal       = {Linear Algebra and its Applications},
+  year          = {1983},
+  volume        = {52--53},
+  pages         = {645--685},
+  doi           = {10.1016/0024-3795(83)80041-X}
+}
+
+@article{BiniCapovaniRomaniLotti1979,
+  author        = {Bini, Dario and Capovani, Milvio and Romani, Francesco and Lotti, Grazia},
+  title         = {{$O(n^{2.7799})$} complexity for {$n \times n$} approximate matrix multiplication},
+  journal       = {Information Processing Letters},
+  year          = {1979},
+  volume        = {8},
+  number        = {5},
+  pages         = {234--235},
+  doi           = {10.1016/0020-0190(79)90113-3}
+}
+
+@article{Bini1980,
+  author        = {Bini, Dario},
+  title         = {Relations between exact and approximate bilinear algorithms. {Applications}},
+  journal       = {Calcolo},
+  year          = {1980},
+  volume        = {17},
+  number        = {1},
+  pages         = {87--97},
+  doi           = {10.1007/BF02575865}
+}
+
+@article{Schonhage1981,
+  author        = {Sch{\"o}nhage, Arnold},
+  title         = {Partial and Total Matrix Multiplication},
+  journal       = {SIAM Journal on Computing},
+  year          = {1981},
+  volume        = {10},
+  number        = {3},
+  pages         = {434--455},
+  doi           = {10.1137/0210032}
+}
+
+@inproceedings{Grigoriev1978,
+  author        = {Grigoriev, D. Yu.},
+  title         = {Multiplicative complexity of a pair of bilinear forms and of the polynomial multiplication},
+  booktitle     = {Mathematical Foundations of Computer Science 1978},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {64},
+  pages         = {250--256},
+  publisher     = {Springer},
+  year          = {1978},
+  doi           = {10.1007/3-540-08921-7_72}
+}
+
+@article{JaJa1979,
+  author        = {Ja'Ja', Joseph},
+  title         = {Optimal Evaluation of Pairs of Bilinear Forms},
+  journal       = {SIAM Journal on Computing},
+  year          = {1979},
+  volume        = {8},
+  number        = {3},
+  pages         = {443--462},
+  doi           = {10.1137/0208037}
+}
+
+@article{AlderStrassen1981,
+  author        = {Alder, A. and Strassen, V.},
+  title         = {On the algorithmic complexity of associative algebras},
+  journal       = {Theoretical Computer Science},
+  year          = {1981},
+  volume        = {15},
+  number        = {2},
+  pages         = {201--211},
+  doi           = {10.1016/0304-3975(81)90070-0}
+}
+
+@article{Winograd1976,
+  author        = {Winograd, Shmuel},
+  title         = {Some bilinear forms whose multiplicative complexity depends on the field of constants},
+  journal       = {Mathematical Systems Theory},
+  year          = {1976},
+  volume        = {10},
+  number        = {1},
+  pages         = {169--180},
+  doi           = {10.1007/BF01683270}
+}
+
+@article{AtkinsonLloyd1980LAA,
+  author        = {Atkinson, M. D. and Lloyd, S.},
+  title         = {Bounds on the ranks of some 3-tensors},
+  journal       = {Linear Algebra and its Applications},
+  year          = {1980},
+  volume        = {31},
+  pages         = {19--31},
+  doi           = {10.1016/0024-3795(80)90202-5}
+}
+
+@article{AtkinsonLloyd1980QJM,
+  author        = {Atkinson, M. D. and Lloyd, S.},
+  title         = {Large Spaces of Matrices of Bounded Rank},
+  journal       = {The Quarterly Journal of Mathematics},
+  year          = {1980},
+  volume        = {31},
+  number        = {3},
+  pages         = {253--262},
+  doi           = {10.1093/qmath/31.3.253}
+}
+
+@article{Zuiddam2017Gap,
+  author        = {Zuiddam, Jeroen},
+  title         = {A note on the gap between rank and border rank},
+  journal       = {Linear Algebra and its Applications},
+  year          = {2017},
+  volume        = {525},
+  pages         = {33--44},
+  doi           = {10.1016/j.laa.2017.03.015}
+}
+
+@article{Derksen2016,
+  author        = {Derksen, Harm},
+  title         = {On the Nuclear Norm and the Singular Value Decomposition of Tensors},
+  journal       = {Foundations of Computational Mathematics},
+  year          = {2016},
+  volume        = {16},
+  number        = {3},
+  pages         = {779--811},
+  doi           = {10.1007/s10208-015-9264-x}
+}
+
+@book{BurgisserClausenShokrollahi1997,
+  author        = {B{\"u}rgisser, Peter and Clausen, Michael and Shokrollahi, M. Amin},
+  title         = {Algebraic Complexity Theory},
+  series        = {Grundlehren der mathematischen Wissenschaften},
+  volume        = {315},
+  publisher     = {Springer},
+  address       = {Berlin},
+  year          = {1997},
+  isbn          = {978-3-540-60582-9},
+  doi           = {10.1007/978-3-662-03338-8},
+  note          = {With the collaboration of Thomas Lickteig}
+}
+
+@article{Blaser2013,
+  author        = {Bl{\"a}ser, Markus},
+  title         = {Fast Matrix Multiplication},
+  journal       = {Theory of Computing, Graduate Surveys},
+  year          = {2013},
+  volume        = {5},
+  pages         = {1--60},
+  doi           = {10.4086/toc.gs.2013.005}
+}
+
+@book{Landsberg2012,
+  author        = {Landsberg, J. M.},
+  title         = {Tensors: Geometry and Applications},
+  series        = {Graduate Studies in Mathematics},
+  volume        = {128},
+  publisher     = {American Mathematical Society},
+  address       = {Providence, RI},
+  year          = {2012},
+  isbn          = {978-0-8218-6907-9},
+  doi           = {10.1090/gsm/128}
+}
+
+@book{Landsberg2017,
+  author        = {Landsberg, J. M.},
+  title         = {Geometry and Complexity Theory},
+  series        = {Cambridge Studies in Advanced Mathematics},
+  volume        = {169},
+  publisher     = {Cambridge University Press},
+  address       = {Cambridge},
+  year          = {2017},
+  isbn          = {978-1-107-19923-1},
+  doi           = {10.1017/9781108183192}
+}
+
+% =============================================================================
+% Section E: Neighboring Structured-Tensor Studies & Formal Verification
+%            (9 entries)
+% =============================================================================
+
+@article{Bari2022,
+  author        = {Bari, Kashif K.},
+  title         = {On the structure tensor of {$\mathfrak{sl}_n$}},
+  journal       = {Linear Algebra and its Applications},
+  year          = {2022},
+  volume        = {653},
+  pages         = {266--286},
+  doi           = {10.1016/j.laa.2022.08.012},
+  eprint        = {2105.08171},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG}
+}
+
+@misc{Eriksson2026,
+  author        = {Eriksson, Lluis},
+  title         = {Exact Border-Rank and Rank Separations for Spin-Factor {Jordan} Algebras, Matrix {Jordan} Algebras, and Classical {Lie} Algebras via {Koszul} Flattenings and Diagonal-Slice {Strassen} Commutators},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = nov,
+  version       = {v1},
+  doi           = {10.5281/zenodo.24642011},
+  url           = {https://doi.org/10.5281/zenodo.24642011},
+  note          = {Version DOI: 10.5281/zenodo.24642011 (v1, 27 Nov 2026); Concept DOI: 10.5281/zenodo.24642010}
+}
+
+@misc{Reed2026Sym3,
+  author        = {Reed, Dustin},
+  title         = {Exact Tensor Rank and Border Rank of {$3 \times 3$} Symmetric Matrix Multiplication Across All Fields and a General Lower Bound in Arbitrary Dimension},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  version       = {2.0.1},
+  doi           = {10.5281/zenodo.25469924},
+  url           = {https://doi.org/10.5281/zenodo.25469924},
+  note          = {Version DOI: 10.5281/zenodo.25469924 (v2.0.1, 20 Dec 2026); Concept DOI: 10.5281/zenodo.25414118}
+}
+
+@misc{Arab2026Structured,
+  author        = {Arab, Mohammad},
+  title         = {The coefficient ring and the rank of two structured matrix products},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  version       = {1.2.0},
+  doi           = {10.5281/zenodo.24874614},
+  url           = {https://doi.org/10.5281/zenodo.24874614},
+  note          = {Version DOI: 10.5281/zenodo.24874614 (v1.2.0, 5 Dec 2026); Concept DOI: 10.5281/zenodo.24783056}
+}
+
+@misc{Hopkins2026Cross7,
+  author        = {Hopkins, Joseph},
+  title         = {The tensor rank of the seven-dimensional cross product},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  version       = {v1},
+  doi           = {10.5281/zenodo.24992040},
+  url           = {https://doi.org/10.5281/zenodo.24992040},
+  note          = {Version DOI: 10.5281/zenodo.24992040 (v1, 9 Dec 2026); Concept DOI: 10.5281/zenodo.24992039}
+}
+
+@misc{JuLee2026SkewProducts,
+  author        = {Ju, Jeong-Hoon and Lee, Kisun},
+  title         = {Geometry of Products of Skew-Symmetric Matrices},
+  howpublished  = {arXiv preprint \texttt{arXiv:2612.35817v1}},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.35817},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG},
+  version       = {v1},
+  url           = {https://arxiv.org/abs/2612.35817v1}
+}
+
+@inproceedings{deMouraUllrich2021,
+  author        = {de Moura, Leonardo and Ullrich, Sebastian},
+  title         = {The {Lean 4} Theorem Prover and Programming Language},
+  booktitle     = {Automated Deduction -- {CADE} 28},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {12699},
+  pages         = {625--635},
+  publisher     = {Springer},
+  year          = {2021},
+  doi           = {10.1007/978-3-030-79876-5_37}
+}
+
+@misc{Crick2026Gram42,
+  author        = {Crick, Keven},
+  title         = {Exact General-Product Complexity {$g(4, 2) = 10$} for Recursive Block-{Gram} Multiplication in {Lean 4}},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  version       = {1.0.0},
+  doi           = {10.5281/zenodo.25416093},
+  url           = {https://doi.org/10.5281/zenodo.25416093},
+  note          = {Version DOI: 10.5281/zenodo.25416093 (v1.0.0, 19 Dec 2026); Concept DOI: 10.5281/zenodo.25416092}
+}
+
+@misc{Crick2026OrderedBlockGram,
+  author        = {Crick, Keven},
+  title         = {Exact Bilinear Complexity of {$b \times 2$} Block {Gram} Multiplication Over Ordered Fields: {$g_F(b, 2) = \binom{b}{2} + b$} for All {$b \ge 4$} and a 357-Theorem Pure-Core {Lean 4} Formalization of the {$b = 5$} Compound Core},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  version       = {1.0.0},
+  doi           = {10.5281/zenodo.25721599},
+  url           = {https://doi.org/10.5281/zenodo.25721599},
+  note          = {Version DOI: 10.5281/zenodo.25721599 (v1.0.0, 28 Dec 2026); Concept DOI: 10.5281/zenodo.25721598}
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Exact Border Rank of the Exterior Product Tensor wedge_n Over Every Field of Characteristic Not 2: ceil(n^2/2), Characteristic-2 Koszul Kernel, and Linear Rank Separation",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Original Discovery, Rediscovery + Extension, Formalization, and Independent Verification package establishing the exact algebraic border rank of the canonical bilinear exterior product tensor wedge_n : F^n x F^n -> Lambda^2(F^n) for all n >= 2 over every field F with char F != 2: R_bar_F(wedge_n) = ceil(n^2 / 2) = floor((n^2 + 1) / 2), together with the exact linear rank-minus-border-rank separation R_F(wedge_n) - R_bar_F(wedge_n) = floor(n / 2) - 1 (strict for all n >= 4), and an exact all-n coordinatewise characterization of the characteristic-2 kernel of the Mode-A Koszul flattening K_n. Over C, Derek Wu (arXiv:2405.05895v1, Section 5) proved R_bar_C(wedge_n) >= ceil(n^2 / 2) (Cor. 1, via Sam-Weyman 2011; recovered by another route for n >= 3 by Suhas Vadan Gondi, arXiv:2508.17845v2, Remark 6.1.2 Eq. (6.1.3)), established R_bar_C(wedge_n) = 5, 8, 13 for n = 3, 4, 5 (Props. 5-6, Cor. 2, including a denominator-free T_3 curve and Austin Conner's degree-3 Z[1/4] T_4 degeneration; with R_bar_F(det_3) = 5 already proved across every char F != 2 by Harm Derksen and Visu Makam, Linear and Multilinear Algebra 67 (2019), arXiv:1709.06131v1, Lemma 1.11 and Cor. 1.12), and proved R_bar_C(wedge_n) <= C(n, 2) + n - 2 (Thm. 5), leaving open intervals for every n >= 6. Theorem 2a (Rediscovery + Extension) extends the all-n lower bound to every field with char F != 2 without representation theory via an explicit integer-entry block-diagonal left inverse C_n K_n = 2 I_N (1x1 identity blocks plus C(n, 3) disjoint 3x3 blocks of determinant -2) and a discrete-valuation-ring right-kernel theorem over F[[t]]. Theorem 3 (Original Discovery for all n >= 6; Rediscovery + Extension for n = 3, 4, 5) closes every open interval for n >= 6 via a closed-form Z[1/2][t] half-split monomial degeneration of linear degree D = 2 * floor(n / 2) with denominators dividing 2 (reducible to 2 * floor(n / 2) - 1 for every n >= 2 by dividing output curves by t, verified as a desk/Python remark not mechanized in Lean). Theorem 4 (Original Discovery) establishes the exact linear separation floor(n / 2) - 1. Theorem 2b (Original Discovery for general n, extending the n = 3 rank drop 9 -> 8 noted by Derksen and Makam 2019 Lemma 1.11 and Krishna and Makam 2021 Section 3.1 Prop. 3.5) proves the exact bidirectional coordinatewise characterization of ker K_n in characteristic 2, whose counting corollary gives dim_F(ker K_n) = C(n, 3) and rank_F(K_n) = n * C(n, 2) - C(n, 3) = n(n - 1)(n + 1)/3. The hypothesis char F != 2 is sharp already at n = 3, where extracting the four-cube identity from Pullagurla (doi:10.5281/zenodo.25594955, Concept 25594954, Prop. 1.4, stated over algebraically closed char-2 fields) together with the rank-8 Koszul bound yields R_bar_F(wedge_3) = 4 < 5 over arbitrary characteristic-2 fields. Theorem 1 (Formalization, crediting Ye-Lim 2018, Krishna-Makam 2021, Fawzi et al. 2022, Yilin Liu hexagon:2611.01113v1 Thm. 6.1, and Mohammad Arab doi:10.5281/zenodo.24876544 Concept 24876543 Thm. 2) and Theorems 2a, 2b, 3, and 4 are 100% formalized in zero-dependency pure-Init Lean 4.37.0 (repro/lean/: 10 files, 5,770 lines, 169/169 public theorems audited in Audit.lean + 32 private lemmas, zero Mathlib/sorry/custom axioms/native_decide, standard kernel axioms {propext, Classical.choice, Quot.sound} only, concrete non-vacuity fields GF2, GF3, QRat). Dual-ISA (x86_64 and aarch64) lake env leanchecker -v --fresh Audit passed on the exact final public repro/lean/ tree (9e0357db..., byte-identical digest caa6dd4a27974fe6...) and on the pre-comment-edit reference archive (a8e9739f..., digest 837d268817ec87db...); on x86_64 only, lean4export 3.1.0 produced a byte-identical 384,883,025-byte export (f45c5c555a4d22d7...) on the 35-edit intermediate snapshot (81634cf8...), verified with 0 type errors across 63,316 declarations by the x86_64-only Rust type checker nanoda. Controls: 10/10 Lean changes refused (9 false statements plus true char-2 statement M07 whose Theorem-3 derivation is refused; 8/8 paired right-constant controls accepted + 2/2 module mutations), 9/9 mutated-input zero-float Python rejections + 1 unmutated char-2 singularity confirmation (N06), 22/22 in-memory damaged-copy refusals in repro/verify_all.py, and 2/2 leanchecker tamper controls (repro/: 20 files, 452,456 bytes, SHA256SUMS f2acd5cc43b1f9b7...). Open problems: exact char-2 border rank for n >= 4 (narrowed to {7, 8} at n = 4) and higher exterior products wedge^k (k >= 3). No counterpart to Theorems 2b (general n), 3 (n >= 6), or 4 was found in a dated literature search as of December 28, 2026; MathSciNet, zbMATH, and paywalled archives were not exhaustively searched, and no claim of priority is made.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "exterior product tensor",
+    "border rank",
+    "tensor rank",
+    "Koszul flattening",
+    "characteristic 2",
+    "monomial degeneration",
+    "algebraic complexity",
+    "Lean 4",
+    "formal verification",
+    "skew-symmetric matrices"
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0"
+}

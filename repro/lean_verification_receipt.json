@@ -1,0 +1,766 @@
+{
+ "disposition": "VERIFIED",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "complete": true,
+ "about": "Lean checks of the package lean/. The two reference runs, on x86_64 and aarch64, used the pre-edit archive (a8e9739f...). On x86_64 only, local_run (81634cf8...) and comment_edits_checked_by_export (lean4export 3.1.0 + x86_64-only nanoda) ran on the 35-edit intermediate snapshot (81634cf8..., prior to 2 comment edits in KoszulBorderLB.lean and the Audit.lean finSum_zero addition), confirming byte-identical declarations before and after those comment edits. replay_of_these_files (caa6dd4a...) verified the final 9e0357db... lean/ tree (37 comment lines + 169/169 Audit.lean) on both x86_64 and aarch64.",
+ "lean": "4.37.0",
+ "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "dependencies": [],
+ "total_theorems": 169,
+ "audited_count": 169,
+ "in_audit_lean": 169,
+ "not_in_audit_lean": [],
+ "private_theorems": 32,
+ "theorems_by_file": {
+  "WedgeRank/ExactBorderUB.lean": 12,
+  "WedgeRank/ExactRank.lean": 9,
+  "WedgeRank/Field.lean": 100,
+  "WedgeRank/KoszulBorderLB.lean": 33,
+  "WedgeRank/LinAlg.lean": 11,
+  "WedgeRank.lean": 4
+ },
+ "standard_axioms_used": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "nonstandard_axioms": [],
+ "forbidden_tokens_in_code": [],
+ "leanchecker_mode": "fresh Audit",
+ "leanchecker_fresh_pass": true,
+ "reference_runs": [
+  {
+   "isa": "x86_64",
+   "processor": "AMD EPYC 7B12",
+   "date": "2026-12-28",
+   "verdict": "PASS",
+   "files": "the package before the comment edits (source_edits.json)",
+   "archive_sha256": "a8e9739f7182e8612d80145f1384690f53303da492ea00e66589b1c87e6ee4a6",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "init_olean_sha256": "1110212afb3beecea4027568b300edca037a39971f930c25ee8da1dfba2055de",
+   "build": {
+    "command": "lake --wfail build WedgeRank Audit",
+    "exit_code": 0,
+    "wall_s": 28.229
+   },
+   "theorems_audited": 168,
+   "leanchecker_package": {
+    "command": "lake env leanchecker -v WedgeRank",
+    "exit_code": 0,
+    "wall_s": 6.908
+   },
+   "leanchecker_fresh": {
+    "command": "lake env leanchecker -v --fresh Audit",
+    "exit_code": 0,
+    "wall_s": 80.842
+   },
+   "changes_refused": "10/10",
+   "changes_wall_s": 9.573,
+   "exact_checks": {
+    "positive": "10/10",
+    "changed_inputs_refused": "9/9",
+    "singular_in_characteristic_2": "1/1",
+    "wall_s": 0.46
+   },
+   "digest": "837d268817ec87dbc6f61dc618b67644fd61d7919f403c0edd79c85d7c2b1546",
+   "total_wall_s": 126.479
+  },
+  {
+   "isa": "aarch64",
+   "processor": "Arm Cortex-A78/A55",
+   "date": "2026-12-28",
+   "verdict": "PASS",
+   "files": "the package before the comment edits (source_edits.json)",
+   "archive_sha256": "a8e9739f7182e8612d80145f1384690f53303da492ea00e66589b1c87e6ee4a6",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "init_olean_sha256": "1110212afb3beecea4027568b300edca037a39971f930c25ee8da1dfba2055de",
+   "build": {
+    "command": "lake --wfail build WedgeRank Audit",
+    "exit_code": 0,
+    "wall_s": 45.796
+   },
+   "theorems_audited": 168,
+   "leanchecker_package": {
+    "command": "lake env leanchecker -v WedgeRank",
+    "exit_code": 0,
+    "wall_s": 9.431
+   },
+   "leanchecker_fresh": {
+    "command": "lake env leanchecker -v --fresh Audit",
+    "exit_code": 0,
+    "wall_s": 92.056
+   },
+   "changes_refused": "10/10",
+   "changes_wall_s": 26.168,
+   "exact_checks": {
+    "positive": "10/10",
+    "changed_inputs_refused": "9/9",
+    "singular_in_characteristic_2": "1/1",
+    "wall_s": 0.518
+   },
+   "digest": "837d268817ec87dbc6f61dc618b67644fd61d7919f403c0edd79c85d7c2b1546",
+   "total_wall_s": 174.399
+  }
+ ],
+ "digest_covers": "the files of the archive, the names and axioms of the 168 theorems in Audit.lean, the ten refused changes, and the results of the exact checks",
+ "changes_in_the_reference_runs": "M04, M05 and M07 had other texts there. They were refused, but only because Lean found no decision procedure for the hypothesis, not because the characteristic is 2; see lean_mutants.json.",
+ "local_run": {
+  "isa": "x86_64",
+  "processor": "Intel Xeon E5-1650 v4",
+  "date": "2026-12-28",
+  "verdict": "PASS",
+  "program": "verify.py --with-lean",
+  "files": "35-edit intermediate lean/ snapshot (81634cf8..., prior to 2 comment edits in KoszulBorderLB.lean and Audit.lean finSum_zero addition)",
+  "sources_sha256_of_sums": "81634cf8623f45e36722ac42a51f7bc7de8296ee73ff9a2dab1f8066199f68a9",
+  "lean_mutants_sha256": "ab639853dd1120bab8614b16f48947bb0cde91b4a5a50fb7c8ef8a99bcbbbbfa",
+  "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "build": {
+   "command": "lake --wfail build",
+   "exit_code": 0,
+   "wall_s": 209.4
+  },
+  "theorems_audited": 169,
+  "leanchecker_fresh": {
+   "command": "lake env leanchecker -v --fresh Audit",
+   "exit_code": 0,
+   "wall_s": 903.649
+  },
+  "false_theorem_refused": true,
+  "damaged_file_refused": true,
+  "changes_refused": "10/10",
+  "changes_wall_s": 160.336,
+  "digest": "1e3f0ff04b82f75767a6776fff73d10c625bec1142865eeea0a165c61d5de20d",
+  "times": "at the lowest priority on a machine shared with other work, so not comparable with the reference runs"
+ },
+ "comment_edits_checked_by_export": {
+  "isa": "x86_64",
+  "command": "lake env leanexport Audit",
+  "exporter": "lean4export 3.1.0",
+  "bytes": 384883025,
+  "lines": 7187650,
+  "sources_sha256_of_sums_before": "198a0075e33a09820106a3b8d7d2ad0bb3bb449e6eca4b4a0fdb07b45b77d4e6",
+  "sources_sha256_of_sums_after": "81634cf8623f45e36722ac42a51f7bc7de8296ee73ff9a2dab1f8066199f68a9",
+  "export_sha256_before": "f45c5c555a4d22d777a07e253f9dbdabb8a73d438dd3cff3b6a4767b16595682",
+  "export_sha256_after": "f45c5c555a4d22d777a07e253f9dbdabb8a73d438dd3cff3b6a4767b16595682",
+  "axiom_audit_sha256_before_and_after": "a45f1a8b8f75edb1bfa941f406ee050d937c3e89ab54c8bacc517e19eb1716cb",
+  "second_kernel": {
+   "name": "nanoda",
+   "isa": "x86_64",
+   "type_errors": 0,
+   "declarations": 63316,
+   "axioms_permitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "note": "x86_64-only check on the 35-edit intermediate snapshot (81634cf8...). The export has all declarations below Audit, Init included. Init also declares sorryAx; nanoda skips it and would stop if a declaration used it."
+  }
+ },
+ "replay_of_these_files": {
+  "program": "verify.py --with-lean",
+  "status": "complete",
+  "missing": [],
+  "runs": [
+   {
+    "isa": "x86_64",
+    "processor": "AMD EPYC 7B12",
+    "date": "2026-12-28",
+    "verdict": "PASS",
+    "program": "verify.py --with-lean",
+    "files": "exactly this folder, read-only",
+    "sources_sha256_of_sums": "9e0357dbe2dbd1737328e02695ba16e36fcc5fde67c6ca7c9c5bda66d10668c3",
+    "lean_mutants_sha256": "ab639853dd1120bab8614b16f48947bb0cde91b4a5a50fb7c8ef8a99bcbbbbfa",
+    "checks_output_sha256": "afeab0d1d2f92f51e8220f4e35a55e2096021e05df494e0bac4e2ea58b5acd7a",
+    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "build": {
+     "command": "lake --wfail build",
+     "exit_code": 0,
+     "wall_s": 24.634
+    },
+    "theorems_audited": 169,
+    "leanchecker_fresh": {
+     "command": "lake env leanchecker -v --fresh Audit",
+     "exit_code": 0,
+     "wall_s": 84.72
+    },
+    "false_theorem_refused": true,
+    "damaged_file_refused": true,
+    "changes_refused": "10/10",
+    "changes_wall_s": 15.18,
+    "digest": "caa6dd4a27974fe64742fa189de99dbad284728d12a3a66144d892544cd27a8f",
+    "total_wall_s": 129.526
+   },
+   {
+    "isa": "aarch64",
+    "processor": "Arm Cortex-A720/X4",
+    "date": "2026-12-28",
+    "verdict": "PASS",
+    "program": "verify.py --with-lean",
+    "files": "exactly this folder, read-only",
+    "sources_sha256_of_sums": "9e0357dbe2dbd1737328e02695ba16e36fcc5fde67c6ca7c9c5bda66d10668c3",
+    "lean_mutants_sha256": "ab639853dd1120bab8614b16f48947bb0cde91b4a5a50fb7c8ef8a99bcbbbbfa",
+    "checks_output_sha256": "afeab0d1d2f92f51e8220f4e35a55e2096021e05df494e0bac4e2ea58b5acd7a",
+    "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "build": {
+     "command": "lake --wfail build",
+     "exit_code": 0,
+     "wall_s": 24.841
+    },
+    "theorems_audited": 169,
+    "leanchecker_fresh": {
+     "command": "lake env leanchecker -v --fresh Audit",
+     "exit_code": 0,
+     "wall_s": 65.113
+    },
+    "false_theorem_refused": true,
+    "damaged_file_refused": true,
+    "changes_refused": "10/10",
+    "changes_wall_s": 23.359,
+    "digest": "caa6dd4a27974fe64742fa189de99dbad284728d12a3a66144d892544cd27a8f",
+    "total_wall_s": 120.444
+   }
+  ]
+ },
+ "sources_sha256_of_sums_rule": "SHA-256 of the output of: find . -type f | LC_ALL=C sort | xargs sha256sum, in lean/",
+ "sources_sha256": {
+  "Audit.lean": "7ca900f44cfccd0c41e5e02b93838566e48b48d510cdd4c08953781cceec44f4",
+  "WedgeRank/ExactBorderUB.lean": "621ce7d0b1e3a592f82684b53b05b30bd57ab42077076a7d0b858dcade5befa2",
+  "WedgeRank/ExactRank.lean": "33c75cf01a7cad39bbd4fe83365f057df69dccecd7995b82291dd945b7ea3b06",
+  "WedgeRank/Field.lean": "470b076ac6caddf35beb200de265a1b351d0ef0bb667f9782a7eeac18dbef7af",
+  "WedgeRank/KoszulBorderLB.lean": "a729b625d3de86423bd72b5f22b683782ec49abcd6f876f04d1975ef73ce03d6",
+  "WedgeRank/LinAlg.lean": "79f2e4578dd26a061c3ac66d1d7f0e4331ae56351ab77cb653b1e133c929d4e3",
+  "WedgeRank.lean": "46087e1ed0889ebd4b94e6c1c62c35847171d12fb736fcdf22d192855f72ff1f",
+  "lake-manifest.json": "2d511a847e63481247b14d6088ea2a8e87a86a25a02c693f728103ca4c2bd4b5",
+  "lakefile.toml": "875e468fd9465c3b17545927efc777aa30d8012fe5a5e334dfe2e33ab4d198c1",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "axioms": {
+  "WedgeRank.ExactBorderUB.blockA_add_blockB": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.border_curve_count": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.fpsMul_mono_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.halfWt_le_blockB": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.halfWt_pair_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.hasBorderRank_of_weighted": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.qrat_concrete_separations": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.rank_minus_border_gap_nat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.wedgeTensor_wt_eq": [
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.wedge_border_ub_all_n": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.wedge_exact_border_rank_all_n": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.ExactBorderUB.wedge_rank_border_separation_all_n": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.Field.add_left_cancel": [],
+  "WedgeRank.Field.add_neg_cancel": [],
+  "WedgeRank.Field.add_right_cancel": [],
+  "WedgeRank.Field.add_self_eq_zero_of_charEqTwo": [
+   "propext"
+  ],
+  "WedgeRank.Field.add_sub_cancel": [],
+  "WedgeRank.Field.add_zero": [],
+  "WedgeRank.Field.charGt_of_charZero": [],
+  "WedgeRank.Field.charNeTwo_of_charGt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.Field.charNeTwo_of_charZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.Field.eq_of_sub_eq_zero": [],
+  "WedgeRank.Field.inv_mul_cancel": [],
+  "WedgeRank.Field.inv_ne_zero": [],
+  "WedgeRank.Field.inv_zero": [],
+  "WedgeRank.Field.mul_eq_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.Field.mul_inv_cancel": [],
+  "WedgeRank.Field.mul_left_cancel": [],
+  "WedgeRank.Field.mul_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.Field.mul_neg": [],
+  "WedgeRank.Field.mul_one": [],
+  "WedgeRank.Field.mul_right_cancel": [],
+  "WedgeRank.Field.mul_sub": [],
+  "WedgeRank.Field.mul_zero": [],
+  "WedgeRank.Field.neg_add": [],
+  "WedgeRank.Field.neg_add_cancel": [],
+  "WedgeRank.Field.neg_eq_self_of_charEqTwo": [
+   "propext"
+  ],
+  "WedgeRank.Field.neg_eq_zero_iff": [],
+  "WedgeRank.Field.neg_mul": [],
+  "WedgeRank.Field.neg_mul_neg": [],
+  "WedgeRank.Field.neg_neg": [],
+  "WedgeRank.Field.neg_sub": [],
+  "WedgeRank.Field.neg_unique": [],
+  "WedgeRank.Field.neg_zero": [],
+  "WedgeRank.Field.ofInt_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.Field.ofInt_mul": [
+   "propext"
+  ],
+  "WedgeRank.Field.ofInt_neg": [],
+  "WedgeRank.Field.ofInt_ofNat": [],
+  "WedgeRank.Field.ofInt_one": [],
+  "WedgeRank.Field.ofInt_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.Field.ofInt_two": [
+   "propext"
+  ],
+  "WedgeRank.Field.ofInt_zero": [],
+  "WedgeRank.Field.ofNat_add": [],
+  "WedgeRank.Field.ofNat_mul": [],
+  "WedgeRank.Field.ofNat_one": [],
+  "WedgeRank.Field.ofNat_two": [
+   "propext"
+  ],
+  "WedgeRank.Field.ofNat_zero": [],
+  "WedgeRank.Field.one_mul": [],
+  "WedgeRank.Field.one_ne_zero": [],
+  "WedgeRank.Field.right_distrib": [],
+  "WedgeRank.Field.sub_add_cancel": [],
+  "WedgeRank.Field.sub_eq_add_of_charEqTwo": [
+   "propext"
+  ],
+  "WedgeRank.Field.sub_eq_zero_of_eq": [],
+  "WedgeRank.Field.sub_mul": [],
+  "WedgeRank.Field.sub_self": [],
+  "WedgeRank.Field.sub_zero": [],
+  "WedgeRank.Field.two_mul_eq_add": [
+   "propext"
+  ],
+  "WedgeRank.Field.zero_add": [],
+  "WedgeRank.Field.zero_mul": [],
+  "WedgeRank.Field.zero_sub": [],
+  "WedgeRank.GF3.charNeTwo": [
+   "Classical.choice",
+   "propext"
+  ],
+  "WedgeRank.Pair.ext_val": [],
+  "WedgeRank.QRat.charNeTwo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.QRat.charZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.QRat.ofNat_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.QRat.rawAdd_resp": [
+   "Classical.choice",
+   "propext"
+  ],
+  "WedgeRank.QRat.rawInv_resp": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.QRat.rawInv_spec": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.QRat.rawMul_resp": [
+   "Classical.choice",
+   "propext"
+  ],
+  "WedgeRank.QRat.rawNeg_resp": [
+   "propext"
+  ],
+  "WedgeRank.altBasis_isAlt": [
+   "propext"
+  ],
+  "WedgeRank.alt_span_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.choose2_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.choose2_one": [],
+  "WedgeRank.choose2_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.choose2_two": [],
+  "WedgeRank.choose2_zero": [],
+  "WedgeRank.conjMat_assoc": [
+   "propext"
+  ],
+  "WedgeRank.conjMat_id": [
+   "propext"
+  ],
+  "WedgeRank.conjMat_linComb": [
+   "propext"
+  ],
+  "WedgeRank.conjMat_outer": [
+   "propext"
+  ],
+  "WedgeRank.exists_sendToLast": [
+   "propext"
+  ],
+  "WedgeRank.finSum_add": [],
+  "WedgeRank.finSum_add_split": [],
+  "WedgeRank.finSum_bij": [
+   "propext"
+  ],
+  "WedgeRank.finSum_congr": [],
+  "WedgeRank.finSum_const_zero": [],
+  "WedgeRank.finSum_ite_eq": [
+   "propext"
+  ],
+  "WedgeRank.finSum_ite_eq'": [
+   "propext"
+  ],
+  "WedgeRank.finSum_mul_left": [
+   "propext"
+  ],
+  "WedgeRank.finSum_mul_right": [
+   "propext"
+  ],
+  "WedgeRank.finSum_neg": [
+   "propext"
+  ],
+  "WedgeRank.finSum_ofInt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.finSum_split_idx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.finSum_sub": [
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.finSum_succ": [],
+  "WedgeRank.finSum_succ_first": [],
+  "WedgeRank.finSum_swap": [
+   "propext"
+  ],
+  "WedgeRank.finSum_swapIdx": [
+   "propext"
+  ],
+  "WedgeRank.finSum_zero": [],
+  "WedgeRank.finToIdx_idxToFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.finToPair_pairToFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsAdd_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_add": [],
+  "WedgeRank.fpsMul_assoc": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_assoc_fun": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_comm": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_comm_fun": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_finSum_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_finSum_right": [],
+  "WedgeRank.fpsMul_inv_cancel": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_neg": [
+   "propext"
+  ],
+  "WedgeRank.fpsMul_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_shift_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_sub": [
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsMul_zero": [],
+  "WedgeRank.fpsMul_zero_fun": [
+   "Quot.sound"
+  ],
+  "WedgeRank.fpsNeg_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsOne_mul": [
+   "propext"
+  ],
+  "WedgeRank.fpsSub_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsSub_mul_fun": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.fpsZero_mul": [],
+  "WedgeRank.fpsZero_mul_fun": [
+   "Quot.sound"
+  ],
+  "WedgeRank.fps_exists_nonzero_kernel": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.gf2_charEqTwo": [],
+  "WedgeRank.hasBorderRank_of_hasTensorRank": [
+   "propext"
+  ],
+  "WedgeRank.idxSum_eq_finSum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.idxToFin_finToIdx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.inSpan_append_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.inSpan_finSum": [
+   "Classical.choice",
+   "propext"
+  ],
+  "WedgeRank.inSpan_of_isAlt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.isAlt_conjMat": [
+   "propext"
+  ],
+  "WedgeRank.isAlt_eq_pairSum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.koszulFPS_rank1_factor": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.koszulInv_comp_koszul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.koszul_border_lb_all_n": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.koszul_wedge_char2_kernel_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.koszul_wedge_char2_kernel_triple": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.koszul_wedge_eval": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.koszul_wedge_injective": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.linComb_append": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.linComb_snoc": [
+   "propext"
+  ],
+  "WedgeRank.nat_exists_min": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.nonvacuity_all_three_characteristics": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.pairSum_ite_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.pairToFin_finToPair": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.rawRatRel_refl": [],
+  "WedgeRank.rawRatRel_symm": [],
+  "WedgeRank.rawRatRel_trans": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.removeIdx_ne": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.steinitz_card_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.steinitz_kernel_reduce": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.swapIdx_invol": [
+   "propext"
+  ],
+  "WedgeRank.two_mul_choose2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.wedge_complete_rank_and_border_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.wedge_exact_rank_all_fields": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.wedge_rank_lower_bound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.wedge_rank_upper_bound_char_eq_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "WedgeRank.wedge_rank_upper_bound_char_ne_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

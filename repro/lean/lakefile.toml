@@ -1,0 +1,12 @@
+name = "wedgerank"
+version = "0.1.0"
+defaultTargets = ["WedgeRank", "Audit"]
+
+[leanOptions]
+Elab.async = false
+
+[[lean_lib]]
+name = "WedgeRank"
+
+[[lean_lib]]
+name = "Audit"

@@ -1,0 +1,93 @@
+{
+ "verdict": "PASS",
+ "counts": {
+  "positive": "10/10",
+  "characteristic_2_border_rank": "1/1",
+  "changed_inputs_refused": "9/9",
+  "singular_in_characteristic_2": "1/1"
+ },
+ "positive": [
+  {"id": "P01", "what": "over Z: binomial(n, 2) + n - 1 products give wedge_n", "n_from_to": [2, 12], "holds": true},
+  {"id": "P02", "what": "over F_2: the same products give wedge_n", "n_from_to": [2, 12], "holds": true},
+  {"id": "P03", "what": "over F_3: the same products give wedge_n", "n_from_to": [2, 12], "holds": true},
+  {"id": "P04", "what": "over Z: K_n is the matrix of its 1 x 1 and 3 x 3 blocks, and C_n K_n = 2 I; every 3 x 3 block has determinant -2", "n_from_to": [2, 8], "holds": true},
+  {"id": "P05", "what": "over F_3 and F_5: K_n has full rank n binomial(n, 2)", "n_from_to": [2, 8], "holds": true},
+  {"id": "P06", "what": "over F_2: K_n has rank n binomial(n, 2) - binomial(n, 3) = n (n - 1) (n + 1)/3, and the triple vectors are a basis of its kernel", "n_from_to": [2, 8], "holds": true},
+  {"id": "P07", "what": "over Q: ceil(n^2/2) monomial products with coefficients in Z[1/2] give t^D wedge_n + higher powers, D = 2 floor(n/2), and D - 1 suffices", "n_from_to": [2, 14], "holds": true},
+  {"id": "P08", "what": "over F_3: the same products", "n_from_to": [2, 14], "holds": true},
+  {"id": "P09", "what": "over F_5: the same products", "n_from_to": [2, 14], "holds": true},
+  {"id": "P10", "what": "binomial(n, 2) + n - 1 - ceil(n^2/2) = floor(n/2) - 1", "n_from_to": [2, 14], "holds": true}
+ ],
+ "characteristic_2": {
+  "id": "S01",
+  "what": "over F_2: the border rank of wedge_3 is 4; the value in every other characteristic is 5",
+  "curves": 4,
+  "degree": 2,
+  "rank_of_K3": 8,
+  "largest_rank_for_one_product": 2,
+  "products_tried": 343,
+  "at_least": 4,
+  "at_most": 4,
+  "border_rank": 4,
+  "value_in_other_characteristics": 5,
+  "also_refused": {"over F_3": "over F_3, entry (0, 0) of pair (0, 1): the coefficient of t^1 is 2 instead of 0", "three curves": "over F_2, entry (0, 0) of pair (1, 2): the coefficient of t^0 is 1 instead of 0"},
+  "bounds_for_larger_n": [
+   {"n": 4, "at_least": 7, "at_most": 8},
+   {"n": 5, "at_least": 10, "at_most": 13},
+   {"n": 6, "at_least": 14, "at_most": 19},
+   {"n": 7, "at_least": 19, "at_most": 26},
+   {"n": 8, "at_least": 24, "at_most": 34}
+  ]
+ },
+ "controls": [
+  {"id": "N01", "kind": "changed input", "what": "n = 4: seven of the eight products", "found": "over Q, entry (0, 0) of pair (0, 1): the coefficient of t^4 is -1/2 instead of 0"},
+  {"id": "N02", "kind": "changed input", "what": "n = 6: seventeen of the eighteen products", "found": "over Q, entry (1, 1) of pair (1, 2): the coefficient of t^6 is -1/2 instead of 0"},
+  {"id": "N03", "kind": "changed input", "what": "n = 4: w_1 instead of w_1/2 in one factor", "found": "over Q, entry (3, 0) of pair (2, 3): the coefficient of t^3 is -1 instead of 0"},
+  {"id": "N04", "kind": "changed input", "what": "n = 6: the product T(1, 2) without its shift by w_1", "found": "over Q, entry (1, 4) of pair (1, 4): the coefficient of t^6 is 2 instead of 1"},
+  {"id": "N05", "kind": "changed input", "what": "n = 6: weight 1 instead of 2 for w_1", "found": "over Q, entry (1, 4) of pair (1, 3): the coefficient of t^6 is 1 instead of 0"},
+  {"id": "N06", "kind": "unchanged matrices", "what": "n = 3 and n = 4: K_n is singular over F_2", "found": "rank 8 of 9 and rank 20 of 24"},
+  {"id": "N07", "kind": "changed input", "what": "n = 5: one entry of C_n raised by 1", "found": "row (0, (0, 1)), column (0, (0, 1)): 3 instead of 2"},
+  {"id": "N08", "kind": "changed input", "what": "n = 4: a triple vector without one of its three entries", "found": "row (0, (1, 2)): 1 instead of 0"},
+  {"id": "N09", "kind": "changed input", "what": "n = 4: eight of the nine constant products", "found": "over Z, entry (1, 1) of pair (1, 2): the coefficient of t^0 is -1 instead of 0"},
+  {"id": "N10", "kind": "changed input", "what": "n = 4, over F_2: a factor of a constant product replaced by 0", "found": "over F_2, entry (0, 0) of pair (0, 1): the coefficient of t^0 is 1 instead of 0"}
+ ],
+ "tables": {
+  "rank": [
+   {"n": 2, "products": 2, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 3, "products": 5, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 4, "products": 9, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 5, "products": 14, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 6, "products": 20, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 7, "products": 27, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 8, "products": 35, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 9, "products": 44, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 10, "products": 54, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 11, "products": 65, "rings": ["Z", "F_2", "F_3"]},
+   {"n": 12, "products": 77, "rings": ["Z", "F_2", "F_3"]}
+  ],
+  "koszul": [
+   {"n": 2, "size": 2, "blocks_3x3": 0, "rank_F3": 2, "rank_F5": 2, "rank_F2": 2, "kernel_F2": 0, "lower_bound": 2, "lower_bound_F2": 2},
+   {"n": 3, "size": 9, "blocks_3x3": 1, "rank_F3": 9, "rank_F5": 9, "rank_F2": 8, "kernel_F2": 1, "lower_bound": 5, "lower_bound_F2": 4},
+   {"n": 4, "size": 24, "blocks_3x3": 4, "rank_F3": 24, "rank_F5": 24, "rank_F2": 20, "kernel_F2": 4, "lower_bound": 8, "lower_bound_F2": 7},
+   {"n": 5, "size": 50, "blocks_3x3": 10, "rank_F3": 50, "rank_F5": 50, "rank_F2": 40, "kernel_F2": 10, "lower_bound": 13, "lower_bound_F2": 10},
+   {"n": 6, "size": 90, "blocks_3x3": 20, "rank_F3": 90, "rank_F5": 90, "rank_F2": 70, "kernel_F2": 20, "lower_bound": 18, "lower_bound_F2": 14},
+   {"n": 7, "size": 147, "blocks_3x3": 35, "rank_F3": 147, "rank_F5": 147, "rank_F2": 112, "kernel_F2": 35, "lower_bound": 25, "lower_bound_F2": 19},
+   {"n": 8, "size": 224, "blocks_3x3": 56, "rank_F3": 224, "rank_F5": 224, "rank_F2": 168, "kernel_F2": 56, "lower_bound": 32, "lower_bound_F2": 24}
+  ],
+  "border_rank": [
+   {"n": 2, "rank": 2, "border_rank": 2, "difference": 0, "vertex_products": 2, "pair_products": 0, "odd_products": 0, "degree": 2, "largest_weight_of_a_pair": 1},
+   {"n": 3, "rank": 5, "border_rank": 5, "difference": 0, "vertex_products": 4, "pair_products": 0, "odd_products": 1, "degree": 2, "largest_weight_of_a_pair": 1},
+   {"n": 4, "rank": 9, "border_rank": 8, "difference": 1, "vertex_products": 6, "pair_products": 2, "odd_products": 0, "degree": 4, "largest_weight_of_a_pair": 3},
+   {"n": 5, "rank": 14, "border_rank": 13, "difference": 1, "vertex_products": 9, "pair_products": 2, "odd_products": 2, "degree": 4, "largest_weight_of_a_pair": 3},
+   {"n": 6, "rank": 20, "border_rank": 18, "difference": 2, "vertex_products": 12, "pair_products": 6, "odd_products": 0, "degree": 6, "largest_weight_of_a_pair": 5},
+   {"n": 7, "rank": 27, "border_rank": 25, "difference": 2, "vertex_products": 16, "pair_products": 6, "odd_products": 3, "degree": 6, "largest_weight_of_a_pair": 5},
+   {"n": 8, "rank": 35, "border_rank": 32, "difference": 3, "vertex_products": 20, "pair_products": 12, "odd_products": 0, "degree": 8, "largest_weight_of_a_pair": 7},
+   {"n": 9, "rank": 44, "border_rank": 41, "difference": 3, "vertex_products": 25, "pair_products": 12, "odd_products": 4, "degree": 8, "largest_weight_of_a_pair": 7},
+   {"n": 10, "rank": 54, "border_rank": 50, "difference": 4, "vertex_products": 30, "pair_products": 20, "odd_products": 0, "degree": 10, "largest_weight_of_a_pair": 9},
+   {"n": 11, "rank": 65, "border_rank": 61, "difference": 4, "vertex_products": 36, "pair_products": 20, "odd_products": 5, "degree": 10, "largest_weight_of_a_pair": 9},
+   {"n": 12, "rank": 77, "border_rank": 72, "difference": 5, "vertex_products": 42, "pair_products": 30, "odd_products": 0, "degree": 12, "largest_weight_of_a_pair": 11},
+   {"n": 13, "rank": 90, "border_rank": 85, "difference": 5, "vertex_products": 49, "pair_products": 30, "odd_products": 6, "degree": 12, "largest_weight_of_a_pair": 11},
+   {"n": 14, "rank": 104, "border_rank": 98, "difference": 6, "vertex_products": 56, "pair_products": 42, "odd_products": 0, "degree": 14, "largest_weight_of_a_pair": 13}
+  ]
+ }
+}

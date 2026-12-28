@@ -1,0 +1,194 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, its pure-Init Lean 4.37.0 formalization, or its exact zero-float verification suite, please cite it as below together with the foundational prior art listed under references, especially Derek Wu (arXiv:2405.05895v1) and Suhas Vadan Gondi (arXiv:2508.17845v2) for complex Koszul border-rank lower bounds, Harm Derksen and Visu Makam (2019, arXiv:1709.06131v1) for arbitrary-char-not-2 n = 3 border rank, Yilin Liu (hexagon:2611.01113v1) and Mohammad Arab (doi:10.5281/zenodo.24876544) for exact ordinary tensor rank, and Krishna-Makam (2021) and Pullagurla (doi:10.5281/zenodo.25594955) for characteristic-2 sharpness at n = 3."
+type: software
+title: "Exact Border Rank of the Exterior Product Tensor wedge_n Over Every Field of Characteristic Not 2: ceil(n^2/2), Characteristic-2 Koszul Kernel, and Linear Rank Separation"
+version: 1.0.0
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25728690"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/exterior-product-exact-border-rank"
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "exterior product tensor"
+  - "border rank"
+  - "tensor rank"
+  - "Koszul flattening"
+  - "characteristic 2"
+  - "monomial degeneration"
+  - "algebraic complexity"
+  - "Lean 4"
+  - "formal verification"
+  - "skew-symmetric matrices"
+references:
+  - type: article
+    title: "Border rank bounds for GL(V)-invariant tensors arising from matrices of constant rank"
+    authors:
+      - family-names: "Wu"
+        given-names: "Derek"
+    year: 2024
+    url: "https://arxiv.org/abs/2405.05895v1"
+  - type: article
+    title: "Border rank lower bounds for families of GL(V)-invariant tensors"
+    authors:
+      - family-names: "Gondi"
+        given-names: "Suhas Vadan"
+    year: 2025
+    url: "https://arxiv.org/abs/2508.17845v2"
+  - type: article
+    title: "The tensor rank of the permanent"
+    authors:
+      - family-names: "Liu"
+        given-names: "Yilin"
+    year: 2026
+    url: "https://hexagonmath.org/2611.01113v1"
+  - type: article
+    title: "Bilinear Rank of Vector Clifford Products over Rings and Fields"
+    authors:
+      - family-names: "Arab"
+        given-names: "Mohammad"
+    year: 2026
+    doi: "10.5281/zenodo.24876544"
+  - type: article
+    title: "Over every field of characteristic two, the weighted symmetric rank of an order-three symmetric tensor can exceed its rank by any amount"
+    authors:
+      - family-names: "Pullagurla"
+        given-names: "Aditya Reddy"
+    year: 2026
+    doi: "10.5281/zenodo.25594955"
+  - type: article
+    title: "Explicit tensors of border rank at least 2d - 2 in K^d x K^d x K^d in arbitrary characteristic"
+    authors:
+      - family-names: "Derksen"
+        given-names: "Harm"
+      - family-names: "Makam"
+        given-names: "Visu"
+    journal: "Linear and Multilinear Algebra"
+    volume: 67
+    issue: 10
+    start: 2104
+    end: 2116
+    year: 2019
+    doi: "10.1080/03081087.2018.1484419"
+  - type: article
+    title: "Fast Structured Matrix Computations: Tensor Rank and Cohn-Umans Method"
+    authors:
+      - family-names: "Ye"
+        given-names: "Ke"
+      - family-names: "Lim"
+        given-names: "Lek-Heng"
+    journal: "Foundations of Computational Mathematics"
+    volume: 18
+    issue: 1
+    start: 45
+    end: 95
+    year: 2018
+    doi: "10.1007/s10208-016-9332-x"
+  - type: article
+    title: "On the tensor rank of the 3 x 3 permanent and determinant"
+    authors:
+      - family-names: "Krishna"
+        given-names: "Siddharth"
+      - family-names: "Makam"
+        given-names: "Visu"
+    journal: "The Electronic Journal of Linear Algebra"
+    volume: 37
+    start: 425
+    end: 433
+    year: 2021
+    doi: "10.13001/ela.2021.5107"
+  - type: article
+    title: "Discovering faster matrix multiplication algorithms with reinforcement learning"
+    authors:
+      - family-names: "Fawzi"
+        given-names: "Alhussein"
+      - family-names: "Balog"
+        given-names: "Matej"
+      - family-names: "Huang"
+        given-names: "Aja"
+      - family-names: "Hubert"
+        given-names: "Thomas"
+      - family-names: "Romera-Paredes"
+        given-names: "Bernardino"
+      - family-names: "Barekatain"
+        given-names: "Mohammadamin"
+      - family-names: "Novikov"
+        given-names: "Alexander"
+      - family-names: "Ruiz"
+        given-names: "Francisco J. R."
+      - family-names: "Schrittwieser"
+        given-names: "Julian"
+      - family-names: "Swirszcz"
+        given-names: "Grzegorz"
+      - family-names: "Silver"
+        given-names: "David"
+      - family-names: "Hassabis"
+        given-names: "Demis"
+      - family-names: "Kohli"
+        given-names: "Pushmeet"
+    journal: "Nature"
+    volume: 610
+    issue: 7930
+    start: 47
+    end: 53
+    year: 2022
+    doi: "10.1038/s41586-022-05172-4"
+  - type: article
+    title: "Rank and optimal computation of generic tensors"
+    authors:
+      - family-names: "Strassen"
+        given-names: "Volker"
+    journal: "Linear Algebra and its Applications"
+    volume: 52
+    start: 645
+    end: 685
+    year: 1983
+    doi: "10.1016/0024-3795(83)80041-X"
+  - type: article
+    title: "Rank and border rank of Kronecker powers of tensors and Strassen's laser method"
+    authors:
+      - family-names: "Conner"
+        given-names: "Austin"
+      - family-names: "Gesmundo"
+        given-names: "Fulvio"
+      - family-names: "Landsberg"
+        given-names: "Joseph M."
+      - family-names: "Ventura"
+        given-names: "Emanuele"
+    journal: "Computational Complexity"
+    volume: 31
+    issue: 1
+    start: 1
+    end: 40
+    year: 2022
+    doi: "10.1007/s00037-021-00217-y"
+  - type: article
+    title: "Pieri resolutions for classical groups"
+    authors:
+      - family-names: "Sam"
+        given-names: "Steven V."
+      - family-names: "Weyman"
+        given-names: "Jerzy"
+    journal: "Journal of Algebra"
+    volume: 329
+    issue: 1
+    start: 222
+    end: 259
+    year: 2011
+    doi: "10.1016/j.jalgebra.2010.03.008"
+  - type: conference-paper
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: "de Moura"
+        given-names: "Leonardo"
+      - family-names: "Ullrich"
+        given-names: "Sebastian"
+    collection-title: "Automated Deduction -- CADE 28"
+    start: 625
+    end: 635
+    year: 2021
+    doi: "10.1007/978-3-030-79876-5_37"

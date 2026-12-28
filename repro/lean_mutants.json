@@ -1,0 +1,105 @@
+{
+ "about": "Ten changes that Lean has to refuse; verify.py --with-lean tries them. M08 and M09 change one line in a copy of a module, and the first error has to be in the named lemma. The other eight are pairs: the text with `accepted_with` in place of <?> is accepted, and the same text with `refused_with` is refused with `message`. So each refusal is due to the changed place. Nine of the changes make a statement false. The exception is M07, see there.",
+ "since_the_reference_runs": "The reference runs had ten changes with the same numbers, and all were refused. For M04, M05 and M07 the reason was not the characteristic: the texts used `by decide` for the hypothesis char F != 2, and Lean found no decision procedure for it, over F_2 and over F_3 alike. The texts here are new: they are accepted over F_3, and over F_2 Lean proves that the hypothesis is false. M04 is now about n = 3, where the changed statement is known to be false.",
+ "begins_with": "import WedgeRank\nopen WedgeRank\n\n",
+ "mutants": [
+  {
+   "id": "M01",
+   "what": "the rank of wedge_4 over Q is at most 8",
+   "uses": "WedgeRank.wedge_exact_rank_all_fields",
+   "accepted_with": "9",
+   "refused_with": "8",
+   "message": "Type mismatch",
+   "false_because": "the rank is 9 (Theorem 1)",
+   "text": "theorem m01 : HasTensorRank 4 (wedgeTensor (F := QRat) 4) <?> :=\n  (wedge_exact_rank_all_fields 4 (by omega)).1\n"
+  },
+  {
+   "id": "M02",
+   "what": "the rank of wedge_n over Q is at least binomial(n, 2) + n",
+   "uses": "WedgeRank.wedge_exact_rank_all_fields",
+   "accepted_with": "choose2 n + n - 1",
+   "refused_with": "choose2 n + n",
+   "message": "Type mismatch",
+   "false_because": "the rank is binomial(n, 2) + n - 1 (Theorem 1)",
+   "text": "theorem m02 (n r : Nat) (hn : 2 ≤ n) (h : HasTensorRank n (wedgeTensor (F := QRat) n) r) : <?> ≤ r :=\n  (wedge_exact_rank_all_fields n hn).2 r h\n"
+  },
+  {
+   "id": "M03",
+   "what": "the border rank of wedge_4 over Q is at least 9",
+   "uses": "WedgeRank.koszul_border_lb_all_n",
+   "accepted_with": "8",
+   "refused_with": "9",
+   "message": "Type mismatch",
+   "false_because": "the border rank is 8 (Theorem 3)",
+   "text": "theorem m03 (r : Nat) (h : HasBorderRank 4 (wedgeTensor (F := QRat) 4) r) : <?> ≤ r :=\n  koszul_border_lb_all_n QRat.charNeTwo 4 r (by omega) h\n"
+  },
+  {
+   "id": "M04",
+   "what": "the border rank of wedge_3 over F_2 is at least 5",
+   "uses": "WedgeRank.koszul_border_lb_all_n",
+   "accepted_with": "GF3",
+   "refused_with": "GF2",
+   "message": "proved that the proposition",
+   "false_because": "over F_2 the border rank is 4 (S01 in checks.py)",
+   "text": "theorem m04 (r : Nat) (h : HasBorderRank 3 (wedgeTensor (F := <?>) 3) r) : 5 ≤ r :=\n  koszul_border_lb_all_n (by unfold Field.CharNeTwo; decide) 3 r (by omega) h\n"
+  },
+  {
+   "id": "M05",
+   "what": "K_3 is injective over F_2",
+   "uses": "WedgeRank.koszul_wedge_injective",
+   "accepted_with": "GF3",
+   "refused_with": "GF2",
+   "message": "proved that the proposition",
+   "false_because": "over F_2 the vector that is 1 on the triple block is in the kernel (Theorem 2b)",
+   "text": "theorem m05 (v : Fin 3 × Pair 3 → <?>) (h : ∀ w q, koszulApply 3 (wedgeTensor 3) v (w, q) = 0) : ∀ w q, v (w, q) = 0 :=\n  koszul_wedge_injective (by unfold Field.CharNeTwo; decide) 3 v h\n"
+  },
+  {
+   "id": "M06",
+   "what": "the border rank of wedge_6 over Q is at most 17",
+   "uses": "WedgeRank.ExactBorderUB.wedge_border_ub_all_n",
+   "accepted_with": "18",
+   "refused_with": "17",
+   "message": "Type mismatch",
+   "false_because": "the border rank is 18 (Theorem 3)",
+   "text": "theorem m06 : HasBorderRank 6 (wedgeTensor (F := QRat) 6) <?> :=\n  ExactBorderUB.wedge_border_ub_all_n QRat.charNeTwo 6\n"
+  },
+  {
+   "id": "M07",
+   "what": "Theorem 3 gives eight products for wedge_4 over F_2",
+   "uses": "WedgeRank.ExactBorderUB.wedge_border_ub_all_n",
+   "accepted_with": "GF3",
+   "refused_with": "GF2",
+   "message": "proved that the proposition",
+   "not_false": "The changed statement is true: S01 in checks.py has eight products over F_2. That Lean refuses it here shows only that Theorem 3 does not apply in characteristic 2.",
+   "text": "theorem m07 : HasBorderRank 4 (wedgeTensor (F := <?>) 4) 8 :=\n  ExactBorderUB.wedge_border_ub_all_n (by unfold Field.CharNeTwo; decide) 4\n"
+  },
+  {
+   "id": "M08",
+   "what": "the sign of e_r in the right factor of U+(r, s) is reversed",
+   "file": "WedgeRank/ExactBorderUB.lean",
+   "breaks": "all_weighted_eval",
+   "false_because": "the changed products do not give wedge_n: for n = 4 the coefficient of t^4 in entry (0, 0) of pair (0, 1) is 1 instead of 0",
+   "old": "  (-dlt y r) + dlt y s + (if 1 ≤ r then -(1 : F) else 0) * dlt y (a + r) + half F * dlt y (a + s)",
+   "new": "  (dlt y r) + dlt y s + (if 1 ≤ r then -(1 : F) else 0) * dlt y (a + r) + half F * dlt y (a + s)"
+  },
+  {
+   "id": "M09",
+   "what": "w_s instead of w_s/2 in the left factor of U+(r, s)",
+   "file": "WedgeRank/ExactBorderUB.lean",
+   "breaks": "all_weighted_eval",
+   "false_because": "the changed products do not give wedge_n; for n = 4 this is N03 in checks.py",
+   "old": "  dlt x r + dlt x s + (if 1 ≤ r then two F else 1) * dlt x (a + r) + half F * dlt x (a + s)",
+   "new": "  dlt x r + dlt x s + (if 1 ≤ r then two F else 1) * dlt x (a + r) + 1 * dlt x (a + s)"
+  },
+  {
+   "id": "M10",
+   "what": "the border rank is smaller than the rank for n = 3",
+   "uses": "WedgeRank.wedge_complete_rank_and_border_rank",
+   "accepted_with": "4",
+   "refused_with": "3",
+   "message": "omega could not prove the goal",
+   "false_because": "both numbers are 5 for n = 3",
+   "text": "theorem m10 : (<?> * <?> + 1) / 2 < choose2 <?> + <?> - 1 :=\n  (wedge_complete_rank_and_border_rank QRat.charNeTwo <?> (by omega)).2.2.2.2.2 (by omega)\n"
+  }
+ ]
+}

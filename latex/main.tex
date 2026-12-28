@@ -1,0 +1,1616 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,headheight=14pt,headsep=10pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[-]{encoding=T1,family=tt*}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfauthor={Keven Crick},
+  pdftitle={Exact Border Rank of the Exterior Product Tensor wedge\_n Over Every Field of Characteristic Not 2: ceil(n\textasciicircum 2/2), Characteristic-2 Koszul Kernel, and Linear Rank Separation},
+  pdfsubject={Algebraic Complexity (cs.CC); Algebraic Geometry (math.AG); Rings and Algebras (math.RA); Formal Verification (cs.LO)},
+  pdfkeywords={exterior product tensor, border rank, tensor rank, Koszul flattening, characteristic 2, monomial degeneration, Lean 4, formal verification}
+]{hyperref}
+
+% Layout hygiene: prevent overfull boxes, orphaned floats past References, and wide bib gaps
+\emergencystretch=3em
+\setlength{\parskip}{0pt}
+\raggedbottom
+\makeatletter
+\def\fps@table{htbp}
+\def\fps@figure{htbp}
+\makeatother
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\setlength{\bibsep}{0.6pt plus 0.2pt}
+
+% Reusable table column types
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% Section & caption styling
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{5pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt plus 1.5pt minus 1pt}{3.5pt plus 0.5pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Exact Border Rank of the Exterior Product Tensor $\wedge_n$ Over Every Field of Characteristic $\neq 2$}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newenvironment{namedtheorem}[1]{%
+  \renewcommand{\themaintheorem}{#1}%
+  \renewcommand{\theHmaintheorem}{#1}%
+  \addtocounter{maintheorem}{-1}%
+  \begin{maintheorem}%
+}{\end{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Author identity macros
+\newcommand{\KevenAuthorName}{Keven Crick}
+\newcommand{\KevenAuthorAffiliation}{Independent Researcher}
+\newcommand{\KevenAuthorEmail}{kevencrick@icloud.com}
+\newcommand{\KevenAuthorORCID}{0009-0005-1705-5205}
+\newcommand{\KevenAuthorBlock}{%
+  {\large \KevenAuthorName\par}%
+  \vspace{3pt}%
+  {\small \KevenAuthorAffiliation \quad\textperiodcentered\quad
+   \href{mailto:\KevenAuthorEmail}{\KevenAuthorEmail} \quad\textperiodcentered\quad
+   ORCID \href{https://orcid.org/\KevenAuthorORCID}{\KevenAuthorORCID}\par}%
+}
+
+% Standard macros
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\textup{\texttt{#1}}}
+\newcommand{\pathcode}[1]{\textup{\nolinkurl{#1}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\trans}{\mathsf{T}}
+\newcommand{\brank}{\underline{R}}
+\newcommand{\Pair}{\operatorname{Pair}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\charF}{\operatorname{char}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{13.4}{16.6}\selectfont\bfseries
+Exact Border Rank of the Exterior Product Tensor $\wedge_n$ Over Every Field of\\[1pt]
+Characteristic $\ne 2$: $\brank_F(\wedge_n) = \ceil{n^2 / 2}$, Characteristic-$2$ Koszul Kernel,\\[1pt]
+and Linear Rank Separation\par}
+\vspace{9pt}
+\KevenAuthorBlock
+\vspace{6pt}
+{\footnotesize
+Version 1.0.0 \quad\textperiodcentered\quad December 28, 2026 \quad\textperiodcentered\quad Apache-2.0\\
+DOI: \doi{10.5281/zenodo.25728690} \quad\textperiodcentered\quad Concept DOI: \doi{10.5281/zenodo.25728689}\\
+Repository: \url{https://github.com/Keven-Crick/exterior-product-exact-border-rank}\par}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+For every integer $n \ge 2$ and every field $F$, let $\wedge_n \colon F^n \times F^n \to \Lambda^2(F^n)$ denote the canonical exterior product tensor (equivalently, skew-symmetric matrix--vector multiplication). Over $\C$, Wu (\code{arXiv:2405.05895v1}, 2024) established the Koszul flattening lower bound $\brank_{\C}(\wedge_n) \ge \ceil{n^2 / 2}$ (recovered by another route via equivariant pure free resolutions by Gondi, \code{arXiv:2508.17845v2}, 2025/2026), determined $\brank_{\C}(\wedge_n) = 5, 8, 13$ for $n = 3, 4, 5$ (with $n = 3$ already known over every field of characteristic $\ne 2$ from Derksen--Makam, 2019), and proved the general upper bound $\brank_{\C}(\wedge_n) \le \binom{n}{2} + n - 2$, leaving open intervals between $\ceil{n^2 / 2}$ and $\binom{n}{2} + n - 2$ for every $n \ge 6$. In this work we resolve the exact algebraic border rank of $\wedge_n$ over every field $F$ with $\charF F \ne 2$ for all $n \ge 2$:
+\[
+\brank_F(\wedge_n) = \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2},
+\qquad
+R_F(\wedge_n) - \brank_F(\wedge_n) = \floor{n / 2} - 1.
+\]
+The lower bound holds over every field with $\charF F \ne 2$ via an elementary explicit integer left inverse $C_n K_n = 2 I_N$ of the signed-Hodge $p = n - 2$ Mode-A Koszul flattening $K_n$ (decomposing into $1 \times 1$ identity blocks and $\binom{n}{3}$ disjoint $3 \times 3$ blocks of determinant $-2$) paired with a discrete-valuation-ring right-kernel theorem over $F[[t]]$, eliminating characteristic-$0$ representation theory. The matching upper bound is witnessed for all $n \ge 2$ by a closed-form $\Z[\frac{1}{2}][t]$ half-split monomial degeneration of linear degree $D = 2\floor{n/2}$ (with denominators dividing $2$; dividing output curves by $t$ reduces the degree to $2\floor{n/2} - 1$ for every $n \ge 2$), closing every open interval for $n \ge 6$ and yielding strict linear rank--border-rank separation for all $n \ge 4$. In characteristic $2$, we give an exact all-$n$ coordinatewise characterization of $\ker K_n$, whose immediate counting corollary is $\dim_F(\ker K_n) = \binom{n}{3}$ and $\rank_F(K_n) = n\binom{n}{2} - \binom{n}{3} = n(n-1)(n+1)/3$. The hypothesis $\charF F \ne 2$ is sharp already at $n = 3$, where the four-cube identity (Pullagurla, \code{doi:10.5281/zenodo.25594955}, Prop.~1.4) combined with the rank-$8$ Koszul flattening (Krishna--Makam, 2021) gives $\brank_F(\wedge_3) = 4 < 5$. All five theorems—including a machine-checked proof of the exact ordinary rank $R_F(\wedge_n) = \binom{n}{2} + n - 1$ over every field—are formalized end-to-end in zero-dependency pure-\code{Init} Lean~4.37.0 ($169/169$ public theorems audited under standard kernel axioms only, dual-ISA \code{leanchecker --fresh Audit} verified on \code{x86\_64} and \code{aarch64}, cross-checked on \code{x86\_64} only by the Rust type checker \code{nanoda}, exact zero-float Python arithmetic, and $19 + 1$ fail-closed adversarial/singularity controls).
+\end{abstract}
+
+\section{Introduction, Main Results, and Prior Art}
+\label{sec:intro}
+
+Determining the exact tensor rank and border rank of canonical bilinear maps is a central problem in algebraic complexity theory and the geometry of secant varieties~\cite{Strassen1969,Strassen1983,BurgisserClausenShokrollahi1997,Landsberg2012,Landsberg2017,Blaser2013}. While ordinary tensor rank $R_F(T)$ counts the minimum number of rank-$1$ bilinear products required to compute $T$ exactly over a field $F$, border rank $\brank_F(T)$ allows infinitesimal degenerations parameterized by a formal variable $t$~\cite{BiniCapovaniRomaniLotti1979,Bini1980,Schonhage1981}. Exact infinite families where both $R_F(T)$ and $\brank_F(T)$ are determined sharply—and where their gap $R_F(T) - \brank_F(T)$ is known exactly rather than only asymptotically—remain rare~\cite{Zuiddam2017Gap,ConnerGesmundoLandsbergVentura2022,JelisiejewLandsbergPal2024}.
+
+The canonical bilinear exterior product
+\[
+\wedge_n \colon F^n \times F^n \longrightarrow \Lambda^2(F^n), \qquad (u, v) \longmapsto u \wedge v,
+\]
+with coordinate entries $(u \wedge v)_{i,j} = u_i v_j - u_j v_i$ for $0 \le i < j < n$, is one of the most fundamental $\GL(V)$-invariant tensors in multilinear algebra. Under the standard identification of $\Lambda^2(F^n)^*$ with alternating $n \times n$ matrices $\Alt_n(F)$, $\wedge_n$ is equivalently the structure tensor of skew-symmetric matrix--vector multiplication $(M, v) \mapsto M v$~\cite{YeLim2018,FawziEtAl2022}, and at $n = 3$ it coincides with the $3 \times 3$ cross product and determinant tensor $\det_3$~\cite{KrishnaMakam2021,ConnerHarperLandsberg2023}.
+
+\subsection{Statement of Main Results}
+\label{sec:mainresults}
+
+Let $F$ be an arbitrary commutative field, $n \ge 2$ an integer, and $\Pair(n) = \{(i, j) \in \{0, \dots, n-1\}^2 : i < j\}$ of cardinality $\binom{n}{2} = n(n-1)/2$. The tensor $\wedge_n \in F^n \otimes F^n \otimes F^{\Pair(n)}$ has entries
+\[
+T_{\wedge_n}(x, y, (i, j)) =
+\begin{cases}
+ 1 & \text{if } (x, y) = (i, j),\\
+-1 & \text{if } (x, y) = (j, i),\\
+ 0 & \text{otherwise.}
+\end{cases}
+\]
+We write $R_F(\wedge_n)$ for the ordinary tensor rank over $F$ and $\brank_F(\wedge_n)$ for the \emph{algebraic border rank} over formal power series $F[[t]]$: the least $r \in \N$ for which there exist $D \in \N$ and formal curves $a_\alpha, b_\alpha \in (F[[t]])^n$, $c_\alpha \in (F[[t]])^{\Pair(n)}$ ($0 \le \alpha < r$) satisfying
+\begin{equation}
+\label{eq:borderdef}
+\sum_{\alpha=0}^{r-1} a_\alpha(t) \otimes b_\alpha(t) \otimes c_\alpha(t) = t^D \, T_{\wedge_n} + O(t^{D+1}).
+\end{equation}
+Over $\C$ (or any algebraically closed field of characteristic~$0$), algebraic border rank agrees with Zariski-closure geometric border rank via standard curve selection~\cite{Landsberg2012,BurgisserClausenShokrollahi1997}, while~\eqref{eq:borderdef} remains well-defined over every field $F$, including finite fields and fields of positive characteristic. Throughout, we write $\ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}$ and $\ceil{n / 2} = \floor{(n + 1) / 2}$; note that $(n^2 + 1)/2$ is a non-integer whenever $n$ is even, whereas Lean's truncating integer division \code{(n * n + 1) / 2} denotes the floor $\floor{(n^2 + 1) / 2}$.
+
+Our five theorems establish the complete ordinary-rank theory of $\wedge_n$ over every field, the complete border-rank and separation theory over every field with $\charF F \ne 2$, and the exact characteristic-$2$ Koszul kernel characterization for all $n$ (leaving characteristic-$2$ border rank outside these five Lean theorems: $\brank_F(\wedge_2) = 2$ follows from \code{wedge\_border\_lb\_two}, $\brank_F(\wedge_3) = 4$ is a desk/Python sharpness remark in Section~\ref{sec:char2}, and $n \ge 4$ remains open). Every theorem below corresponds $1{:}1$ to a machine-checked theorem in our zero-dependency pure-\code{Init} Lean~4.37.0 package \code{WedgeRank}.
+
+\begin{namedtheorem}{1}[Exact Ordinary Tensor Rank Over Every Field; \code{WedgeRank.wedge\_exact\_rank\_all\_fields}]
+\label{thm:1}
+For every field $F$ (of arbitrary characteristic, finite or infinite) and every integer $n \ge 2$,
+\[
+R_F(\wedge_n) = \binom{n}{2} + n - 1.
+\]
+\end{namedtheorem}
+
+Theorem~\ref{thm:1} was previously proved mathematically by Liu~\cite{Liu2026PermanentRank} (\S6, Thm.~6.1) and Arab~\cite{Arab2026Clifford} (Thm.~2), building on Ye--Lim~\cite{YeLim2018} (\S15), Krishna--Makam~\cite{KrishnaMakam2021} (Thm.~1.3), and Fawzi et al.~\cite{FawziEtAl2022} (Fig.~4); here we provide a self-contained characteristic-free proof and a complete pure-\code{Init} Lean~4.37.0 formalization anchoring Theorems~\ref{thm:2a}--\ref{thm:4}.
+
+Next, let $K_n \colon F^{n\binom{n}{2}} \to F^{n\binom{n}{2}}$ denote the signed-Hodge $p = n - 2$ Mode-A Koszul flattening of $\wedge_n$, acting on $v \colon \{0, \dots, n-1\} \times \Pair(n) \to F$ by
+\begin{equation}
+\label{eq:koszulintro}
+(K_n v)(w, q) = \sum_{j=0}^{n-1} \sum_{p \in \Pair(n)} \bigl(\delta_{w, p_2} T_{\wedge_n}(p_1, j, q) - \delta_{w, p_1} T_{\wedge_n}(p_2, j, q)\bigr) v(j, p),
+\end{equation}
+where $p = (p_1, p_2)$ with $p_1 < p_2$.
+
+\begin{namedtheorem}{2a}[Koszul Border-Rank Lower Bound for $\charF F \ne 2$; \code{WedgeRank.koszul\_border\_lb\_all\_n}]
+\label{thm:2a}
+For every field $F$ with $\charF F \ne 2$ and every integer $n \ge 2$,
+\[
+\brank_F(\wedge_n) \ge \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}.
+\]
+In particular, there exists an explicit integer-entry matrix $C_n$ (consisting of $1 \times 1$ blocks with entry $2$ and $\binom{n}{3}$ disjoint $3 \times 3$ blocks) such that $C_n K_n = 2 I_{n\binom{n}{2}}$ over every field $F$ (mechanized as \code{koszulInv\_comp\_koszul}, and holding verbatim over $\Z$), making $K_n$ injective and invertible whenever $\charF F \ne 2$ (\code{koszul\_wedge\_injective}).
+\end{namedtheorem}
+
+Over $\C$, Theorem~\ref{thm:2a} was proved by Wu~\cite{Wu2024} (\S5.1, Cor.~1, via $p = 1$ Koszul flattenings and the Pieri resolutions of Sam--Weyman~\cite{SamWeyman2011}, and reproved in \S6.2 via border apolarity~\cite{BuczynskaBuczynski2021}) and recovered by another route for $n \ge 3$ by Gondi~\cite{Gondi2025} (Remark~6.1.2, Eq.~(6.1.3), via equivariant pure free resolutions~\cite{EisenbudFloystadWeyman2011}, where $r < n - 1$ specializes at $r = 1$ for $n \ge 3$; $n = 2$ is a rank-$2$ bilinear form); at $n = 3$, Derksen and Makam~\cite{DerksenMakam2019} (\code{arXiv:1709.06131v1}, Lemma~1.11) already proved $\brank_F(\det\nolimits_3) \ge 5$ across every field with $\charF F \ne 2$ from the same $1 \times 1$ and $3 \times 3$ block structure of the $9 \times 9$ flattening (while noting its characteristic-$2$ rank drop by~$1$). Our proof via $C_n K_n = 2 I_N$ and the $F[[t]]$ right-kernel theorem removes all characteristic-$0$ representation theory and extends the all-$n$ bound to every field with $\charF F \ne 2$.
+
+\begin{namedtheorem}{2b}[Exact Characteristic-$2$ Koszul Kernel; \code{WedgeRank.koszul\_wedge\_char2\_kernel\_iff}]
+\label{thm:2b}
+Let $F$ be any field with $\charF F = 2$ and let $n \in \N$. A vector $v \colon \{0, \dots, n-1\} \times \Pair(n) \to F$ lies in $\ker K_n$ if and only if:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=2.2em]
+  \item $v(w, q) = 0$ for every repeated-index coordinate $(w, q)$ with $w \in \{q_1, q_2\}$; and
+  \item for every ordered triple $0 \le x < y < z < n$,
+  \[
+  v\bigl(x, (y, z)\bigr) = v\bigl(y, (x, z)\bigr) = v\bigl(z, (x, y)\bigr).
+  \]
+\end{enumerate}
+\end{namedtheorem}
+
+\begin{corollary}[Characteristic-$2$ Kernel Dimension and Flattening Rank]
+\label{cor:char2rank}
+Over every field $F$ with $\charF F = 2$ and every $n \ge 2$, the $\binom{n}{3}$ triple-indicator vectors form a basis of $\ker K_n$, so
+\[
+\dim_F(\ker K_n) = \binom{n}{3},
+\qquad
+\rank_F(K_n) = n\binom{n}{2} - \binom{n}{3} = \frac{n(n-1)(n+1)}{3}.
+\]
+\end{corollary}
+
+Corollary~\ref{cor:char2rank} follows immediately from Theorem~\ref{thm:2b} by counting the $\binom{n}{3}$ pairwise disjoint three-element triple blocks; we state it explicitly as a mathematical corollary rather than a separately kernel-checked Lean theorem (and cross-check the exact rank mod~$2$ for $n = 2, \dots, 8$ in \pathcode{repro/checks.py}). At $n = 3$, the characteristic-$2$ drop of the full $9 \times 9$ Koszul flattening from rank $9$ to rank $8$ (where the single $3 \times 3$ block drops from rank $3$ to rank $2$) was noted by Derksen and Makam~\cite{DerksenMakam2019} (Lemma~1.11, and Lemma~1.13 for $\brank_F(\operatorname{per}_3) \ge 4$) and Krishna and Makam~\cite{KrishnaMakam2021} (\S3.1, Prop.~3.5 and Problem~3.7; numbered \S3.2 and Problem~3.5 in arXiv~v1).
+
+\begin{namedtheorem}{3}[Exact All-$n$ Border Rank for $\charF F \ne 2$; \code{wedge\_exact\_border\_rank\_all\_n}]
+\label{thm:3}
+For every field $F$ with $\charF F \ne 2$ and every integer $n \ge 2$,
+\[
+\brank_F(\wedge_n) = \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}.
+\]
+The upper bound is witnessed uniformly by an explicit closed-form monomial degeneration over $\Z[\frac{1}{2}][t]$ of degree $D = 2\floor{n/2}$ whose coefficients have denominators dividing $2$.
+\end{namedtheorem}
+
+Moreover, every output curve $c_\alpha(t)_p$ in this witness is divisible by $t$, so dividing all output curves by $t$ yields a degeneration of degree $D - 1 = 2\floor{n/2} - 1$ for every $n \ge 2$ (Remark~\ref{rem:degreereduction}, desk/Python-verified, not mechanized in Lean). Theorem~\ref{thm:3} resolves every open border-rank interval left by Wu~\cite{Wu2024} (\S5.2) for $n \ge 6$—specifically $\brank_F(\wedge_6) = 18$, $\brank_F(\wedge_7) = 25$, $\brank_F(\wedge_8) = 32$, $\brank_F(\wedge_9) = 41$, $\brank_F(\wedge_{10}) = 50$, and all higher $n$. For small $n$: $n = 2$ is elementary; $n = 3$ was already proved across every field with $\charF F \ne 2$ by Derksen and Makam~\cite{DerksenMakam2019} (Lemma~1.11 and Cor.~1.12; Wu's $T_3$ curve in~\cite{Wu2024} \S5.2 is also denominator-free); and for $n = 4, 5$, Theorem~\ref{thm:3} extends the complex values of Wu~\cite{Wu2024} (Props.~5--6, Cor.~2), Conner (in~\cite{Wu2024} \S5.2, eq.~(1)), Conner--Gesmundo--Landsberg--Ventura~\cite{ConnerGesmundoLandsbergVentura2022} (Prop.~3.2), and Strassen~\cite{Strassen1983} (Thm.~4.6, Cor.~3.10) from $\C$ and $\Z[\frac{1}{4}]$ to every field of characteristic $\ne 2$ with denominators dividing~$2$.
+
+\begin{namedtheorem}{4}[Exact Linear Rank--Border-Rank Separation; \code{wedge\_complete\_rank\_and\_border\_rank}]
+\label{thm:4}
+For every field $F$ with $\charF F \ne 2$ and every integer $n \ge 2$,
+\[
+R_F(\wedge_n) - \brank_F(\wedge_n) = \floor{n / 2} - 1.
+\]
+In particular, $\brank_F(\wedge_n) < R_F(\wedge_n)$ if and only if $n \ge 4$, with strict linear gap growing as $n / 2 - O(1)$.
+\end{namedtheorem}
+
+Table~\ref{tab:values} and Figure~\ref{fig:values} summarize the exact values for $n = 2, \dots, 10$, comparing them against the previously known complex bounds of Wu~\cite{Wu2024} and the characteristic-$2$ regime discussed in Section~\ref{sec:char2}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact ordinary rank $R_F(\wedge_n)$ (Theorem~\ref{thm:1}, arbitrary characteristic), exact algebraic border rank $\brank_F(\wedge_n)$ (Theorem~\ref{thm:3}, $\charF F \ne 2$), exact separation $R_F(\wedge_n) - \brank_F(\wedge_n)$ (Theorem~\ref{thm:4}), previously known complex range in Wu~\cite{Wu2024} (\S5), and characteristic-$2$ status (Section~\ref{sec:char2}) for $n = 2, \dots, 10$.}
+\label{tab:values}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrll@{}}
+\toprule
+$n$ & $R_F(\wedge_n)$ & $\brank_F(\wedge_n)$ ($\charF \ne 2$) & Gap $\floor{n/2}-1$ & Wu~\cite{Wu2024} over $\C$ & $\charF F = 2$ border rank & Status ($\charF \ne 2$) \\
+\midrule
+2  & 2  & 2  & 0 & —      & $2$ (exact, all char) & Elementary \\
+3  & 5  & 5  & 0 & $5$    & $4 < 5$ (sharp~\cite{Pullagurla2026Char2Det3,KrishnaMakam2021,DerksenMakam2019}) & Known $\charF \ne 2$~\cite{DerksenMakam2019} \\
+4  & 9  & 8  & 1 & $8$    & $\in \{7, 8\}$ (open) & $\Z[\frac{1}{2}][t]$, deg $3$ (Lean $D{=}4$) \\
+5  & 14 & 13 & 1 & $13$   & $\in [10, 13]$ (open) & Extends to $\charF \ne 2$ \\
+6  & 20 & 18 & 2 & $18\text{--}19$ & $\in [14, 19]$ (open) & Closed: $18$ \\
+7  & 27 & 25 & 2 & $25\text{--}26$ & $\in [19, 26]$ (open) & Closed: $25$ \\
+8  & 35 & 32 & 3 & $32\text{--}34$ & $\in [24, 34]$ (open) & Closed: $32$ \\
+9  & 44 & 41 & 3 & $41\text{--}43$ & $\in [30, 43]$ (open) & Closed: $41$ \\
+10 & 54 & 50 & 4 & $50\text{--}53$ & $\in [37, 53]$ (open) & Closed: $50$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[font=\sffamily\fontsize{7.4}{9}\selectfont, sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.8}{8.3}\selectfont}, ti/.style={inner sep=0pt, font=\sffamily\fontsize{6.2}{7.5}\selectfont}, pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{8}{9.6}\selectfont}]
+\begin{axis}[name=big, scale only axis, clip=false, axis line style={black!55, line width=0.4pt}, tick style={black!55, line width=0.4pt}, tick align=outside, tick pos=left, major tick length=2pt, grid style={black!10, line width=0.3pt}, every tick label/.append style={font=\sffamily\fontsize{6.8}{8}\selectfont}, xticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}}, yticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}}, label style={font=\sffamily\fontsize{7}{8.4}\selectfont}, width=8.35cm, height=5.9cm, xmin=1.5, xmax=10.5, ymin=0, ymax=58, xtick={2,...,10}, ytick={0,10,...,50}, ymajorgrids=true]
+\fill[okSky!75] (axis cs:5.8,18) rectangle (axis cs:6.2,19);
+\fill[okSky!75] (axis cs:6.8,25) rectangle (axis cs:7.2,26);
+\fill[okSky!75] (axis cs:7.8,32) rectangle (axis cs:8.2,34);
+\fill[okSky!75] (axis cs:8.8,41) rectangle (axis cs:9.2,43);
+\fill[okSky!75] (axis cs:9.8,50) rectangle (axis cs:10.2,53);
+\addplot[okRed, line width=0.7pt, mark=square*, mark size=1.5pt] coordinates {(2,2) (3,5) (4,9) (5,14) (6,20) (7,27) (8,35) (9,44) (10,54)};
+\addplot[okBlue, line width=0.7pt, mark=*, mark size=1.7pt] coordinates {(2,2) (3,5) (4,8) (5,13) (6,18) (7,25) (8,32) (9,41) (10,50)};
+\addplot[only marks, okPurple!75!black, mark=diamond*, mark size=2.5pt] coordinates {(3,4)};
+\node[sm, anchor=east, align=right, text=okRed!85!black] at (axis cs:8.45,44.5) {rank $\binom n2+n-1$,\\ every field};
+\node[sm, anchor=west, align=left, text=okBlue] at (axis cs:7.25,17.3) {border rank $\lceil n^2/2\rceil$,\\ characteristic not 2};
+\draw[okBlue, line width=0.4pt] (axis cs:7.40,20.6) -- (axis cs:7.10,24.4);
+\node[sm, anchor=west, align=left, text=okPurple!75!black] at (axis cs:3.75,2.6) {border rank 4 for $n=3$ in characteristic 2};
+\draw[okPurple!75!black, line width=0.4pt] (axis cs:3.68,2.9) -- (axis cs:3.16,3.8);
+\node[sm, anchor=east] at ([yshift=-0.235cm]axis cs:1.45,0) {$n$};
+\node[sm, anchor=base east, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:1.45,0) {rank};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:2,0) {2};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:3,0) {5};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:4,0) {9};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:5,0) {14};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:6,0) {20};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:7,0) {27};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:8,0) {35};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:9,0) {44};
+\node[sm, anchor=base, text=okRed!85!black] at ([yshift=-0.62cm]axis cs:10,0) {54};
+\node[sm, anchor=base east, text=okBlue] at ([yshift=-0.95cm]axis cs:1.45,0) {border rank};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:2,0) {2};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:3,0) {5};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:4,0) {8};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:5,0) {13};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:6,0) {18};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:7,0) {25};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:8,0) {32};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:9,0) {41};
+\node[sm, anchor=base, text=okBlue] at ([yshift=-0.95cm]axis cs:10,0) {50};
+\node[sm, anchor=base east, text=black!65] at ([yshift=-1.28cm]axis cs:1.45,0) {before, over $\mathbb C$};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:3,0) {5};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:4,0) {8};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:5,0) {13};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:6,0) {18--19};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:7,0) {25--26};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:8,0) {32--34};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:9,0) {41--43};
+\node[sm, anchor=base, text=black!65] at ([yshift=-1.28cm]axis cs:10,0) {50--53};
+\node[pl] at ([xshift=-1.75cm, yshift=0.22cm]rel axis cs:0,1) {\textbf{(a)}~Rank and border rank of $\wedge_n$};
+\end{axis}
+\begin{axis}[name=gap, scale only axis, clip=false, axis line style={black!55, line width=0.4pt}, tick style={black!55, line width=0.4pt}, tick align=outside, tick pos=left, major tick length=2pt, grid style={black!10, line width=0.3pt}, every tick label/.append style={font=\sffamily\fontsize{6.8}{8}\selectfont}, xticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}}, yticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}}, label style={font=\sffamily\fontsize{7}{8.4}\selectfont}, at={(big.north east)}, xshift=1.05cm, anchor=north west, width=5.05cm, height=5.9cm, xmin=1.5, xmax=10.5, ymin=-1.6, ymax=4.7, xtick={2,...,10}, ytick={-1,0,...,4}, ymajorgrids=true]
+\fill[okSky!75] (axis cs:5.76,0) rectangle (axis cs:6.24,1);
+\fill[okSky!75] (axis cs:6.76,0) rectangle (axis cs:7.24,1);
+\fill[okSky!75] (axis cs:7.76,0) rectangle (axis cs:8.24,2);
+\fill[okSky!75] (axis cs:8.76,0) rectangle (axis cs:9.24,2);
+\fill[okSky!75] (axis cs:9.76,0) rectangle (axis cs:10.24,3);
+\addplot[okRed, line width=0.7pt, mark=square*, mark size=1.6pt] coordinates {(2,0) (3,0) (4,1) (5,1) (6,2) (7,2) (8,3) (9,3) (10,4)};
+\addplot[black!65, densely dashed, line width=0.6pt, mark=triangle*, mark size=2pt, mark options={solid, fill=white, line width=0.5pt}] coordinates {(4,0) (5,0) (6,1) (7,1) (8,2) (9,2) (10,3)};
+\addplot[okBlue, line width=0.7pt, mark=*, mark size=1.8pt] coordinates {(2,0) (3,0) (4,0) (5,0) (6,0) (7,0) (8,0) (9,0) (10,0)};
+\draw[-stealth, okPurple!75!black, line width=0.7pt] (axis cs:3,-0.17) -- (axis cs:3,-0.80);
+\addplot[only marks, okPurple!75!black, mark=diamond*, mark size=2.8pt] coordinates {(3,-1)};
+\node[sm, anchor=west, align=left, text=okPurple!75!black] at (axis cs:3.45,-1.02) {characteristic 2, $n=3$:\\ 4 instead of 5};
+\node[sm, anchor=west, align=left, text=okRed!85!black] at (axis cs:1.85,3.55) {rank: $\lfloor n/2\rfloor-1$\\ above the border rank};
+\node[pl] at ([xshift=-0.55cm, yshift=0.22cm]rel axis cs:0,1) {\textbf{(b)}~Distance to $\lceil n^2/2\rceil$};
+\node[sm, anchor=east] at ([yshift=-0.235cm]axis cs:1.45,-1.6) {$n$};
+\draw[black!65, densely dashed, line width=0.6pt] ([xshift=-0.42cm, yshift=-0.67cm]axis cs:1.5,-1.6) -- ([xshift=0.02cm, yshift=-0.67cm]axis cs:1.5,-1.6);
+\node[inner sep=0pt, fill=white, text=black!65, font=\fontsize{6}{6}\selectfont] at ([xshift=-0.20cm, yshift=-0.66cm]axis cs:1.5,-1.6) {$\vartriangle$};
+\node[sm, anchor=base west] at ([xshift=0.10cm, yshift=-0.735cm]axis cs:1.5,-1.6) {upper bound $\binom{n+1}2-2$ of Wu over $\mathbb C$};
+\fill[okSky!75] ([xshift=-0.33cm, yshift=-1.16cm]axis cs:1.5,-1.6) rectangle ++(0.26cm,0.17cm);
+\node[sm, anchor=base west] at ([xshift=0.10cm, yshift=-1.15cm]axis cs:1.5,-1.6) {left open before; the lower end is the value};
+\end{axis}
+\end{tikzpicture}
+\caption{Rank and border rank of the exterior product tensor $\wedge_n$ for $n=2,\dots,10$. \textbf{(a)}~The rank $R_F(\wedge_n)=\binom n2+n-1$ over every field (vermillion, Theorem~1) and the border rank $\underline{R}_F(\wedge_n)=\lceil n^2/2\rceil=\lfloor(n^2+1)/2\rfloor$ over every field of characteristic not~2 (blue, Theorem~3). The last row of numbers gives what was known over $\mathbb C$ from Wu~(2024): the values for $n=3,4,5$, and for $n\ge6$ the intervals between his bounds $\lceil n^2/2\rceil$ and $\binom{n+1}2-2$ (light blue). \textbf{(b)}~The same numbers minus $\lceil n^2/2\rceil$. The rank lies $\lfloor n/2\rfloor-1$ above the border rank (Theorem~4), 4 at $n=10$, and the upper bound of Wu is the rank minus one for $n\ge4$. Theorem~3 closes the open intervals at their lower end. The hypothesis on the characteristic is needed: over every field of characteristic~2 the border rank of $\wedge_3$ is 4 (purple), not 5. For $n\ge4$ the value in characteristic~2 is open.}
+\label{fig:values}
+\end{figure}
+
+\subsection{Contribution Classification and Prior Art}
+\label{sec:priorart}
+
+To delineate precisely what is formally verified from the literature, what is rediscovered and extended, and what is new, Table~\ref{tab:contributions} assigns an explicit contribution badge to every theorem. For every result labeled \emph{Original Discovery} (Theorem~\ref{thm:2b} for general $n$, Theorem~\ref{thm:3} for $n \ge 6$, and Theorem~\ref{thm:4}), no counterpart was found in our dated literature search as of December 28, 2026 across arXiv, Crossref, OpenAlex, Zenodo, Hexagon, and GitHub; MathSciNet, zbMATH, paywalled journal full-text archives, and unindexed private repositories were not exhaustively searched, and we make no claim of priority.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-theorem contribution classification, Lean~4.37.0 identifiers, and prior-art boundaries.}
+\label{tab:contributions}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}P{1.95cm}P{2.35cm}P{4.85cm}Y@{}}
+\toprule
+Result & Contribution Badge & Lean Identifier & Prior Art \& Exact Extension \\
+\midrule
+Theorem~\ref{thm:1}\newline (Ordinary rank, all $n \ge 2$, all $F$) & \textbf{Formalization} & {\scriptsize\code{WedgeRank.}\newline\code{wedge\_exact\_rank\_all\_fields}} & Proved by Liu~\cite{Liu2026PermanentRank} (Thm.~6.1) and Arab~\cite{Arab2026Clifford} (Thm.~2), after Ye--Lim~\cite{YeLim2018}, Krishna--Makam~\cite{KrishnaMakam2021}, Fawzi et al.~\cite{FawziEtAl2022}. New: zero-dependency pure-\code{Init} Lean~4.37.0 proof. \\[3pt]
+Theorem~\ref{thm:2a}\newline (Border LB, $n \ge 2$, $\charF F \ne 2$) & \textbf{Rediscovery + Extension} & {\scriptsize\code{WedgeRank.}\newline\code{koszul\_border\_lb\_all\_n}} & Over $\C$ in Wu~\cite{Wu2024} (Cor.~1, via Sam--Weyman~\cite{SamWeyman2011}), recovered by another route by Gondi~\cite{Gondi2025} (Rem.~6.1.2, $n \ge 3$); $n = 3$ over all $\charF F \ne 2$ in Derksen--Makam~\cite{DerksenMakam2019} (Lem.~1.11). Extended to all $n$ and $\charF F \ne 2$ via explicit $C_n K_n = 2 I_N$ and $F[[t]]$ DVR kernel. \\[3pt]
+Theorem~\ref{thm:2b}\newline ($\charF F = 2$ kernel, all $n$) & \textbf{Original Discovery}\textsuperscript{$\dagger$} & {\scriptsize\code{WedgeRank.}\newline\code{koszul\_wedge\_char2\_kernel\_iff}} & At $n = 3$, Derksen--Makam~\cite{DerksenMakam2019} (Lem.~1.11) and Krishna--Makam~\cite{KrishnaMakam2021} (\S3.1, Prop.~3.5) noted the $9 \to 8$ rank drop. General-$n$ bidirectional coordinatewise kernel characterization (Cor.~\ref{cor:char2rank}: $\dim = \binom{n}{3}$). \\[3pt]
+Theorem~\ref{thm:3}\newline (Exact border rank, $n \ge 2$, $\charF F \ne 2$) & \textbf{Original Discovery}\textsuperscript{$\dagger$} ($n \ge 6$);\newline\textbf{Rediscovery + Extension} ($n = 3, 4, 5$) & {\scriptsize\code{WedgeRank.ExactBorderUB.}\newline\code{wedge\_exact\_border\_rank\_all\_n}} & $n = 3$ over all $\charF F \ne 2$ in Derksen--Makam~\cite{DerksenMakam2019} (Cor.~1.12; Wu \S5.2 $T_3$ curve is denominator-free); $n = 4, 5$ over $\C$ in Wu~\cite{Wu2024} (Props.~5--6, Cor.~2, Conner's $\Z[\frac{1}{4}]$ deg-$3$ curve), CGLV~\cite{ConnerGesmundoLandsbergVentura2022}, Strassen~\cite{Strassen1983}. Resolves all open intervals $n \ge 6$ via $\Z[\frac{1}{2}][t]$ half-split degeneration over every $\charF F \ne 2$. \\[3pt]
+Theorem~\ref{thm:4}\newline (Linear gap, $n \ge 2$, $\charF F \ne 2$) & \textbf{Original Discovery}\textsuperscript{$\dagger$} & {\scriptsize\code{WedgeRank.ExactBorderUB.}\newline\code{wedge\_rank\_border\_separation\_all\_n}} & Exact gap $1$ at $n = 4, 5$ over $\C$ followed from Wu's exact $\brank_{\C}(\wedge_4) = 8, \brank_{\C}(\wedge_5) = 13$ and Theorem~\ref{thm:1}, while Wu's general upper bound $\binom{n}{2} + n - 2$ yielded only gap $\ge 1$ for $n \ge 6$. Establishes exact linear separation $R_F(\wedge_n) - \brank_F(\wedge_n) = \floor{n/2} - 1$ for all $n \ge 2$, strict for $n \ge 4$. \\[3pt]
+Non-vacuity \& Controls & \textbf{Formalization} \& \textbf{Independent Verification} & {\scriptsize\code{WedgeRank.}\newline\code{nonvacuity\_all\_three\_characteristics}} & Concrete pure-\code{Init} field instances \code{GF2}, \code{GF3}, \code{QRat}; dual-ISA \code{leanchecker --fresh Audit}, \code{x86\_64}-only \code{nanoda}, exact Python, and $19 + 1$ controls. \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+{\scriptsize \textsuperscript{$\dagger$}No counterpart found in our dated literature search as of December 28, 2026; MathSciNet, zbMATH, and paywalled archives were not exhaustively searched.}
+\end{table}
+
+We situate our work within four intersecting lines of research:
+
+\paragraph{1. Ordinary tensor rank of $\wedge_n$ and structured bilinear maps.}
+Classical algebraic complexity established exact rank laws for matrix pencils, polynomial multiplication, associative algebras, and $3$-tensors of bounded matrix rank~\cite{Strassen1969,Strassen1973,Winograd1976,Grigoriev1978,JaJa1979,AtkinsonLloyd1980LAA,AtkinsonLloyd1980QJM,AlderStrassen1981}. Ye and Lim~\cite{YeLim2018} (\S15) formulated skew-symmetric matrix--vector multiplication as the tensor $\wedge_n$, showed $5 \le \brank_{\C}(\wedge_3) \le R_{\C}(\wedge_3) \le 6$ via Ottaviani's $9 \times 9$ flattening~\cite{Ottaviani2009} (Thm.~11, Prop.~12), and obtained the upper bound $R_{\C}(\wedge_n) \le n^2 - n - \ceil{(n-1)/2} + 1$ (Thm.~12; numbered Thm.~15.1, Prop.~15.2, Thm.~15.3 in arXiv~v2). Krishna and Makam~\cite{KrishnaMakam2021} (Thm.~1.3) proved $R_K(\det_3) = 5$ over every field $K$, settling $n = 3$, and Fawzi et al.~\cite{FawziEtAl2022} (Fig.~4) exhibited an explicit $\binom{n}{2} + n - 1$ bilinear algorithm. In late 2026, Liu~\cite{Liu2026PermanentRank} (\S6, Thm.~6.1) proved $R_F(\wedge_n) = \binom{n}{2} + n - 1$ over every field $F$ for all $n \ge 2$, and Arab~\cite{Arab2026Clifford} (Thm.~2) derived matching ordinary-rank bounds from vector Clifford products over rings and fields (see also Arab~\cite{Arab2026Structured} on coefficient rings of structured matrix products and Hopkins~\cite{Hopkins2026Cross7} on the $7$-dimensional cross product). Neither Liu~\cite{Liu2026PermanentRank} nor Arab~\cite{Arab2026Clifford} treats border rank.
+
+\paragraph{2. Border rank of $\GL(V)$-invariant tensors and constant-rank spaces.}
+Spaces of matrices of constant rank—and especially skew-symmetric spaces—have been studied extensively via vector bundles, syzygies, and Pieri/pure free resolutions~\cite{Fulton1997,Weyman2003,ManivelMezzetti2005,SamWeyman2011,EisenbudFloystadWeyman2011,FordLevinsonSam2018,LandsbergManivel2025,MarchesiMiroRoig2025}. Directly addressing $\wedge_n$ (denoted $T_k \in V^* \otimes V^* \otimes \Lambda^2 V$), Wu~\cite{Wu2024} (\S5) proved over $\C$ that $\brank_{\C}(T_k) \ge \ceil{k^2 / 2}$ (Cor.~1, using $p = 1$ Koszul flattenings and Sam--Weyman~\cite{SamWeyman2011}, and reproved in \S6.2 via border apolarity~\cite{BuczynskaBuczynski2021}), established $\brank_{\C}(T_3) = 5$ (Prop.~5, citing Conner--Gesmundo--Landsberg--Ventura~\cite{ConnerGesmundoLandsbergVentura2022} Prop.~3.2 and Strassen~\cite{Strassen1983} Thm.~4.6) and $\brank_{\C}(T_4) = 8$ (Prop.~6, citing Strassen~\cite{Strassen1983} Cor.~3.10, together with Austin Conner's explicit degree-$3$ $\Z[\frac{1}{4}]$ degeneration in \S5.2, eq.~(1)), deduced $\brank_{\C}(T_k) \le \binom{k+1}{2} - 2 = \binom{k}{2} + k - 2$ for $k \ge 4$ (Thm.~5) and $\brank_{\C}(T_5) = 13$ (Cor.~2), and explicitly left open the growing intervals $\ceil{k^2 / 2} \le \brank_{\C}(T_k) \le \binom{k}{2} + k - 2$ for all $k \ge 6$. Gondi~\cite{Gondi2025} (Remark~6.1.2, Eq.~(6.1.3)) generalized the complex lower bound to $V \otimes \Lambda^r V \to \Lambda^{r+1} V$ ($r < n - 1$), obtaining $\brank_{\C}(T_{(1^r),(1^{r+1})}) \ge \binom{n}{r+1}\frac{n}{n-r}$, which specializes at $r = 1$ (for $n \ge 3$) to $\ceil{n^2 / 2}$, without upper bounds or positive-characteristic results. Other works citing Wu treat syzygy bundles~\cite{MarchesiMiroRoig2025} or $3 \times 3$ symmetric matrix multiplication~\cite{Reed2026Sym3} rather than $\wedge_n$ border rank.
+
+\paragraph{3. Koszul flattenings, characteristic-$2$ obstructions, and neighboring structured tensors.}
+Koszul and Young flattenings, introduced by Ottaviani~\cite{Ottaviani2009} and Landsberg--Ottaviani~\cite{LandsbergOttaviani2013,LandsbergOttaviani2015}, remain the primary general lower-bound engine for border rank~\cite{Landsberg2015Explicit,Farnsworth2016,Derksen2016,LandsbergMichalek2017,DerksenMakam2019,ConnerHarperLandsberg2023,HanJuKim2025}, alongside recent investigations of linear and Kronecker--Koszul flattening barriers~\cite{Lovitz2026Barrier,Mesawi2026FlatteningBarriers}. Remarkably, for $\wedge_n$ in $\charF F \ne 2$, Theorem~\ref{thm:3} proves that the Mode-A Koszul flattening hits the \emph{exact} border rank for every $n \ge 2$ with zero barrier gap—a striking contrast to generic tensors and matrix multiplication. Equally striking is the sharp characteristic-$2$ transition: Derksen and Makam~\cite{DerksenMakam2019} (Lemma~1.11 and Cor.~1.12; see also Lemma~1.13 for $\brank_F(\operatorname{per}_3) \ge 4$) proved $\brank_F(\det\nolimits_3) = 5$ over every field with $\charF F \ne 2$ from the $1 \times 1$ and $3 \times 3$ block structure of the $9 \times 9$ flattening and noted its characteristic-$2$ rank drop by~$1$, Krishna and Makam~\cite{KrishnaMakam2021} (\S3.1, Prop.~3.5 and Problem~3.7) highlighted this rank drop ($9 \to 8$) while proving $R_F(\det\nolimits_3) = 5$ in all characteristics, and Pullagurla~\cite{Pullagurla2026Char2Det3} (Prop.~1.4, building on Landsberg--Teitler~\cite{LandsbergTeitler2010} \S11 and Liu~\cite{Liu2026FiveRowPermanent}) establishes $\brank_F(\det\nolimits_3^{\oplus k}) = 4k$ over algebraically closed characteristic-$2$ fields, from whose four-cube identity one obtains $\brank_F(\wedge_3) = 4 < 5$ over arbitrary characteristic-$2$ fields (Section~\ref{sec:char2}). Neighboring structured-tensor analyses address $\mathfrak{sl}_n$~\cite{Bari2022}, Jordan and classical Lie algebras~\cite{Eriksson2026}, skew-symmetric matrix products~\cite{JuLee2026SkewProducts}, and finite-scheme secant varieties over arbitrary characteristic~\cite{BuczynskiJelisiejew2017}.
+
+\paragraph{4. Machine-checked bilinear complexity in Lean~4.}
+Building on Lean~4~\cite{deMouraUllrich2021} and our recent pure-core formalizations of block-Gram bilinear complexity~\cite{Crick2026Gram42,Crick2026OrderedBlockGram}, the package \code{WedgeRank} mechanizes 100\% of Theorems~\ref{thm:1}--\ref{thm:4} directly over \code{import Init} with zero external dependencies, demonstrating that both formal-power-series DVR lower bounds and all-$n$ monomial degenerations admit compact, kernel-verifiable proofs.
+
+\section{Preliminaries, Formal Power Series, and Conventions}
+\label{sec:prelim}
+
+Throughout this paper, $F$ denotes a commutative field with additive identity $0$ and multiplicative identity $1 \ne 0$, and we write $\charF F \ne 2$ (respectively $\charF F = 2$) for $1 + 1 \ne 0$ (respectively $1 + 1 = 0$) in $F$. For $n \in \N$, let $[n] = \{0, 1, \dots, n-1\}$ (Lean type \code{Fin n}) and let
+\[
+\Pair(n) = \{(i, j) \in [n]^2 : i < j\}, \qquad \abs{\Pair(n)} = \binom{n}{2} = \frac{n(n-1)}{2}.
+\]
+The triangular enumeration $(i, j) \mapsto \binom{j}{2} + i$ defines an explicit bijection $\Pair(n) \simeq [\binom{n}{2}]$ (\code{pairToFin}, \code{finToPair}). We denote the standard basis of $F^n$ by $e_0, \dots, e_{n-1}$, and write $\delta_{x, m} \in \{0, 1\} \subset F$ for the Kronecker delta.
+
+\begin{definition}[Alternating Matrices]
+\label{def:alt}
+A matrix $M \colon [m] \times [m] \to F$ is \emph{alternating} (written $M \in \Alt_m(F)$, Lean predicate \code{IsAlt m M}) if
+\[
+M(i, i) = 0 \quad \text{and} \quad M(i, j) + M(j, i) = 0 \qquad \text{for all } i, j \in [m].
+\]
+For each $p = (p_1, p_2) \in \Pair(m)$, the elementary alternating matrix $E_p \in \Alt_m(F)$ (\code{altBasis m p}) is given by $E_p = e_{p_1} \otimes e_{p_2} - e_{p_2} \otimes e_{p_1}$, i.e., $E_p(p_1, p_2) = 1$, $E_p(p_2, p_1) = -1$, and $E_p(x, y) = 0$ otherwise.
+\end{definition}
+
+Defining $\Alt_m(F)$ via $M(i, i) = 0$ and $M(i, j) + M(j, i) = 0$ is essential in characteristic~$2$, where skew-symmetry $M^\trans = -M$ reduces to symmetry $M^\trans = M$ and fails to force vanishing on the diagonal. Every $M \in \Alt_m(F)$ expands uniquely as $M = \sum_{p \in \Pair(m)} M(p_1, p_2) E_p$ (\code{isAlt\_eq\_pairSum}), so $\dim_F \Alt_m(F) = \binom{m}{2}$ in every characteristic.
+
+\begin{definition}[Formal Power Series, Tensor Rank, and Algebraic Border Rank]
+\label{def:ranks}
+Let $T \colon [n] \times [n] \times \Pair(n) \to F$ be a $3$-tensor.
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]
+  \item $T$ has \emph{ordinary tensor rank at most $r$} (\code{HasTensorRank n T r}) if there exist $a, b \colon [r] \to [n] \to F$ and $c \colon [r] \to \Pair(n) \to F$ such that
+  \[
+  T(x, y, p) = \sum_{\alpha=0}^{r-1} a_\alpha(x)\, b_\alpha(y)\, c_\alpha(p) \qquad \forall\, x, y \in [n],\; p \in \Pair(n).
+  \]
+  The tensor rank $R_F(T)$ is the least such $r$.
+  \item Let $F[[t]]$ denote the commutative ring of formal power series $f \colon \N \to F$ (\code{FPS F}) with termwise addition and Cauchy product $(f \cdot g)(d) = \sum_{k=0}^d f(k) g(d - k)$ (\code{fpsMul}). Then $T$ has \emph{algebraic border rank at most $r$} (\code{HasBorderRank n T r}) if there exist $D \in \N$ and $a, b \colon [r] \to [n] \to F[[t]]$, $c \colon [r] \to \Pair(n) \to F[[t]]$ such that the formal sum $S(x, y, p) = \sum_{\alpha=0}^{r-1} a_\alpha(x) \cdot b_\alpha(y) \cdot c_\alpha(p) \in F[[t]]$ (\code{fpsTensorEval}) satisfies
+  \[
+  S(x, y, p)(d) = 0 \quad (\forall\, d < D)
+  \qquad\text{and}\qquad
+  S(x, y, p)(D) = T(x, y, p)
+  \]
+  for all $x, y \in [n]$ and $p \in \Pair(n)$. The algebraic border rank $\brank_F(T)$ is the least such $r$.
+\end{enumerate}
+\end{definition}
+
+Taking $D = 0$ and constant power series gives $\brank_F(T) \le R_F(T)$ (Lean \code{hasBorderRank\_of\_hasTensorRank}), and every $F[t]$ degeneration is an $F[[t]]$ degeneration.
+
+\begin{remark}[Scope of Algebraic Border Rank]
+\label{rem:algvsgeom}
+Over $\C$ (and more generally any algebraically closed field of characteristic~$0$), algebraic border rank over $F[[t]]$ equals the Zariski-closure geometric border rank (the least $r$ such that $[T]$ lies in the $r$-th secant variety $\sigma_r(\mathrm{Seg})$) by standard curve selection and Puiseux reparametrization~\cite{Landsberg2012,BurgisserClausenShokrollahi1997}. Over arbitrary and finite fields, Definition~\ref{def:ranks}(b) strictly captures algebraic ($F[[t]]$) degenerations; we do not formalize scheme-theoretic cactus rank or smoothable rank~\cite{BuczynskiJelisiejew2017,BuczynskaBuczynski2021}.
+\end{remark}
+
+\section{Exact Ordinary Tensor Rank Over Every Field (Theorem~\ref{thm:1})}
+\label{sec:exactrank}
+
+In this section we give the complete, characteristic-free proof of Theorem~\ref{thm:1} ($R_F(\wedge_n) = \binom{n}{2} + n - 1$ for every field $F$ and every $n \ge 2$), mirroring \pathcode{WedgeRank/LinAlg.lean} and \pathcode{WedgeRank/ExactRank.lean}.
+
+\subsection{Characteristic-Free Congruence and Steinitz Kernel Reduction}
+\label{sec:ranklb}
+
+A rank-$r$ decomposition $T_{\wedge_n}(x, y, p) = \sum_{\alpha=0}^{r-1} a_\alpha(x) b_\alpha(y) c_\alpha(p)$ is equivalent to asserting that the $r$ rank-$1$ matrices $M_\alpha = a_\alpha \otimes b_\alpha \in F^{n \times n}$ span all $\binom{n}{2}$ basis slices $E_p$ ($p \in \Pair(n)$), and hence the entire subspace $\Alt_n(F)$. We lower-bound the minimum number of rank-$1$ matrices spanning $\Alt_m(F)$ by induction on $m \ge 1$.
+
+For an $m \times m$ matrix $P$ and $M \in F^{m \times m}$, define the congruence action (\code{conjMat P M})
+\[
+(P M P^\trans)(i, j) = \sum_{a=0}^{m-1} \sum_{b=0}^{m-1} P(i, a)\, M(a, b)\, P(j, b).
+\]
+Notice that congruence satisfies $P (u \otimes v) P^\trans = (P u) \otimes (P v)$ (\code{conjMat\_outer})—preserving rank-$\le 1$ matrices in general and mapping rank-$1$ matrices to rank-$1$ matrices whenever $P$ is invertible—is linear in $M$ (\code{conjMat\_linComb}), and satisfies $P(Q M Q^\trans)P^\trans = (PQ) M (PQ)^\trans$ (\code{conjMat\_assoc}). Crucially, while congruence transforms the entries of $M$, it leaves the alternating subspace $\Alt_m(F)$ invariant in every characteristic—without dividing by $2$.
+
+\begin{lemma}[Characteristic-Free Congruence Invariance of $\Alt_m(F)$; \code{isAlt\_conjMat}]
+\label{lem:conjalt}
+For every field $F$, every $m \in \N$, every $P \in F^{m \times m}$, and every $M \in \Alt_m(F)$, the transformed matrix $P M P^\trans$ lies in $\Alt_m(F)$.
+\end{lemma}
+
+\begin{proof}
+Skew-symmetry $(P M P^\trans)(i, j) + (P M P^\trans)(j, i) = 0$ follows by swapping the summation indices $(a, b) \leftrightarrow (b, a)$ and using $M(a, b) + M(b, a) = 0$. For the diagonal entry $(P M P^\trans)(i, i) = \sum_{a, b \in [m]} P(i, a) M(a, b) P(i, b)$, define $f(a, b) = P(i, a) M(a, b) P(i, b)$. Since $M \in \Alt_m(F)$, we have $f(a, a) = 0$ and $f(a, b) + f(b, a) = 0$ for all $a, b \in [m]$. By induction on $m$ (Lean \code{finSum\_double\_alt}), splitting off the last index $m - 1$ gives
+\[
+\sum_{a=0}^{m-1} \sum_{b=0}^{m-1} f(a, b)
+= \sum_{a=0}^{m-2} \sum_{b=0}^{m-2} f(a, b) + \sum_{a=0}^{m-2} \bigl(f(a, m-1) + f(m-1, a)\bigr) + f(m-1, m-1)
+= 0 + 0 + 0 = 0.
+\]
+Hence $P M P^\trans \in \Alt_m(F)$ in every characteristic, including $\charF F = 2$.
+\end{proof}
+
+We also need two elementary linear-algebra lemmas proved from first principles in \code{WedgeRank/LinAlg.lean}.
+
+\begin{lemma}[Basis Change and Steinitz Kernel Reduction; \code{steinitz\_kernel\_reduce}]
+\label{lem:steinitz}
+Let $F$ be any field.
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=2.2em]
+  \item For every nonzero vector $u \in F^{n+1}$, there exists an invertible matrix $P \in \GL_{n+1}(F)$ with explicit inverse $P^{-1}$ such that $P u = e_n$ (\code{exists\_sendToLast}).
+  \item Let $V = F^I$ and $W = F^J$ be coordinate spaces, let $\pi \colon V \to W$ be a linear map, let $(g_0, \dots, g_{r-1})$ be an indexed family of vectors in $V$, and suppose $u_0, \dots, u_{d-1} \in V$ are linearly independent vectors satisfying $u_s \in \Span\{g_0, \dots, g_{r-1}\} \cap \ker \pi$ for all $s \in [d]$. Then $d \le r$, and there exists a subset of $r - d$ indices $k_0, \dots, k_{r-d-1} \in [r]$ such that
+  \[
+  \pi\bigl(\Span\{g_0, \dots, g_{r-1}\}\bigr) \subseteq \Span\bigl\{\pi(g_{k_0}), \dots, \pi(g_{k_{r-d-1}})\bigr\}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), pick $p \in [n+1]$ with $u_p \ne 0$. Swap coordinates $p$ and $n$ (if $p \ne n$) to obtain the swapped vector $\tilde{u}$ with $\tilde{u}_n = u_p \ne 0$, scale row $n$ by $\tilde{u}_n^{-1} = u_p^{-1}$ so the last entry becomes $1$, and subtract $\tilde{u}_i$ times the new row $n$ from each row $i \ne n$; each elementary operation has an explicit inverse. For (b), apply the Steinitz exchange lemma inductively to replace $d$ of the generators $g_0, \dots, g_{r-1}$ by $u_0, \dots, u_{d-1}$ without shrinking the span (\code{steinitz\_replace\_aux}), yielding $d \le r$ and $r - d$ remaining generators $g_{k_0}, \dots, g_{k_{r-d-1}}$ such that $\Span\{g_0, \dots, g_{r-1}\} \subseteq \Span\{u_0, \dots, u_{d-1}, g_{k_0}, \dots, g_{k_{r-d-1}}\}$. Applying $\pi$ annihilates every $u_s$ and yields the claim.
+\end{proof}
+
+\begin{proposition}[All-$n$ Ordinary-Rank Lower Bound; \code{alt\_span\_rank\_lb}, \code{wedge\_rank\_lower\_bound}]
+\label{prop:ranklb}
+For every field $F$, every integer $m \ge 1$, and any $r$ rank-$1$ matrices $a_0 \otimes b_0, \dots, a_{r-1} \otimes b_{r-1} \in F^{m \times m}$ whose span contains $\Alt_m(F)$, we have $r \ge \binom{m}{2} + m - 1$. In particular, $R_F(\wedge_n) \ge \binom{n}{2} + n - 1$ for all $n \ge 1$.
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $m \ge 1$. The base case $m = 1$ gives $\binom{1}{2} + 1 - 1 = 0 \le r$. Now suppose the claim holds for $m = n + 1 \ge 1$, and let $M_k = a_k \otimes b_k$ ($k \in [r]$) span $\Alt_{n+2}(F)$.
+
+Because $E_{(0, n+1)} \in \Alt_{n+2}(F)$ has entry $1 \ne 0$ at $(0, n+1)$ and lies in $\Span\{M_0, \dots, M_{r-1}\}$, at least one generator $M_{k_0} = a_{k_0} \otimes b_{k_0}$ is nonzero; thus $a_{k_0} \ne 0$ and $b_{k_0} \ne 0$. By Lemma~\ref{lem:steinitz}(a), choose $P \in \GL_{n+2}(F)$ with $P a_{k_0} = e_{n+1}$. Set $a'_k = P a_k$, $b'_k = P b_k$, and $M'_k = P M_k P^\trans = a'_k \otimes b'_k$. Since $P$ is invertible and $b_{k_0} \ne 0$, there exists $j_1 \in [n+2]$ with $b'_{k_0}(j_1) \ne 0$.
+
+We claim that $\Alt_{n+2}(F) \subseteq \Span\{M'_0, \dots, M'_{r-1}\}$. Indeed, for any $p \in \Pair(n+2)$, Lemma~\ref{lem:conjalt} gives $Q := P^{-1} E_p (P^{-1})^\trans \in \Alt_{n+2}(F) \subseteq \Span\{M_k\}$. Writing $Q = \sum_k c_k M_k$ and applying congruence by $P$ yields $E_p = P Q P^\trans = \sum_k c_k M'_k$.
+
+Let $\pi_{\mathrm{top}} \colon F^{(n+2) \times (n+2)} \to F^{(n+1) \times (n+1)}$ be restriction to the top-left $(n+1) \times (n+1)$ principal submatrix, and consider the $n + 2$ matrices
+\[
+u_i = E_{(i, n+1)} \quad (0 \le i \le n), \qquad u_{n+1} = M'_{k_0} = e_{n+1} \otimes b'_{k_0}.
+\]
+Each $u_t$ lies in $\Span\{M'_0, \dots, M'_{r-1}\}$ and satisfies $\pi_{\mathrm{top}}(u_t) = 0$ (since every $E_{(i, n+1)}$ is supported in row/column $n+1$, and $e_{n+1} \otimes b'_{k_0}$ is supported strictly in row $n+1$). Moreover, $u_0, \dots, u_{n+1}$ are linearly independent: if $\sum_{t=0}^{n+1} \lambda_t u_t = 0$, evaluating at entry $(i, n+1)$ for each $0 \le i \le n$ gives $\lambda_i = 0$ (because $u_{n+1}$ vanishes on row $i < n + 1$), and then evaluating at $(n+1, j_1)$ gives $\lambda_{n+1} b'_{k_0}(j_1) = 0$, forcing $\lambda_{n+1} = 0$.
+
+Applying Lemma~\ref{lem:steinitz}(b) with $d = n + 2$ yields $n + 2 \le r$ and $r - (n + 2)$ projected rank-$1$ matrices $\pi_{\mathrm{top}}(M'_{k_s}) = a''_s \otimes b''_s \in F^{(n+1) \times (n+1)}$ whose span contains $\pi_{\mathrm{top}}(\Alt_{n+2}(F)) = \Alt_{n+1}(F)$. By the induction hypothesis,
+\[
+r - (n + 2) \ge \binom{n + 1}{2} + (n + 1) - 1,
+\]
+and therefore $r \ge \binom{n+1}{2} + (n + 1) + (n + 2) - 1 = \binom{n+2}{2} + (n + 2) - 1$.
+\end{proof}
+
+\subsection{Explicit Matching Upper Bounds in Every Characteristic}
+\label{sec:rankub}
+
+To match Proposition~\ref{prop:ranklb}, \pathcode{WedgeRank/ExactRank.lean} constructs explicit rank-$(\binom{n}{2} + n - 1)$ decompositions in both characteristic regimes ($\charF F \ne 2$ and $\charF F = 2$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+The lower bound is Proposition~\ref{prop:ranklb}. For the upper bound with $n \ge 2$, we split by characteristic:
+
+\medskip\noindent
+\emph{Case 1: $\charF F \ne 2$ (\code{wedge\_rank\_upper\_bound\_char\_ne\_two}; cf.\ Arab~\cite{Arab2026Clifford}, Thm.~2(b)).}
+Set $h = 2^{-1} \in F$ (so $h + h = 1$). Form $\binom{n}{2} + (n - 1)$ rank-$1$ matrices:
+\[
+P_{i, j} = (e_i + e_j) \otimes (e_i - e_j) \quad (0 \le i < j < n),
+\qquad
+Q_t = (e_0 - e_t) \otimes (e_0 + e_t) \quad (1 \le t < n).
+\]
+Direct expansion shows $Q_j - P_{0, j} = 2(e_0 \otimes e_j - e_j \otimes e_0)$ and $P_{0, j} + Q_j = 2(e_0 \otimes e_0 - e_j \otimes e_j)$. Consequently, for every $1 \le j < n$,
+\[
+E_{(0, j)} = h Q_j - h P_{0, j},
+\]
+and for every $1 \le i < j < n$,
+\begin{align*}
+E_{(i, j)} &= h (P_{0, j} + Q_j) - h (P_{0, i} + Q_i) - P_{i, j} \\
+&= (e_0 \otimes e_0 - e_j \otimes e_j) - (e_0 \otimes e_0 - e_i \otimes e_i) - (e_i \otimes e_i - e_i \otimes e_j + e_j \otimes e_i - e_j \otimes e_j) = e_i \wedge e_j.
+\end{align*}
+Hence every slice $E_p$ ($p \in \Pair(n)$) is a linear combination of the $\binom{n}{2} + n - 1$ rank-$1$ products $\{P_{i,j}, Q_t\}$.
+
+\medskip\noindent
+\emph{Case 2: $\charF F = 2$ (\code{wedge\_rank\_upper\_bound\_char\_eq\_two}).}
+Since $-1 = 1$ and $x + x = 0$ in $F$, form $(n - 1) + (n - 1) + \binom{n-1}{2} = \binom{n}{2} + n - 1$ rank-$1$ matrices with coefficients in $\{0, 1\}$:
+\begin{align*}
+A_t &= e_t \otimes (e_0 + e_t), & B_t &= (e_0 + e_t) \otimes e_t & (1 \le t < n), \\
+C_{i, j} &= (e_i + e_j) \otimes (e_0 + e_i + e_j) & & & (1 \le i < j < n).
+\end{align*}
+Then for every $1 \le j < n$,
+\[
+A_j + B_j = e_j \otimes e_0 + e_j \otimes e_j + e_0 \otimes e_j + e_j \otimes e_j = e_0 \otimes e_j + e_j \otimes e_0 = E_{(0, j)},
+\]
+and for every $1 \le i < j < n$,
+\begin{align*}
+A_i + A_j + C_{i, j}
+&= e_i \otimes (e_0 + e_i) + e_j \otimes (e_0 + e_j) + (e_i + e_j) \otimes (e_0 + e_i + e_j) \\
+&= e_i \otimes e_j + e_j \otimes e_i = E_{(i, j)}.
+\end{align*}
+Because every field satisfies either $\charF F = 2$ or $\charF F \ne 2$, we obtain $R_F(\wedge_n) = \binom{n}{2} + n - 1$ over every field $F$ and all $n \ge 2$.
+\end{proof}
+
+\begin{remark}[Characteristic-Free Integral Witness]
+Liu~\cite{Liu2026PermanentRank} (\S6, Thm.~6.1) also gives a single $\{0, \pm 1\}$ integral decomposition valid simultaneously over $\Z$ and every field $F$ ($A'_i = e_i \otimes (e_i - e_{n-1})$ and $B'_i = (e_i - e_{n-1}) \otimes e_i$ for $0 \le i < n - 1$, together with $C'_{i,j} = (e_i - e_j) \otimes (e_i + e_j - e_{n-1})$ for $0 \le i < j < n - 1$); our exact Python verifier \pathcode{repro/checks.py} (\code{P01}--\code{P03}) independently checks this integral witness over $\Z$, $\F_2$, and $\F_3$ for $n = 2, \dots, 12$.
+\end{remark}
+
+\section{Koszul Flattening Lower Bound and Exact Characteristic-\texorpdfstring{$2$}{2} Kernel (Theorems~\ref{thm:2a} and~\ref{thm:2b})}
+\label{sec:koszul}
+
+Over $\C$, Wu~\cite{Wu2024} (\S5.1, Cor.~1) and Gondi~\cite{Gondi2025} (Remark~6.1.2) obtain $\brank_{\C}(\wedge_n) \ge \ceil{n^2 / 2}$ by computing the rank of Koszul/Pieri flattenings via characteristic-$0$ representation theory (Sam--Weyman~\cite{SamWeyman2011} and Eisenbud--Fl\o ystad--Weyman~\cite{EisenbudFloystadWeyman2011}). Here we give a completely elementary, characteristic-free construction of the signed-Hodge $p = n - 2$ Mode-A Koszul flattening $K_n$, exhibit an explicit integer block-diagonal matrix $C_n$ satisfying $C_n K_n = 2 I_N$, prove the DVR right-kernel theorem over $F[[t]]$, and derive both Theorem~\ref{thm:2a} (for all $\charF F \ne 2$) and the exact all-$n$ characteristic-$2$ kernel Theorem~\ref{thm:2b}.
+
+\subsection{Block-Diagonal Structure and Explicit Left Inverse \texorpdfstring{$C_n K_n = 2 I_N$}{Cn Kn = 2 I}}
+\label{sec:koszulblocks}
+
+Let $N = n \binom{n}{2} = \abs{[n] \times \Pair(n)}$. For any tensor $T \colon [n] \times [n] \times \Pair(n) \to F$, define the linear operator $K(T) \colon F^{[n] \times \Pair(n)} \to F^{[n] \times \Pair(n)}$ (\code{koszulApply}) by
+\begin{equation}
+\label{eq:koszuldef}
+\bigl(K(T)\, v\bigr)(w, q)
+= \sum_{j=0}^{n-1} \sum_{p \in \Pair(n)} \bigl(\delta_{w, p_2} T(p_1, j, q) - \delta_{w, p_1} T(p_2, j, q)\bigr)\, v(j, p),
+\end{equation}
+where $p = (p_1, p_2)$ with $p_1 < p_2$. Conceptually,~\eqref{eq:koszuldef} is the transpose of Wu's $p = 1$ flattening $\Lambda^1 V^* \otimes \Lambda^2 V^* \to \Lambda^2 V^* \otimes V^*$~\cite{Wu2024} (equivalently, Hodge-dualizing the classical $p = n - 2$ Koszul map $V^* \otimes \Lambda^{n-2} V \to \Lambda^{n-1} V \otimes \Lambda^2 V$ via $\Lambda^{n-2} V \cong \Lambda^2 V^*$ and $\Lambda^{n-1} V \cong V^*$~\cite{LandsbergOttaviani2013}). Setting $K_n := K(T_{\wedge_n})$, we evaluate $K_n$ explicitly on every coordinate $(w, q) \in [n] \times \Pair(n)$.
+
+\begin{proposition}[Block-Diagonal Decomposition and Integer Inverse; \code{koszulInv\_comp\_koszul}]
+\label{prop:koszulblocks}
+Let $F$ be any field, $n \in \N$, and $v \colon [n] \times \Pair(n) \to F$. For every $w \in [n]$ and $q = (q_1, q_2) \in \Pair(n)$ (with $q_1 < q_2$), we have (\code{koszul\_wedge\_eval})
+\begin{equation}
+\label{eq:koszuleval}
+(K_n v)(w, q) =
+\begin{cases}
+  v\bigl(q_1, (w, q_2)\bigr) - v\bigl(q_2, (w, q_1)\bigr) & \text{if } w < q_1,\\
+  v\bigl(q_1, (w, q_2)\bigr) + v\bigl(q_2, (q_1, w)\bigr) & \text{if } q_1 < w < q_2,\\
+ -v\bigl(q_1, (q_2, w)\bigr) + v\bigl(q_2, (q_1, w)\bigr) & \text{if } q_2 < w,\\
+  v(w, q) & \text{if } w \in \{q_1, q_2\}.
+\end{cases}
+\end{equation}
+Equivalently, under a coordinate permutation grouping repeated-index cells and triples, $K_n$ is block-diagonal with:
+\begin{itemize}[nosep,leftmargin=2em]
+  \item $2\binom{n}{2} = n(n - 1)$ blocks of size $1 \times 1$, each equal to $(1)$, on coordinates $(w, q)$ with $w \in \{q_1, q_2\}$; and
+  \item $\binom{n}{3}$ disjoint $3 \times 3$ blocks on ordered triples $0 \le x < y < z < n$ in the ordered basis $\bigl(x, (y, z)\bigr)$, $\bigl(y, (x, z)\bigr)$, $\bigl(z, (x, y)\bigr)$, each equal to
+  \[
+  B_3 = \begin{pmatrix} 0 & 1 & -1 \\ 1 & 0 & 1 \\ -1 & 1 & 0 \end{pmatrix},
+  \qquad \det B_3 = -2.
+  \]
+\end{itemize}
+Define the block-diagonal operator $C_n$ (\code{koszulInvApply}) by acting as multiplication by $2$ on every repeated-index coordinate $w \in \{q_1, q_2\}$ and by
+\[
+C_3 = \begin{pmatrix} 1 & 1 & -1 \\ 1 & 1 & 1 \\ -1 & 1 & 1 \end{pmatrix}
+\]
+on each triple block $\bigl((x, (y, z)), (y, (x, z)), (z, (x, y))\bigr)$. Then $C_n K_n = 2 I_N$ over every field $F$ (and over $\Z$). In particular, if $\charF F \ne 2$, then $K_n$ is injective (\code{koszul\_wedge\_injective}) and invertible with $K_n^{-1} = \frac{1}{2} C_n$.
+\end{proposition}
+
+\begin{proof}
+Split $(K_n v)(w, q) = S_1 - S_2$ where
+\[
+S_1 = \sum_{j=0}^{n-1} \sum_{p \in \Pair(n)} \delta_{w, p_2} T_{\wedge_n}(p_1, j, q)\, v(j, p),
+\qquad
+S_2 = \sum_{j=0}^{n-1} \sum_{p \in \Pair(n)} \delta_{w, p_1} T_{\wedge_n}(p_2, j, q)\, v(j, p).
+\]
+In $S_1$, the factor $T_{\wedge_n}(p_1, j, q)$ is $+1$ precisely when $(p_1, j) = (q_1, q_2)$ and $-1$ precisely when $(p_1, j) = (q_2, q_1)$. Since $p = (p_1, p_2) \in \Pair(n)$ requires $p_1 < p_2 = w$, the first contribution exists iff $q_1 < w$ (with $p = (q_1, w)$, $j = q_2$) and the second exists iff $q_2 < w$ (with $p = (q_2, w)$, $j = q_1$). Hence
+\[
+S_1 = \mathbf{1}_{q_1 < w}\, v\bigl(q_2, (q_1, w)\bigr) - \mathbf{1}_{q_2 < w}\, v\bigl(q_1, (q_2, w)\bigr).
+\]
+Symmetrically, in $S_2$ we need $w = p_1 < p_2$, so $(p_2, j) = (q_1, q_2)$ occurs iff $w < q_1$ and $(p_2, j) = (q_2, q_1)$ occurs iff $w < q_2$, giving
+\[
+S_2 = \mathbf{1}_{w < q_1}\, v\bigl(q_2, (w, q_1)\bigr) - \mathbf{1}_{w < q_2}\, v\bigl(q_1, (w, q_2)\bigr).
+\]
+Evaluating $S_1 - S_2$ across the five exhaustive relative positions of $w$ with respect to $q_1 < q_2$:
+\begin{itemize}[nosep,leftmargin=2em]
+  \item If $w < q_1 < q_2$: $S_1 = 0$ and $S_2 = v(q_2, (w, q_1)) - v(q_1, (w, q_2))$, so $S_1 - S_2 = v(q_1, (w, q_2)) - v(q_2, (w, q_1))$.
+  \item If $w = q_1 < q_2$: $S_1 = 0$ and $S_2 = -v(q_1, (q_1, q_2)) = -v(w, q)$, so $S_1 - S_2 = v(w, q)$.
+  \item If $q_1 < w < q_2$: $S_1 = v(q_2, (q_1, w))$ and $S_2 = -v(q_1, (w, q_2))$, so $S_1 - S_2 = v(q_1, (w, q_2)) + v(q_2, (q_1, w))$.
+  \item If $q_1 < w = q_2$: $S_1 = v(q_2, (q_1, q_2)) = v(w, q)$ and $S_2 = 0$, so $S_1 - S_2 = v(w, q)$.
+  \item If $q_1 < q_2 < w$: $S_1 = v(q_2, (q_1, w)) - v(q_1, (q_2, w))$ and $S_2 = 0$, so $S_1 - S_2 = -v(q_1, (q_2, w)) + v(q_2, (q_1, w))$.
+\end{itemize}
+This establishes~\eqref{eq:koszuleval} and the stated block-diagonal structure (observe $n(n-1) + 3\binom{n}{3} = 2\binom{n}{2} + (n-2)\binom{n}{2} = n\binom{n}{2}$). Directly multiplying the $3 \times 3$ blocks yields
+\[
+C_3 B_3 =
+\begin{pmatrix} 1 & 1 & -1 \\ 1 & 1 & 1 \\ -1 & 1 & 1 \end{pmatrix}
+\begin{pmatrix} 0 & 1 & -1 \\ 1 & 0 & 1 \\ -1 & 1 & 0 \end{pmatrix}
+= \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix} = 2 I_3,
+\]
+and on each $1 \times 1$ block we have $2 \cdot 1 = 2$. Thus $(C_n K_n v)(w, q) = 2 v(w, q)$ for all $(w, q)$. If $\charF F \ne 2$ and $K_n v = 0$, then $2 v(w, q) = 0$ and multiplying by $2^{-1}$ forces $v(w, q) = 0$.
+\end{proof}
+
+Figure~\ref{fig:koszul} visualizes the block decomposition of $K_4$, the universal $3 \times 3$ block $B_3$ and its integer left inverse $C_3$, and the rank loss in characteristic~$2$.
+
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[font=\sffamily\fontsize{7.4}{9}\selectfont, sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.8}{8.3}\selectfont}, ti/.style={inner sep=0pt, font=\sffamily\fontsize{6.2}{7.5}\selectfont}, pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{8}{9.6}\selectfont}]
+\fill[black!4] (0,0) rectangle (3.792,-3.792);
+\fill[white] (1.896,-1.896) rectangle (2.370,-2.370);
+\fill[white] (2.370,-2.370) rectangle (2.844,-2.844);
+\fill[white] (2.844,-2.844) rectangle (3.318,-3.318);
+\fill[white] (3.318,-3.318) rectangle (3.792,-3.792);
+\fill[okBlue] (0.012,-0.012) rectangle (0.146,-0.146);
+\fill[okBlue] (0.170,-0.170) rectangle (0.304,-0.304);
+\fill[okBlue] (0.328,-0.328) rectangle (0.462,-0.462);
+\fill[okBlue] (0.486,-0.486) rectangle (0.620,-0.620);
+\fill[okBlue] (0.644,-0.644) rectangle (0.778,-0.778);
+\fill[okBlue] (0.802,-0.802) rectangle (0.936,-0.936);
+\fill[okBlue] (0.960,-0.960) rectangle (1.094,-1.094);
+\fill[okBlue] (1.118,-1.118) rectangle (1.252,-1.252);
+\fill[okBlue] (1.276,-1.276) rectangle (1.410,-1.410);
+\fill[okBlue] (1.434,-1.434) rectangle (1.568,-1.568);
+\fill[okBlue] (1.592,-1.592) rectangle (1.726,-1.726);
+\fill[okBlue] (1.750,-1.750) rectangle (1.884,-1.884);
+\fill[okBlue] (2.066,-1.908) rectangle (2.200,-2.042);
+\fill[okRed] (2.224,-1.908) rectangle (2.358,-2.042);
+\fill[okBlue] (1.908,-2.066) rectangle (2.042,-2.200);
+\fill[okBlue] (2.224,-2.066) rectangle (2.358,-2.200);
+\fill[okRed] (1.908,-2.224) rectangle (2.042,-2.358);
+\fill[okBlue] (2.066,-2.224) rectangle (2.200,-2.358);
+\fill[okBlue] (2.540,-2.382) rectangle (2.674,-2.516);
+\fill[okRed] (2.698,-2.382) rectangle (2.832,-2.516);
+\fill[okBlue] (2.382,-2.540) rectangle (2.516,-2.674);
+\fill[okBlue] (2.698,-2.540) rectangle (2.832,-2.674);
+\fill[okRed] (2.382,-2.698) rectangle (2.516,-2.832);
+\fill[okBlue] (2.540,-2.698) rectangle (2.674,-2.832);
+\fill[okBlue] (3.014,-2.856) rectangle (3.148,-2.990);
+\fill[okRed] (3.172,-2.856) rectangle (3.306,-2.990);
+\fill[okBlue] (2.856,-3.014) rectangle (2.990,-3.148);
+\fill[okBlue] (3.172,-3.014) rectangle (3.306,-3.148);
+\fill[okRed] (2.856,-3.172) rectangle (2.990,-3.306);
+\fill[okBlue] (3.014,-3.172) rectangle (3.148,-3.306);
+\fill[okBlue] (3.488,-3.330) rectangle (3.622,-3.464);
+\fill[okRed] (3.646,-3.330) rectangle (3.780,-3.464);
+\fill[okBlue] (3.330,-3.488) rectangle (3.464,-3.622);
+\fill[okBlue] (3.646,-3.488) rectangle (3.780,-3.622);
+\fill[okRed] (3.330,-3.646) rectangle (3.464,-3.780);
+\fill[okBlue] (3.488,-3.646) rectangle (3.622,-3.780);
+\draw[black!55, line width=0.4pt] (1.896,-1.896) rectangle (2.370,-2.370);
+\draw[black!55, line width=0.4pt] (2.370,-2.370) rectangle (2.844,-2.844);
+\draw[black!55, line width=0.4pt] (2.844,-2.844) rectangle (3.318,-3.318);
+\draw[black!55, line width=0.4pt] (3.318,-3.318) rectangle (3.792,-3.792);
+\draw[black!55, line width=0.4pt] (0,0) rectangle (3.792,-3.792);
+\node[sm, anchor=west, align=left] at (1.456,-0.758) {12 repeated indices:\\ blocks $1\times1$};
+\node[sm, anchor=east, align=right] at (2.516,-3.116) {4 triples:\\ blocks $3\times3$};
+\node[ti, anchor=north west] at (0,-3.912) {\textcolor{okBlue}{\rule[-0.05ex]{0.16cm}{0.16cm}}~$+1$\quad\textcolor{okRed}{\rule[-0.05ex]{0.16cm}{0.16cm}}~$-1$\quad other entries 0};
+\node[pl] at (0,0.24) {\textbf{(a)}~$K_4$, sorted by blocks};
+\node[pl] at (4.642,0.24) {\textbf{(b)}~One $3\times3$ block, for a triple $x<y<z$};
+\node[inner sep=0pt, anchor=west] (B) at (6.062,-0.72) {$B=\left(\begin{array}{@{}rrr@{}}0&1&-1\\1&0&1\\-1&1&0\end{array}\right)$};
+\node[ti, anchor=east, text=black!65] at (5.902,-0.385) {$(x,\{y,z\})$};
+\node[ti, anchor=east, text=black!65] at (5.902,-0.720) {$(y,\{x,z\})$};
+\node[ti, anchor=east, text=black!65] at (5.902,-1.055) {$(z,\{x,y\})$};
+\node[inner sep=0pt, anchor=west] at (9.442,-0.72) {$C=\left(\begin{array}{@{}rrr@{}}1&1&-1\\1&1&1\\-1&1&1\end{array}\right)$};
+\node[inner sep=0pt, anchor=west, align=left] at (12.792,-0.72) {$C\,B=2\,I_3$\\[3pt] $\det B=-2$\\[3pt] $C_nK_n=2\,I$};
+\draw[okBlue, line width=0.6pt, rounded corners=2pt] (4.642,-1.580) rectangle (10.192,-3.790);
+\node[sm, anchor=north west, text=okBlue] at (4.772,-1.700) {\textbf{characteristic of $F$ not 2}};
+\node[sm, anchor=north west, align=left] at (4.772,-2.080) {$B^{-1}=\tfrac12\,C$, and $K_n$ is invertible.\\[4pt] $r$ products need $r(n-1)\ge n\binom n2$:\\[4pt] the border rank is at least $\lceil n^2/2\rceil$.};
+\draw[okPurple!75!black, line width=0.6pt, rounded corners=2pt] (10.452,-1.580) rectangle (16.002,-3.790);
+\node[sm, anchor=north west, text=okPurple!75!black] at (10.582,-1.700) {\textbf{characteristic 2}};
+\node[sm, anchor=north west, align=left] at (10.582,-2.080) {$B=\left(\begin{smallmatrix}0&1&1\\1&0&1\\1&1&0\end{smallmatrix}\right)$ has rank 2, and $B\,(1,1,1)^{\mathsf T}=0$.\\[4pt] One kernel vector for each of the $\binom n3$ triples:\\[4pt] the bound drops to $\lceil n(n+1)/3\rceil$.};
+\node[pl] at (0,-4.760) {\textbf{(c)}~What characteristic 2 costs: share of the rank of $K_n$ that is lost};
+\fill[okSky] (5.160,-6.360) rectangle (5.880,-5.240);
+\draw[black!55, line width=0.4pt] (5.160,-6.360) rectangle (5.880,-5.240);
+\fill[okSky] (6.780,-6.360) rectangle (7.500,-5.364);
+\fill[okPurple] (6.780,-5.364) rectangle (7.500,-5.240);
+\draw[black!55, line width=0.4pt] (6.780,-6.360) rectangle (7.500,-5.240);
+\fill[okSky] (8.400,-6.360) rectangle (9.120,-5.427);
+\fill[okPurple] (8.400,-5.427) rectangle (9.120,-5.240);
+\draw[black!55, line width=0.4pt] (8.400,-6.360) rectangle (9.120,-5.240);
+\fill[okSky] (10.020,-6.360) rectangle (10.740,-5.464);
+\fill[okPurple] (10.020,-5.464) rectangle (10.740,-5.240);
+\draw[black!55, line width=0.4pt] (10.020,-6.360) rectangle (10.740,-5.240);
+\fill[okSky] (11.640,-6.360) rectangle (12.360,-5.489);
+\fill[okPurple] (11.640,-5.489) rectangle (12.360,-5.240);
+\draw[black!55, line width=0.4pt] (11.640,-6.360) rectangle (12.360,-5.240);
+\fill[okSky] (13.260,-6.360) rectangle (13.980,-5.507);
+\fill[okPurple] (13.260,-5.507) rectangle (13.980,-5.240);
+\draw[black!55, line width=0.4pt] (13.260,-6.360) rectangle (13.980,-5.240);
+\fill[okSky] (14.880,-6.360) rectangle (15.600,-5.520);
+\fill[okPurple] (14.880,-5.520) rectangle (15.600,-5.240);
+\draw[black!55, line width=0.4pt] (14.880,-6.360) rectangle (15.600,-5.240);
+\node[sm, anchor=base east, text=black] at (4.800,-6.660) {$n$};
+\node[sm, anchor=base, text=black] at (5.520,-6.660) {2};
+\node[sm, anchor=base, text=black] at (7.140,-6.660) {3};
+\node[sm, anchor=base, text=black] at (8.760,-6.660) {4};
+\node[sm, anchor=base, text=black] at (10.380,-6.660) {5};
+\node[sm, anchor=base, text=black] at (12.000,-6.660) {6};
+\node[sm, anchor=base, text=black] at (13.620,-6.660) {7};
+\node[sm, anchor=base, text=black] at (15.240,-6.660) {8};
+\node[sm, anchor=base east, text=black] at (4.800,-7.100) {rank of $K_n$, characteristic not 2: $n\binom n2$};
+\node[sm, anchor=base, text=black] at (5.520,-7.100) {2};
+\node[sm, anchor=base, text=black] at (7.140,-7.100) {9};
+\node[sm, anchor=base, text=black] at (8.760,-7.100) {24};
+\node[sm, anchor=base, text=black] at (10.380,-7.100) {50};
+\node[sm, anchor=base, text=black] at (12.000,-7.100) {90};
+\node[sm, anchor=base, text=black] at (13.620,-7.100) {147};
+\node[sm, anchor=base, text=black] at (15.240,-7.100) {224};
+\node[sm, anchor=base east, text=okBlue!70!black] at (4.800,-7.460) {rank of $K_n$, characteristic 2};
+\node[sm, anchor=base, text=okBlue!70!black] at (5.520,-7.460) {2};
+\node[sm, anchor=base, text=okBlue!70!black] at (7.140,-7.460) {8};
+\node[sm, anchor=base, text=okBlue!70!black] at (8.760,-7.460) {20};
+\node[sm, anchor=base, text=okBlue!70!black] at (10.380,-7.460) {40};
+\node[sm, anchor=base, text=okBlue!70!black] at (12.000,-7.460) {70};
+\node[sm, anchor=base, text=okBlue!70!black] at (13.620,-7.460) {112};
+\node[sm, anchor=base, text=okBlue!70!black] at (15.240,-7.460) {168};
+\node[sm, anchor=base east, text=okPurple!75!black] at (4.800,-7.830) {dimension of the kernel: $\binom n3$};
+\node[sm, anchor=base, text=okPurple!75!black] at (5.520,-7.830) {0};
+\node[sm, anchor=base, text=okPurple!75!black] at (7.140,-7.830) {1};
+\node[sm, anchor=base, text=okPurple!75!black] at (8.760,-7.830) {4};
+\node[sm, anchor=base, text=okPurple!75!black] at (10.380,-7.830) {10};
+\node[sm, anchor=base, text=okPurple!75!black] at (12.000,-7.830) {20};
+\node[sm, anchor=base, text=okPurple!75!black] at (13.620,-7.830) {35};
+\node[sm, anchor=base, text=okPurple!75!black] at (15.240,-7.830) {56};
+\node[sm, anchor=base east, text=black] at (4.800,-8.260) {border rank at least, characteristic not 2};
+\node[sm, anchor=base, text=black] at (5.520,-8.260) {2};
+\node[sm, anchor=base, text=black] at (7.140,-8.260) {5};
+\node[sm, anchor=base, text=black] at (8.760,-8.260) {8};
+\node[sm, anchor=base, text=black] at (10.380,-8.260) {13};
+\node[sm, anchor=base, text=black] at (12.000,-8.260) {18};
+\node[sm, anchor=base, text=black] at (13.620,-8.260) {25};
+\node[sm, anchor=base, text=black] at (15.240,-8.260) {32};
+\node[sm, anchor=base east, text=okPurple!75!black] at (4.800,-8.610) {border rank at least, characteristic 2};
+\node[sm, anchor=base, text=okPurple!75!black] at (5.520,-8.610) {2};
+\node[sm, anchor=base, text=okPurple!75!black] at (7.140,-8.610) {4};
+\node[sm, anchor=base, text=okPurple!75!black] at (8.760,-8.610) {7};
+\node[sm, anchor=base, text=okPurple!75!black] at (10.380,-8.610) {10};
+\node[sm, anchor=base, text=okPurple!75!black] at (12.000,-8.610) {14};
+\node[sm, anchor=base, text=okPurple!75!black] at (13.620,-8.610) {19};
+\node[sm, anchor=base, text=okPurple!75!black] at (15.240,-8.610) {24};
+\draw[black!25, line width=0.4pt] (0,-6.790) -- (15.740,-6.790);
+\draw[black!25, line width=0.4pt] (0,-7.990) -- (15.740,-7.990);
+\node[ti, anchor=east, align=right] at (4.800,-5.800) {\textcolor{okPurple}{\rule[-0.05ex]{0.2cm}{0.16cm}}~kernel, one dimension for each triple\\[2pt] \textcolor{okSky}{\rule[-0.05ex]{0.2cm}{0.16cm}}~rank in characteristic 2};
+\end{tikzpicture}
+\caption{The Koszul flattening $K_n$ of $\wedge_n$. \textbf{(a)}~For $n=4$ it is a $24\times24$ matrix. Its coordinates $(w,q)$ are an index and a pair; sorted suitably, it has 12 blocks $1\times1$, where $w\in q$, and one block $3\times3$ for each of the 4 triples. \textbf{(b)}~All $3\times3$ blocks are the same matrix $B$. With the explicit integer matrix $C$, and the entry 2 at every repeated index, one gets $C_nK_n=2\,I$ over $\mathbb Z$. So $K_n$ is invertible in every characteristic except~2, where the vectors that are constant on a triple block and 0 elsewhere span the kernel (Theorem~2b). \textbf{(c)}~The ranks for $n=2,\dots,8$, computed by elimination over $\mathbb F_3$, $\mathbb F_5$ and $\mathbb F_2$, and the lower bounds that they give for the border rank. In characteristic~2 the share $\binom n3/\bigl(n\binom n2\bigr)=(n-2)/(3n)$ is lost, $56$ of $224$ dimensions for $n=8$.}
+\label{fig:koszul}
+\end{figure}
+
+\subsection{The DVR Right-Kernel Theorem and Rank-1 Factorization Over \texorpdfstring{$F[[t]]$}{F[[t]]}}
+\label{sec:dvr}
+
+To convert the invertibility of $K_n$ into a lower bound on algebraic border rank over every field $F$ with $\charF F \ne 2$, we work directly over the discrete valuation ring $F[[t]]$ without ever appealing to algebraic closure or semicontinuity of matrix rank. The engine consists of two self-contained theorems in \pathcode{WedgeRank/KoszulBorderLB.lean}.
+
+For $f \in F[[t]]$ and $m \in \N$, write $\operatorname{shift}_m(f)(d) := f(d + m)$ (\code{fpsShift m f}). Whenever $u \in F[[t]]$ has nonzero constant term $u(0) \ne 0$, its multiplicative inverse $u^{-1} \in F[[t]]$ (\code{fpsInv u}) is defined recursively by
+\[
+u^{-1}(0) = u(0)^{-1}, \qquad u^{-1}(d + 1) = -u(0)^{-1} \sum_{k=0}^{d} u(d + 1 - k)\, u^{-1}(k),
+\]
+and satisfies $u \cdot u^{-1} = 1$ in $F[[t]]$ (\code{fpsMul\_inv\_cancel}).
+
+\begin{lemma}[{DVR Right-Kernel Theorem Over $F[[t]]$; \code{fps\_exists\_nonzero\_kernel}}]
+\label{lem:fpskernel}
+For every field $F$, all $m < N$ in $\N$, and every $m \times N$ matrix $V = (V_{i,j})$ with entries in $F[[t]]$, there exists a vector $x \in (F[[t]])^N$ such that $V x = 0$ in $(F[[t]])^m$ and $x(0) \ne 0$ in $F^N$ (i.e., $x_{j^*}(0) \ne 0$ for some $j^* \in [N]$).
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $m$. When $m = 0 < N$, take $x_0 = 1$ and $x_j = 0$ for $j > 0$; then $x_0(0) = 1 \ne 0$ and the matrix condition is vacuous.
+
+For the inductive step from $m$ to $m + 1$ with $m + 1 < N + 1$ (so $m < N$), consider row~$0$ of $V$, namely $(V_{0, 0}, \dots, V_{0, N})$.
+\begin{itemize}[nosep,leftmargin=2em]
+  \item If row~$0$ is identically zero in $F[[t]]$, apply the induction hypothesis to the remaining $m \times (N + 1)$ submatrix ($m < N + 1$) to obtain $x$ with $x(0) \ne 0$ annihilating rows $1, \dots, m$ and trivially row~$0$.
+  \item Otherwise, some entry $V_{0, j}(d)$ is nonzero. By well-ordering of $\N$ (\code{nat\_exists\_min}), let $v_0 \in \N$ be the minimal degree at which row~$0$ has a nonzero coefficient, and choose $j_0 \in [N + 1]$ with $V_{0, j_0}(v_0) \ne 0$. Set $q_j := \operatorname{shift}_{v_0}(V_{0, j}) \in F[[t]]$ for each $j \in [N + 1]$, so $V_{0, j} = t^{v_0} q_j$ and $u := q_{j_0}$ is a unit in $F[[t]]$ ($u(0) = V_{0, j_0}(v_0) \ne 0$) with inverse $u^{-1} \in F[[t]]$.
+
+  Removing column $j_0$ via the order-preserving injection $\rho \colon [N] \hookrightarrow [N + 1] \setminus \{j_0\}$ (\code{removeIdx j0}), define the $m \times N$ Schur-complement matrix $V'$ over $F[[t]]$ by
+  \[
+  V'_{i, k} = V_{i + 1, \rho(k)} - V_{i + 1, j_0} \cdot u^{-1} \cdot q_{\rho(k)} \qquad (i \in [m],\; k \in [N]).
+  \]
+  By the induction hypothesis ($m < N$), there exists $y \in (F[[t]])^N$ with $y(0) \ne 0$ and $V' y = 0$. Define $x \in (F[[t]])^{N + 1}$ by
+  \[
+  x_{\rho(k)} = y_k \quad (k \in [N]),
+  \qquad
+  x_{j_0} = -u^{-1} \sum_{k=0}^{N-1} q_{\rho(k)} y_k.
+  \]
+  Since $y_{k^*}(0) \ne 0$ for some $k^*$, we immediately have $x_{\rho(k^*)}(0) = y_{k^*}(0) \ne 0$. For row~$0$, $V_{0, j} = t^{v_0} q_j$ yields
+  \[
+  \sum_{j=0}^{N} V_{0, j} x_j
+  = t^{v_0} \biggl( u x_{j_0} + \sum_{k=0}^{N-1} q_{\rho(k)} y_k \biggr)
+  = t^{v_0} \biggl( -\sum_{k=0}^{N-1} q_{\rho(k)} y_k + \sum_{k=0}^{N-1} q_{\rho(k)} y_k \biggr) = 0.
+  \]
+  For each row $i + 1$ ($i \in [m]$), substituting $x_{j_0}$ gives
+  \[
+  \sum_{j=0}^{N} V_{i+1, j} x_j
+  = V_{i+1, j_0} x_{j_0} + \sum_{k=0}^{N-1} V_{i+1, \rho(k)} y_k
+  = \sum_{k=0}^{N-1} V'_{i, k} y_k = 0. \qedhere
+  \]
+\end{itemize}
+\end{proof}
+
+Next, extend the Koszul operator $K$ linearly to $F[[t]]$-valued tensor curves $T(t) \colon [n] \times [n] \times \Pair(n) \to F[[t]]$ (\code{koszulFPS}):
+\[
+\bigl(K_{\mathrm{FPS}}(T)\, x\bigr)(w, q)
+= \sum_{j=0}^{n-1} \sum_{p \in \Pair(n)} \bigl(\delta_{w, p_2} T(p_1, j, q) - \delta_{w, p_1} T(p_2, j, q)\bigr) \cdot x(j, p) \in F[[t]].
+\]
+
+\begin{lemma}[{Rank-$\le (n - 1)$ Factorization Over $F[[t]]$; \code{koszulFPS\_rank1\_factor}}]
+\label{lem:rank1factor}
+Let $n \ge 1$, and let $a, b \in (F[[t]])^n$ and $c \in (F[[t]])^{\Pair(n)}$ define a rank-$1$ curve $T_1(i, j, q) = a_i \cdot b_j \cdot c_q$. Then there exist $F[[t]]$-matrices $U \colon ([n] \times \Pair(n)) \times [n - 1] \to F[[t]]$ and $V \colon [n - 1] \times ([n] \times \Pair(n)) \to F[[t]]$ such that
+\[
+\bigl(K_{\mathrm{FPS}}(T_1)\, x\bigr)(w, q)
+= \sum_{s=0}^{n-2} U((w, q), s) \cdot \biggl(\sum_{j=0}^{n-1} \sum_{p \in \Pair(n)} V(s, (j, p)) \cdot x(j, p)\biggr)
+\]
+for every $x \in (F[[t]])^{[n] \times \Pair(n)}$ and every $(w, q) \in [n] \times \Pair(n)$.
+\end{lemma}
+
+\begin{proof}
+If $a \equiv 0$, take $U \equiv 0$ and $V \equiv 0$. Otherwise, let $m_0 \in \N$ be the minimal $t$-valuation among $a_0, \dots, a_{n-1}$, and choose $i_0 \in [n]$ with $a_{i_0}(m_0) \ne 0$. Set $a'_i := \operatorname{shift}_{m_0}(a_i)$ (so $a_i = t^{m_0} a'_i$), and let $u := a'_{i_0}$, which is a unit in $F[[t]]$ with inverse $u^{-1}$. For each $p = (p_1, p_2) \in \Pair(n)$ and $w \in [n]$, define
+\[
+f_p(w) := \delta_{w, p_2}\, a_{p_1} - \delta_{w, p_1}\, a_{p_2} \in F[[t]].
+\]
+Then the kernel entry of $K_{\mathrm{FPS}}(T_1)$ at row $(w, q)$ and column $(j, p)$ is precisely $f_p(w) \cdot b_j \cdot c_q$. Moreover, for every $p \in \Pair(n)$, the symmetry $a'_{p_2} a_{p_1} = t^{m_0} a'_{p_2} a'_{p_1} = a'_{p_1} a_{p_2}$ gives the exact $F[[t]]$-syzygy
+\[
+\sum_{w=0}^{n-1} a'_w \cdot f_p(w) = a'_{p_2} a_{p_1} - a'_{p_1} a_{p_2} = 0.
+\]
+Splitting off $w = i_0$ via $\rho \colon [n - 1] \hookrightarrow [n] \setminus \{i_0\}$ and multiplying by $u^{-1} = (a'_{i_0})^{-1}$ expresses $f_p(i_0)$ in terms of the remaining $n - 1$ coordinates:
+\[
+f_p(i_0) = -\sum_{s=0}^{n-2} \bigl(u^{-1} a'_{\rho(s)}\bigr) \cdot f_p(\rho(s)).
+\]
+Defining
+\[
+U((w, q), s) = c_q \cdot \bigl(\delta_{w, \rho(s)} - \delta_{w, i_0}\, u^{-1} a'_{\rho(s)}\bigr),
+\qquad
+V(s, (j, p)) = b_j \cdot f_p(\rho(s)),
+\]
+we verify directly that $\sum_{s=0}^{n-2} U((w, q), s) V(s, (j, p)) = f_p(w) \cdot b_j \cdot c_q$ for both $w = i_0$ and $w = \rho(s_0)$. Summing against $x(j, p)$ yields the stated factorization.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:2a}}
+\label{sec:proof2a}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2a}]
+Suppose $\charF F \ne 2$, $n \ge 2$, and $\wedge_n$ has algebraic border rank at most $r$, witnessed by $D \in \N$ and curves $a_\alpha, b_\alpha \in (F[[t]])^n$, $c_\alpha \in (F[[t]])^{\Pair(n)}$ ($\alpha \in [r]$) with $S = \sum_{\alpha=0}^{r-1} a_\alpha \otimes b_\alpha \otimes c_\alpha$ satisfying $S(d) = 0$ for $d < D$ and $S(D) = T_{\wedge_n}$.
+
+\medskip\noindent
+\emph{Case $n = 2$ (\code{wedge\_border\_lb\_two}, valid in every characteristic including $\charF F = 2$).}
+We show $r \ge 2$. If $r = 0$, then $0 = S(0, 1, (0, 1))(D) = T_{\wedge_2}(0, 1, (0, 1)) = 1$, impossible. If $r = 1$, apply Lemma~\ref{lem:fpskernel} to the $1 \times 2$ matrix $(b_0(0), b_0(1))$ over $F[[t]]$ to obtain $x = (x_0, x_1) \in (F[[t]])^2$ with $x(0) \ne 0$ and $b_0(0) x_0 + b_0(1) x_1 = 0$. Then for every $i \in \{0, 1\}$,
+\[
+\sum_{j=0}^{1} S(i, j, (0, 1)) \cdot x_j = a_0(i) c_0((0, 1)) \bigl(b_0(0) x_0 + b_0(1) x_1\bigr) = 0.
+\]
+Taking the degree-$D$ coefficient (using $S(d) = 0$ for $d < D$) yields $\sum_{j=0}^1 T_{\wedge_2}(i, j, (0, 1)) x_j(0) = 0$ for $i = 0, 1$, i.e., $x_1(0) = 0$ and $-x_0(0) = 0$, contradicting $x(0) \ne 0$. Hence $r \ge 2 = \ceil{2^2 / 2}$.
+
+\medskip\noindent
+\emph{Case $n \ge 3$ (\code{koszul\_border\_lb\_all\_n}).}
+For each $\alpha \in [r]$, Lemma~\ref{lem:rank1factor} furnishes $U_\alpha, V_\alpha$ factoring $K_{\mathrm{FPS}}(a_\alpha \otimes b_\alpha \otimes c_\alpha)$ through $n - 1$ functionals over $F[[t]]$. Stack all $r(n - 1)$ rows $V_{\alpha, s}$ into an $r(n - 1) \times N$ matrix $\mathcal{V}$ over $F[[t]]$, where $N = n \binom{n}{2}$.
+
+Suppose for contradiction that $r(n - 1) < N$. By Lemma~\ref{lem:fpskernel}, there exists $x \in (F[[t]])^N$ with $x(0) \ne 0$ and $\mathcal{V} x = 0$. By Lemma~\ref{lem:rank1factor} and linearity of $K_{\mathrm{FPS}}$, every rank-$1$ summand satisfies $K_{\mathrm{FPS}}(a_\alpha \otimes b_\alpha \otimes c_\alpha)(x) = 0$, so $K_{\mathrm{FPS}}(S)(x) = 0$ identically in $F[[t]]$. Evaluating at degree $D$ and using $S(d) = 0$ for all $d < D$ gives
+\[
+0 = \bigl(K_{\mathrm{FPS}}(S)(x)\bigr)(w, q)(D)
+= \sum_{j=0}^{n-1} \sum_{p \in \Pair(n)} \bigl(\delta_{w, p_2} T_{\wedge_n}(p_1, j, q) - \delta_{w, p_1} T_{\wedge_n}(p_2, j, q)\bigr) x(j, p)(0)
+= \bigl(K_n\, x(0)\bigr)(w, q)
+\]
+for every $(w, q) \in [n] \times \Pair(n)$. Since $\charF F \ne 2$, Proposition~\ref{prop:koszulblocks} implies $K_n$ is injective, forcing $x(0) = 0$—a contradiction.
+
+Therefore $r(n - 1) \ge N = n \binom{n}{2}$. Multiplying by $2$ gives $2 r (n - 1) \ge n^2 (n - 1)$; since $n - 1 \ge 2 > 0$, cancelling $n - 1$ gives $2 r \ge n^2$, and hence $r \ge \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:2b} and Characteristic-\texorpdfstring{$2$}{2} Rank Drop}
+\label{sec:proof2b}
+
+When $\charF F = 2$, $2 = 0$ in $F$, so $C_n K_n = 2 I_N = 0$ and every $3 \times 3$ block $B_3$ reduces to
+\[
+B_3 \equiv \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} \pmod{2},
+\]
+whose rank drops from $3$ to $2$ with $1$-dimensional kernel $\Span\{(1, 1, 1)^\trans\}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:2b} and Corollary~\ref{cor:char2rank}]
+In any field $F$ with $\charF F = 2$, we have $-a = a$, $a - b = a + b$, and $a + b = 0 \iff a = b$.
+
+\emph{($\Rightarrow$)} Suppose $K_n v = 0$. For any repeated-index coordinate $(w, q)$ with $w \in \{q_1, q_2\}$, Proposition~\ref{prop:koszulblocks} gives $0 = (K_n v)(w, q) = v(w, q)$. For any ordered triple $0 \le x < y < z < n$, evaluating~\eqref{eq:koszuleval} at $(x, (y, z))$ and $(y, (x, z))$ gives
+\[
+0 = v\bigl(y, (x, z)\bigr) + v\bigl(z, (x, y)\bigr)
+\qquad\text{and}\qquad
+0 = v\bigl(x, (y, z)\bigr) + v\bigl(z, (x, y)\bigr),
+\]
+whence $v(x, (y, z)) = v(y, (x, z)) = v(z, (x, y))$.
+
+\emph{($\Leftarrow$)} Conversely, assume (i) and (ii) hold. For every $(w, q)$, if $w \in \{q_1, q_2\}$ then $(K_n v)(w, q) = v(w, q) = 0$ by (i); if $w \notin \{q_1, q_2\}$, then sorting $\{w, q_1, q_2\}$ into $x < y < z$ makes $(K_n v)(w, q)$ the sum of two of the three equal coordinates in (ii), which vanishes because $a + a = 0$ in characteristic~$2$.
+
+Finally, to deduce Corollary~\ref{cor:char2rank}: the $n\binom{n}{2}$ coordinates of $[n] \times \Pair(n)$ partition into $n(n - 1)$ repeated-index coordinates (forced to $0$) and $\binom{n}{3}$ pairwise disjoint $3$-element triple blocks, on each of which $v$ takes one free constant value. Hence $\dim_F(\ker K_n) = \binom{n}{3}$, and by rank--nullity,
+\[
+\rank_F(K_n) = n\binom{n}{2} - \binom{n}{3} = \frac{n(n - 1)(n + 1)}{3}. \qedhere
+\]
+\end{proof}
+
+Table~\ref{tab:koszul} lists the exact dimensions, ranks over $\F_3$, $\F_5$, and $\F_2$ (cross-checked via exact Gaussian elimination in \pathcode{repro/checks.py} \code{P04}--\code{P06}), and the resulting Koszul border-rank lower bounds for $n = 2, \dots, 8$. In characteristic~$2$, a fraction $\binom{n}{3} / \bigl(n\binom{n}{2}\bigr) = (n - 2)/(3n)$ of the rank of $K_n$ is lost, reducing the Koszul lower bound from $\ceil{n^2 / 2}$ to $\ceil{n(n + 1) / 3}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact structure and ranks of the Koszul flattening $K_n$ for $n = 2, \dots, 8$ (verified over $\Z$, $\F_3$, $\F_5$, and $\F_2$ in \pathcode{repro/checks.py}).}
+\label{tab:koszul}
+\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & Size $N = n\binom{n}{2}$ & $3 \times 3$ blocks $\binom{n}{3}$ & $\rank_{\F_3,\F_5}(K_n)$ & $\rank_{\F_2}(K_n)$ & $\dim_{\F_2}(\ker K_n)$ & LB ($\charF \ne 2$) & LB ($\charF = 2$) \\
+\midrule
+2 &   2 &  0 &   2 &   2 &  0 &  2 &  2 \\
+3 &   9 &  1 &   9 &   8 &  1 &  5 &  4 \\
+4 &  24 &  4 &  24 &  20 &  4 &  8 &  7 \\
+5 &  50 & 10 &  50 &  40 & 10 & 13 & 10 \\
+6 &  90 & 20 &  90 &  70 & 20 & 18 & 14 \\
+7 & 147 & 35 & 147 & 112 & 35 & 25 & 19 \\
+8 & 224 & 56 & 224 & 168 & 56 & 32 & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Half-Split \texorpdfstring{$\Z[\frac{1}{2}][t]$}{Z[1/2][t]} Degeneration and Exact Linear Separation (Theorems~\ref{thm:3} and~\ref{thm:4})}
+\label{sec:upperbound}
+
+We now construct an explicit closed-form monomial degeneration of $\wedge_n$ of exact rank $\ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}$ over every field $F$ with $\charF F \ne 2$, matching Theorem~\ref{thm:2a} identically for every $n \ge 2$ and proving Theorems~\ref{thm:3} and~\ref{thm:4}.
+
+\subsection{Monomial Weight Reduction}
+\label{sec:weightred}
+
+The following reduction collapses a formal-power-series border-rank verification to purely scalar identities over $F$, avoiding all symbolic polynomial expansion in Lean.
+
+\begin{proposition}[Monomial Weight Reduction; \code{ExactBorderUB.hasBorderRank\_of\_weighted}]
+\label{prop:weightred}
+Let $F$ be any field, $n, r, D \in \N$, and let $\wt \colon [n] \to \N$ be a weight function satisfying $\wt(p_1) + \wt(p_2) \le D$ for every $p = (p_1, p_2) \in \Pair(n)$. Let $T \colon [n] \times [n] \times \Pair(n) \to F$ satisfy the homogeneity condition: whenever $T(x, y, p) \ne 0$, we have $\wt(x) + \wt(y) = \wt(p_1) + \wt(p_2)$. Suppose there exist scalar arrays $A, B \colon [r] \times [n] \to F$ and $C \colon [r] \times \Pair(n) \to F$ whose weighted tensor sum
+\[
+M(x, y, p) := \sum_{\alpha=0}^{r-1} A(\alpha, x)\, B(\alpha, y)\, C(\alpha, p)
+\]
+satisfies, for all $x, y \in [n]$ and $p = (p_1, p_2) \in \Pair(n)$:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=2.2em]
+  \item $M(x, y, p) = 0$ whenever $\wt(x) + \wt(y) < \wt(p_1) + \wt(p_2)$; and
+  \item $M(x, y, p) = T(x, y, p)$ whenever $\wt(x) + \wt(y) = \wt(p_1) + \wt(p_2)$.
+\end{enumerate}
+Then the monomial curves
+\[
+a_\alpha(x) = A(\alpha, x)\, t^{\wt(x)}, \qquad
+b_\alpha(y) = B(\alpha, y)\, t^{\wt(y)}, \qquad
+c_\alpha(p) = C(\alpha, p)\, t^{D - (\wt(p_1) + \wt(p_2))}
+\]
+witness $\brank_F(T) \le r$ with degeneration degree $D$.
+\end{proposition}
+
+\begin{proof}
+Write $\mu(x, y, p) := \wt(x) + \wt(y) + D - (\wt(p_1) + \wt(p_2)) \in \N$. Since the Cauchy product of monomials satisfies $(c_1 t^{m_1}) \cdot (c_2 t^{m_2}) = c_1 c_2 t^{m_1 + m_2}$ (\code{fpsMul\_mono\_mono}), the degree-$d$ coefficient of $S(x, y, p) = \sum_{\alpha=0}^{r-1} a_\alpha(x) b_\alpha(y) c_\alpha(p)$ is
+\[
+S(x, y, p)(d) =
+\begin{cases}
+  M(x, y, p) & \text{if } d = \mu(x, y, p),\\
+  0 & \text{otherwise.}
+\end{cases}
+\]
+If $d < D$, either $d \ne \mu(x, y, p)$ (giving $0$) or $d = \mu(x, y, p) < D$, which implies $\wt(x) + \wt(y) < \wt(p_1) + \wt(p_2)$ and hence $M(x, y, p) = 0$ by~(i). At $d = D$, if $\wt(x) + \wt(y) = \wt(p_1) + \wt(p_2)$ then $\mu(x, y, p) = D$ and $S(x, y, p)(D) = M(x, y, p) = T(x, y, p)$ by~(ii); if $\wt(x) + \wt(y) \ne \wt(p_1) + \wt(p_2)$ then $\mu(x, y, p) \ne D$ so $S(x, y, p)(D) = 0$, which equals $T(x, y, p)$ by the homogeneity hypothesis.
+\end{proof}
+
+\subsection{The Half-Split Partition, Linear Weights, and Four Curve Families}
+\label{sec:halfsplit}
+
+Fix $n \ge 2$ and a field $F$ with $\charF F \ne 2$, and write $h = 2^{-1} \in F$. Set
+\[
+a = \ceil{n / 2} = \floor{(n + 1) / 2}, \qquad b = \floor{n / 2},
+\]
+so $a + b = n$ and $a - b \in \{0, 1\}$ ($a = b$ for even $n$, $a = b + 1$ for odd $n$). Partition the basis of $F^n$ into two halves:
+\[
+A\text{-block: } e_0, e_1, \dots, e_{a-1},
+\qquad\qquad
+B\text{-block: } w_0, w_1, \dots, w_{b-1} \quad (w_k := e_{a + k}).
+\]
+Assign the \emph{linear weight function} (\code{halfWt}):
+\begin{equation}
+\label{eq:halfwt}
+\wt(e_i) = 0 \quad (0 \le i < a),
+\qquad
+\wt(w_k) = k + 1 \quad (0 \le k < b),
+\qquad
+D = 2 b = 2 \floor{n / 2}.
+\end{equation}
+Clearly $\wt(x) \le b$ for every $x \in [n]$, so $\wt(p_1) + \wt(p_2) \le 2b = D$ (\code{halfWt\_pair\_le}); in fact, because $p_1 < p_2$, the maximum pair weight is strictly smaller, namely $2b - 1$ for every $n \ge 2$ (Section~\ref{sec:worked}). Moreover, $T_{\wedge_n}$ trivially satisfies the homogeneity hypothesis of Proposition~\ref{prop:weightred} (\code{wedgeTensor\_wt\_eq}).
+
+Define the \emph{diagonal shift vector}
+\[
+s_i :=
+\begin{cases}
+  w_i & \text{if } 1 \le i < b,\\
+  0   & \text{if } i = 0 \text{ or } i = b \text{ (the latter occurring when } n \text{ is odd).}
+\end{cases}
+\]
+We now specify four families of rank-$1$ scalar matrices $M_\alpha = A_\alpha \otimes B_\alpha \in F^{n \times n}$ (identifying each curve with its constant-field outer product $A_\alpha \otimes B_\alpha$, while Proposition~\ref{prop:weightred} attaches the monomial powers $t^{\wt(x)}$, $t^{\wt(y)}$, and $t^{D - \wt(p_1) - \wt(p_2)}$):
+
+\begin{enumerate}[label=\textbf{Family \arabic*:},leftmargin=5.6em,itemsep=3pt]
+  \item \textbf{$a(b + 1)$ Vertex Matrices $T_{i, t}$ ($0 \le i < a$, $0 \le t \le b$; Lean \code{vA}, \code{vB}):}
+  \begin{align*}
+  T_{i, 0}     &= (e_i + s_i) \otimes (e_i + s_i), \\
+  T_{i, 1 + k} &=
+  \begin{cases}
+    (e_i + s_i + w_k) \otimes (e_i + s_i - w_k) & \text{if } 1 \le i < b \text{ and } i \le k,\\
+    (e_i + w_k) \otimes (e_i - w_k)             & \text{otherwise (i.e., } k < i \text{ or } s_i = 0\text{),}
+  \end{cases}
+  \end{align*}
+  for $0 \le k < b$. Note that when $1 \le i < b$ and $k = i$, the shift is active and $T_{i, 1 + i} = (e_i + 2 w_i) \otimes e_i$.
+
+  \item[\textbf{Families 2 \& 3:}] \textbf{$2\binom{b}{2}$ Matched Pair Matrices $U_{r, s}^+, U_{r, s}^-$ ($0 \le r < s < b$; Lean \code{pPlusA/B}, \code{pMinusA/B}):}
+  Let $q_r := 1$ if $r \ge 1$ and $q_r := 0$ if $r = 0$. Set
+  \begin{align*}
+  U_{r, s}^+ &= \bigl(e_r + e_s + (1 + q_r) w_r + h w_s\bigr) \otimes \bigl(-e_r + e_s - q_r w_r + h w_s\bigr), \\
+  U_{r, s}^- &= \bigl(-e_r + e_s - q_r w_r + h w_s\bigr) \otimes \bigl(e_r + e_s + (q_r - 1) w_r + h w_s\bigr).
+  \end{align*}
+  Explicitly, for $r = 0$:
+  \begin{align*}
+  U_{0, s}^+ &= \bigl(e_0 + e_s + w_0 + h w_s\bigr) \otimes \bigl(-e_0 + e_s + h w_s\bigr), \\
+  U_{0, s}^- &= \bigl(-e_0 + e_s + h w_s\bigr) \otimes \bigl(e_0 + e_s - w_0 + h w_s\bigr),
+  \end{align*}
+  and for $1 \le r < s < b$:
+  \begin{align*}
+  U_{r, s}^+ &= \bigl(e_r + e_s + 2 w_r + h w_s\bigr) \otimes \bigl(-e_r + e_s - w_r + h w_s\bigr), \\
+  U_{r, s}^- &= \bigl(-e_r + e_s - w_r + h w_s\bigr) \otimes \bigl(e_r + e_s + h w_s\bigr).
+  \end{align*}
+
+  \item[\textbf{Family 4:}] \textbf{$(a - b) b$ Unmatched Odd-$n$ $A$-Pair Matrices $U_{i, b}$ ($n = 2b + 1$, $0 \le i < b$; Lean \code{uOddA/B}):}
+  \[
+  U_{i, b} = (e_i + e_b) \otimes (e_i - e_b).
+  \]
+\end{enumerate}
+
+\begin{remark}[Design Principle Behind Families 1--3]
+Why do these exact coefficients $(1 + q_r, -q_r, q_r - 1, h)$ work? For each matched $B$-pair $0 \le r < s < b$, we wish to realize $w_r \wedge w_s$ using only the two curves $U_{r, s}^+, U_{r, s}^-$ already allocated to the matched $A$-pair $(e_r, e_s)$, assisted by the four vertex curves $T_{r, 0}, T_{r, 1 + r}, T_{s, 0}, T_{s, 1 + r}$ already allocated to cross slices. Setting $U_{r, s}^+ = (e_r + e_s + \alpha^+) \otimes (-e_r + e_s + \beta^+)$ and $U_{r, s}^- = (-e_r + e_s + \alpha^-) \otimes (e_r + e_s + \beta^-)$ automatically makes $\frac{1}{2}(U_{r, s}^+ - U_{r, s}^-) \equiv e_r \wedge e_s$ at weight~$0$. In the symmetric sum $U_{r, s}^+ + U_{r, s}^-$, the terms linear in $(e_r, e_s)$ are $e_r \otimes (\beta^+ - \beta^-) + (\alpha^- - \alpha^+) \otimes e_r + e_s \otimes (\beta^+ + \beta^-) + (\alpha^+ + \alpha^-) \otimes e_s$; matching these against the negative of the linear terms of $T_{r, 0} + T_{r, 1 + r} - T_{s, 0} - T_{s, 1 + r}$ gives the target form $e_r \otimes R_r + L_r \otimes e_r - e_s \otimes R_s - L_s \otimes e_s$ with $L_r = -(1 + 2 q_r) w_r$, $R_r = (1 - 2 q_r) w_r$, $L_s = -w_s - w_r$, and $R_s = -w_s + w_r$, i.e., $\alpha^- - \alpha^+ = L_r$, $\alpha^+ + \alpha^- = -L_s$, $\beta^+ - \beta^- = R_r$, and $\beta^+ + \beta^- = -R_s$. Their unique solution over $\Z[\frac{1}{2}]$ is $\alpha^+ = \frac{1}{2}(-L_r - L_s)$, $\beta^+ = \frac{1}{2}(R_r - R_s)$, $\alpha^- = \frac{1}{2}(L_r - L_s)$, and $\beta^- = \frac{1}{2}(-R_r - R_s)$. Using $q_r^2 = q_r$ for $q_r \in \{0, 1\}$, its quadratic term in $(w_r, w_s)$ satisfies the exact unified identity
+\[
+\alpha^+ \otimes \beta^+ + \alpha^- \otimes \beta^-
+= -2 q_r\, w_r \otimes w_r + \tfrac{1}{2}(w_r \wedge w_s + w_s \otimes w_s).
+\]
+Adding the $(w_r, w_s)$-quadratic part $+2 q_r\, w_r \otimes w_r - w_s \otimes w_s$ of $T_{r, 0} + T_{r, 1+r} - T_{s, 0} - T_{s, 1+r}$ cancels $-2 q_r\, w_r \otimes w_r$ identically and turns $+\tfrac{1}{2} w_s \otimes w_s$ into $-\tfrac{1}{2} w_s \otimes w_s$ (which has strictly higher weight $2(s + 1) > r + s + 2$).
+\end{remark}
+
+\begin{lemma}[Exact Curve Count; \code{ExactBorderUB.border\_curve\_count}]
+\label{lem:count}
+For every $n \in \N$, with $a = \floor{(n + 1)/2}$ and $b = \floor{n/2}$,
+\[
+a(b + 1) + 2\binom{b}{2} + (a - b) b = \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $2\binom{b}{2} = b(b - 1)$, we evaluate both parities directly:
+\begin{itemize}[nosep,leftmargin=2em]
+  \item If $n = 2b$ (even), then $a = b$ and the total is $b(b + 1) + b(b - 1) + 0 = 2b^2 = n^2 / 2 = \floor{(n^2 + 1) / 2}$.
+  \item If $n = 2b + 1$ (odd), then $a = b + 1$ and the total is $(b + 1)^2 + b(b - 1) + b = 2b^2 + 2b + 1 = (4b^2 + 4b + 2)/2 = \floor{(n^2 + 1)/2}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Complete Slice-by-Slice Verification and Proofs of Theorems~\ref{thm:3} and~\ref{thm:4}}
+\label{sec:sliceproof}
+
+Define the output coefficient array $C(\alpha, p)$ (\code{vC}, \code{pPlusC}, \code{pMinusC}, \code{uOddC}) by specifying the scalar combination $M(\cdot, \cdot, p) = \sum_\alpha C(\alpha, p)\, M_\alpha$ for each of the four disjoint classes of slices $p = (p_1, p_2) \in \Pair(n)$:
+\begin{align}
+\label{eq:sliceA}
+M(\cdot, \cdot, (r, s))         &= h\,(U_{r, s}^+ - U_{r, s}^-) &&\hspace{-0.8em}(0 \le r < s < b,\; \wt = 0),\\
+\label{eq:sliceOdd}
+M(\cdot, \cdot, (i, b))         &= T_{i, 0} - T_{b, 0} - U_{i, b} &&\hspace{-0.8em}(n = 2b + 1,\; 0 \le i < b,\; \wt = 0),\\
+\label{eq:sliceCross}
+M(\cdot, \cdot, (i, a + k))     &= T_{i, 0} - T_{i, 1 + k} &&\hspace{-0.8em}(0 \le i < a,\; 0 \le k < b,\; \wt = k + 1),\\
+\label{eq:sliceB}
+M(\cdot, \cdot, (a + r, a + s)) &= 2\bigl(U_{r, s}^+ + U_{r, s}^- + T_{r, 0} + T_{r, 1 + r} - T_{s, 0} - T_{s, 1 + r}\bigr) &&\hspace{-0.8em}(0 \le r < s < b,\; \wt = r + s + 2).
+\end{align}
+
+\begin{proposition}[Weighted Slice Exactness; \code{all\_weighted\_eval}]
+\label{prop:sliceeval}
+Over every field $F$ with $\charF F \ne 2$, for every $p = (p_1, p_2) \in \Pair(n)$ and all $x, y \in [n]$ with $\wt(x) + \wt(y) \le \wt(p_1) + \wt(p_2)$,
+\[
+M(x, y, p) =
+\begin{cases}
+  T_{\wedge_n}(x, y, p) & \text{if } \wt(x) + \wt(y) = \wt(p_1) + \wt(p_2),\\
+  0 & \text{if } \wt(x) + \wt(y) < \wt(p_1) + \wt(p_2).
+\end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+We verify all four slice types~\eqref{eq:sliceA}--\eqref{eq:sliceB} in turn.
+
+\medskip\noindent
+\textbf{Type 1: Matched $A$-slices $p = (r, s)$ with $0 \le r < s < b$ (target weight $0$).}
+Here $\wt(p_1) + \wt(p_2) = 0$, so the hypothesis $\wt(x) + \wt(y) \le 0$ forces $\wt(x) = \wt(y) = 0$, i.e., $x, y \in A$. On $A \times A$, all $w_r, w_s$ terms vanish, so
+\[
+U_{r, s}^+\big|_{A \times A} = (e_r + e_s) \otimes (-e_r + e_s),
+\qquad
+U_{r, s}^-\big|_{A \times A} = (-e_r + e_s) \otimes (e_r + e_s).
+\]
+Hence on $A \times A$,
+\[
+h\,(U_{r, s}^+ - U_{r, s}^-)
+= h \bigl(2 e_r \otimes e_s - 2 e_s \otimes e_r\bigr) = e_r \wedge e_s = E_{(r, s)}.
+\]
+
+\medskip\noindent
+\textbf{Type 2: Unmatched odd-$n$ $A$-slices $p = (i, b)$ with $n = 2b + 1$, $0 \le i < b$ (target weight $0$).}
+Again $\wt(x) + \wt(y) \le 0$ forces $x, y \in A$. Since $s_i \in \{0, w_i\}$ and $s_b = 0$ have zero projection onto $A$, we have $T_{i, 0}|_{A \times A} = e_i \otimes e_i$ and $T_{b, 0}|_{A \times A} = e_b \otimes e_b$. Therefore on $A \times A$,
+\[
+T_{i, 0} - T_{b, 0} - U_{i, b}
+= e_i \otimes e_i - e_b \otimes e_b - (e_i + e_b) \otimes (e_i - e_b)
+= e_i \otimes e_b - e_b \otimes e_i = E_{(i, b)}.
+\]
+
+\medskip\noindent
+\textbf{Type 3: Cross slices $p = (i, a + k)$ with $0 \le i < a$, $0 \le k < b$ (target weight $k + 1$; Lean \code{vertex\_cross\_eval}).}
+Assume $\wt(x) + \wt(y) \le k + 1$. We split into two subcases according to whether the diagonal shift $s_i$ is active in $T_{i, 1 + k}$.
+\begin{itemize}[nosep,leftmargin=2em]
+  \item \emph{Subcase 3a: $s_i = 0$ (i.e., $i = 0$ or $i = b$), or $1 \le i < b$ with $i \le k$.}
+  Put $u = e_i + s_i$. Then $T_{i, 0} = u \otimes u$ and $T_{i, 1 + k} = (u + w_k) \otimes (u - w_k)$, so the algebraic identity $u \otimes u - (u + w_k) \otimes (u - w_k) = u \wedge w_k + w_k \otimes w_k$ (\code{sub\_prod\_alg}) gives
+  \[
+  T_{i, 0} - T_{i, 1 + k} = (e_i \wedge w_k) + (s_i \wedge w_k) + (w_k \otimes w_k).
+  \]
+  Every basis pair in $w_k \otimes w_k$ has weight $2(k + 1) > k + 1$, and whenever $s_i = w_i$ ($1 \le i < b$), every basis pair in $w_i \wedge w_k$ has weight $(i + 1) + (k + 1) > k + 1$. Hence at all $(x, y)$ with $\wt(x) + \wt(y) \le k + 1$, only $e_i \wedge w_k$ (supported strictly at weight $k + 1$) can be nonzero.
+  \item \emph{Subcase 3b: $1 \le i < b$ and $k < i$.}
+  Here the shift $s_i = w_i$ is active in $T_{i, 0}$ and \emph{inactive} in $T_{i, 1 + k} = (e_i + w_k) \otimes (e_i - w_k)$:
+  \[
+  T_{i, 0} - T_{i, 1 + k}
+  = (e_i + w_i) \otimes (e_i + w_i) - (e_i + w_k) \otimes (e_i - w_k)
+  = (e_i \wedge w_k) + (e_i \otimes w_i + w_i \otimes e_i) + (w_i \otimes w_i) + (w_k \otimes w_k).
+  \]
+  Because $k < i$, we have $\wt(e_i) + \wt(w_i) = i + 1 > k + 1$, $\wt(w_i) + \wt(w_i) = 2(i + 1) > k + 1$, and $\wt(w_k) + \wt(w_k) = 2(k + 1) > k + 1$. Thus every residual term vanishes at every $(x, y)$ with $\wt(x) + \wt(y) \le k + 1$, leaving exactly $e_i \wedge w_k$ at weight $k + 1$ and $0$ at weights $< k + 1$.
+\end{itemize}
+
+\medskip\noindent
+\textbf{Type 4: Matched $B$-slices $p = (a + r, a + s)$ with $0 \le r < s < b$ (target weight $r + s + 2$; Lean \code{matched\_B\_alg\_r0}, \code{matched\_B\_alg\_rpos}).}
+We establish the exact global identity over $\Z[\frac{1}{2}]$ (and hence over every field $F$ with $\charF F \ne 2$), holding for \emph{all} $(x, y) \in [n]^2$:
+\begin{equation}
+\label{eq:sixterm}
+2\bigl(U_{r, s}^+ + U_{r, s}^- + T_{r, 0} + T_{r, 1 + r} - T_{s, 0} - T_{s, 1 + r}\bigr)
+= (w_r \wedge w_s) - (w_s \otimes w_s).
+\end{equation}
+Observe first that for $r = 0$, we have $s_0 = 0$, $s_s = w_s$ (since $1 \le s < b$), and $0 = r < s$ so the shift in $T_{s, 1 + 0} = T_{s, 1}$ is \emph{inactive}. Expanding the three paired sums directly gives:
+\begin{align*}
+T_{0, 0} + T_{0, 1}
+&= e_0 \otimes e_0 + (e_0 + w_0) \otimes (e_0 - w_0) \\
+&= 2 e_0 \otimes e_0 - e_0 \otimes w_0 + w_0 \otimes e_0 - w_0 \otimes w_0, \\[4pt]
+-(T_{s, 0} + T_{s, 1})
+&= -(e_s + w_s) \otimes (e_s + w_s) - (e_s + w_0) \otimes (e_s - w_0) \\
+&= -2 e_s \otimes e_s - e_s \otimes w_s - w_s \otimes e_s - w_s \otimes w_s + e_s \otimes w_0 - w_0 \otimes e_s + w_0 \otimes w_0, \\[4pt]
+U_{0, s}^+ + U_{0, s}^-
+&= (e_0 + e_s + w_0 + h w_s) \otimes (-e_0 + e_s + h w_s) + (-e_0 + e_s + h w_s) \otimes (e_0 + e_s - w_0 + h w_s) \\
+&= -2 e_0 \otimes e_0 + 2 e_s \otimes e_s + e_0 \otimes w_0 - w_0 \otimes e_0 + e_s \otimes w_s + w_s \otimes e_s \\
+&\quad - e_s \otimes w_0 + w_0 \otimes e_s + h (w_0 \otimes w_s - w_s \otimes w_0) + h (w_s \otimes w_s).
+\end{align*}
+Adding these three lines, every single term involving $e_0$, $e_s$, or $w_0 \otimes w_0$ cancels identically, leaving
+\[
+U_{0, s}^+ + U_{0, s}^- + T_{0, 0} + T_{0, 1} - T_{s, 0} - T_{s, 1}
+= h(w_0 \wedge w_s) + (h - 1)(w_s \otimes w_s)
+= h(w_0 \wedge w_s) - h(w_s \otimes w_s).
+\]
+Multiplying by $2$ (using $2 h = 1$) proves~\eqref{eq:sixterm} for $r = 0$.
+
+Now let $1 \le r < s < b$. Since $r < s < b$, the shift $s_r = w_r$ is active in both $T_{r, 0}$ and $T_{r, 1 + r}$, while $s_s = w_s$ is active in $T_{s, 0}$ and inactive in $T_{s, 1 + r}$. Apply the linear substitution $e'_0 := e_r + w_r$ (keeping $e_s, w_r, w_s$ unchanged) to the $r = 0$ identity above (with $w_0$ renamed to $w_r$):
+\begin{align*}
+e'_0 + e_s + w_r + h w_s &= e_r + e_s + 2 w_r + h w_s & (\text{left factor of } U_{r, s}^+),\\
+-e'_0 + e_s + h w_s      &= -e_r + e_s - w_r + h w_s  & (\text{right factor of } U_{r, s}^+, \text{ left of } U_{r, s}^-),\\
+e'_0 + e_s - w_r + h w_s &= e_r + e_s + h w_s         & (\text{right factor of } U_{r, s}^-),\\
+e'_0 \otimes e'_0        &= (e_r + w_r) \otimes (e_r + w_r) & (T_{r, 0}),\\
+(e'_0 + w_r) \otimes (e'_0 - w_r) &= (e_r + 2 w_r) \otimes e_r & (T_{r, 1 + r}),
+\end{align*}
+while $T_{s, 0}$ and $T_{s, 1 + r}$ do not depend on $e'_0$, and the right-hand side $(w_r \wedge w_s) - (w_s \otimes w_s)$ is invariant under $e_0 \mapsto e_r + w_r$. Thus~\eqref{eq:sixterm} holds identically for all $0 \le r < s < b$.
+
+Finally, the sole residual term $-w_s \otimes w_s$ in~\eqref{eq:sixterm} is supported strictly at $(x, y) = (a + s, a + s)$, whose weight is $2(s + 1) > (r + 1) + (s + 1) = \wt(p_1) + \wt(p_2)$ because $r < s$. Hence for all $(x, y)$ with $\wt(x) + \wt(y) \le r + s + 2$, we have $M(x, y, p) = E_{(a+r, a+s)}(x, y)$ at weight $r + s + 2$ and $0$ at all strictly smaller weights.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:3} and~\ref{thm:4}]
+Combining Propositions~\ref{prop:weightred} and~\ref{prop:sliceeval} with Lemma~\ref{lem:count} gives $\brank_F(\wedge_n) \le \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}$ over every field $F$ with $\charF F \ne 2$ and every $n \in \N$ (Lean \code{ExactBorderUB.}\allowbreak\code{wedge\_border\_ub\_all\_n}), with degree $D = 2\floor{n/2}$ and coefficients in $\Z[\frac{1}{2}]$. Together with Theorem~\ref{thm:2a}, this establishes $\brank_F(\wedge_n) = \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}$ for all $n \ge 2$ (\code{ExactBorderUB.}\allowbreak\code{wedge\_exact\_border\_rank\_all\_n}). For Theorem~\ref{thm:4}, Theorems~\ref{thm:1} and~\ref{thm:3} give, for every $n \ge 2$:
+\begin{itemize}[nosep,leftmargin=2em]
+  \item if $n = 2b$: $\bigl(\binom{2b}{2} + 2b - 1\bigr) - 2b^2 = (2b^2 + b - 1) - 2b^2 = b - 1 = \floor{n/2} - 1$;
+  \item if $n = 2b + 1$: $\bigl(\binom{2b+1}{2} + 2b\bigr) - (2b^2 + 2b + 1) = (2b^2 + 3b) - (2b^2 + 2b + 1) = b - 1 = \floor{n/2} - 1$.
+\end{itemize}
+This gap is strictly positive if and only if $b \ge 2$ (that is, $n \ge 4$), as formalized in \code{rank\_minus\_border\_gap\_nat} and \code{wedge\_complete\_rank\_and\_border\_rank}.
+\end{proof}
+
+\subsection{Worked Example (\texorpdfstring{$n = 4$}{n = 4}), Degree Reduction to \texorpdfstring{$2\floor{n/2} - 1$}{2 floor(n/2) - 1}, and Curve Counts}
+\label{sec:worked}
+
+For $n = 4$ ($a = b = 2$, $D = 4$, basis $e_0, e_1, w_0, w_1$ with weights $0, 0, 1, 2$), our construction uses $2 \cdot 3 + 2 \cdot 1 + 0 = 8$ curves over $\Z[\frac{1}{2}][t]$:
+\begin{align*}
+T_{0, 0}(t) &= e_0 \otimes e_0, &
+T_{0, 1}(t) &= (e_0 + t w_0) \otimes (e_0 - t w_0), &
+T_{0, 2}(t) &= (e_0 + t^2 w_1) \otimes (e_0 - t^2 w_1),\\
+T_{1, 0}(t) &= (e_1 + t^2 w_1) \otimes (e_1 + t^2 w_1), &
+T_{1, 1}(t) &= (e_1 + t w_0) \otimes (e_1 - t w_0), &
+T_{1, 2}(t) &= (e_1 + 2 t^2 w_1) \otimes e_1,
+\end{align*}
+together with the matched pair curves
+\begin{align*}
+U_{0, 1}^+(t) &= \bigl(e_0 + e_1 + t w_0 + \tfrac{1}{2} t^2 w_1\bigr) \otimes \bigl(-e_0 + e_1 + \tfrac{1}{2} t^2 w_1\bigr),\\
+U_{0, 1}^-(t) &= \bigl(-e_0 + e_1 + \tfrac{1}{2} t^2 w_1\bigr) \otimes \bigl(e_0 + e_1 - t w_0 + \tfrac{1}{2} t^2 w_1\bigr).
+\end{align*}
+The six slices of $\wedge_4$ have pair weights $\wt(e_0, e_1) = 0$, $\wt(e_0, w_0) = \wt(e_1, w_0) = 1$, $\wt(e_0, w_1) = \wt(e_1, w_1) = 2$, and $\wt(w_0, w_1) = 3$.
+
+\begin{remark}[Degree Reduction to $2\floor{n/2} - 1$ for Every $n \ge 2$ and Comparison with Conner's Witness]
+\label{rem:degreereduction}
+In Lean, \code{wedge\_border\_ub\_all\_n} sets $D = 2 b = 2\floor{n/2}$ for uniformity via \code{halfWt\_pair\_le}. However, because $p_1 < p_2$ for every $p \in \Pair(n)$, the largest pair weight $\max_{p \in \Pair(n)}(\wt(p_1) + \wt(p_2))$ is identically $2b - 1 = 2\floor{n/2} - 1$ for \emph{every} $n \ge 2$:
+\begin{itemize}[nosep,leftmargin=2em]
+  \item for $n \in \{2, 3\}$, we have $b = 1$, so the maximum pair weight is $\wt(e_i) + \wt(w_0) = 0 + 1 = 1 = 2b - 1$;
+  \item for $n \ge 4$, we have $b \ge 2$, so the maximum pair weight is $\wt(w_{b-2}) + \wt(w_{b-1}) = (b - 1) + b = 2b - 1$.
+\end{itemize}
+Consequently, every output monomial $c_\alpha(t)_p = C(\alpha, p) t^{D - (\wt(p_1) + \wt(p_2))}$ carries exponent at least $1$. Dividing all output curves by $t$ lowers the degeneration degree to $D - 1 = 2\floor{n/2} - 1$ for every $n \ge 2$ without changing the rank or coefficients (checked over $\Q$ for $n = 2, \dots, 14$ in \pathcode{repro/checks.py} \code{P07}; desk/Python remark not mechanized in Lean). At $n = 4$, this gives degree $3$—matching Austin Conner's degree-$3$ degeneration in Wu~\cite{Wu2024} (\S5.2, eq.~(1)) while halving the required denominator from $4$ ($\Z[\frac{1}{4}]$) to $2$ ($\Z[\frac{1}{2}]$) and generalizing cleanly to all $n \ge 2$ and every field of characteristic $\ne 2$.
+\end{remark}
+
+Table~\ref{tab:degeneration} tabulates the curve-family breakdown and degrees for $n = 2, \dots, 14$ (all verified over $\Q$, $\F_3$, and $\F_5$ in \pathcode{repro/checks.py} \code{P07}--\code{P10}), and Figure~\ref{fig:architecture} displays the $n = 7$ weight grid alongside the Lean package architecture and verification controls.
+
+\begin{table}[htbp]
+\centering
+\caption{Half-split $\Z[\frac{1}{2}][t]$ degeneration breakdown for $n = 2, \dots, 14$: family sizes $a(b+1)$, $2\binom{b}{2}$, $(a-b)b$, total curves $\ceil{n^2/2} = \floor{(n^2+1)/2}$, separation $\floor{n/2} - 1$, Lean degree $D = 2b$, and maximum pair weight / reduced degree $2b - 1$.}
+\label{tab:degeneration}
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $a$ & $b$ & Vertex $T_{i,t}$ & Pair $U_{r,s}^\pm$ & Odd $U_{i,b}$ & Total $\brank_F$ & Rank $R_F$ & Gap & Degree $D$ ($D-1$) \\
+\midrule
+ 2 & 1 & 1 &  2 &  0 & 0 &  2 &   2 & 0 &  2 (1) \\
+ 3 & 2 & 1 &  4 &  0 & 1 &  5 &   5 & 0 &  2 (1) \\
+ 4 & 2 & 2 &  6 &  2 & 0 &  8 &   9 & 1 &  4 (3) \\
+ 5 & 3 & 2 &  9 &  2 & 2 & 13 &  14 & 1 &  4 (3) \\
+ 6 & 3 & 3 & 12 &  6 & 0 & 18 &  20 & 2 &  6 (5) \\
+ 7 & 4 & 3 & 16 &  6 & 3 & 25 &  27 & 2 &  6 (5) \\
+ 8 & 4 & 4 & 20 & 12 & 0 & 32 &  35 & 3 &  8 (7) \\
+ 9 & 5 & 4 & 25 & 12 & 4 & 41 &  44 & 3 &  8 (7) \\
+10 & 5 & 5 & 30 & 20 & 0 & 50 &  54 & 4 & 10 (9) \\
+11 & 6 & 5 & 36 & 20 & 5 & 61 &  65 & 4 & 10 (9) \\
+12 & 6 & 6 & 42 & 30 & 0 & 72 &  77 & 5 & 12 (11) \\
+13 & 7 & 6 & 49 & 30 & 6 & 85 &  90 & 5 & 12 (11) \\
+14 & 7 & 7 & 56 & 42 & 0 & 98 & 104 & 6 & 14 (13) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[font=\sffamily\fontsize{7.4}{9}\selectfont, sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.8}{8.3}\selectfont}, ti/.style={inner sep=0pt, font=\sffamily\fontsize{6.2}{7.5}\selectfont}, pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{8}{9.6}\selectfont}, chip/.style={inner sep=0pt, minimum width=0.46cm, minimum height=0.27cm, rounded corners=1.2pt, text=white, font=\sffamily\bfseries\fontsize{5.6}{6.8}\selectfont}]
+\node[pl] at (0,0.30) {\textbf{(a)}~The half split for $n=7$: $a=4$, $b=3$, $D=6$};
+\fill[okGreen!45] (0.640,-0.440) rectangle (1.160,-0.960);
+\node[sm] at (0.900,-0.700) {0};
+\fill[okGreen!45] (1.200,-0.440) rectangle (1.720,-0.960);
+\node[sm] at (1.460,-0.700) {0};
+\fill[okOrange!45] (1.760,-0.440) rectangle (2.280,-0.960);
+\node[sm] at (2.020,-0.700) {0};
+\fill[okSky!60] (2.320,-0.440) rectangle (2.840,-0.960);
+\node[sm] at (2.580,-0.700) {1};
+\fill[okSky!60] (2.880,-0.440) rectangle (3.400,-0.960);
+\node[sm] at (3.140,-0.700) {2};
+\fill[okSky!60] (3.440,-0.440) rectangle (3.960,-0.960);
+\node[sm] at (3.700,-0.700) {3};
+\fill[okGreen!45] (1.200,-1.000) rectangle (1.720,-1.520);
+\node[sm] at (1.460,-1.260) {0};
+\fill[okOrange!45] (1.760,-1.000) rectangle (2.280,-1.520);
+\node[sm] at (2.020,-1.260) {0};
+\fill[okSky!60] (2.320,-1.000) rectangle (2.840,-1.520);
+\node[sm] at (2.580,-1.260) {1};
+\fill[okSky!60] (2.880,-1.000) rectangle (3.400,-1.520);
+\node[sm] at (3.140,-1.260) {2};
+\fill[okSky!60] (3.440,-1.000) rectangle (3.960,-1.520);
+\node[sm] at (3.700,-1.260) {3};
+\fill[okOrange!45] (1.760,-1.560) rectangle (2.280,-2.080);
+\node[sm] at (2.020,-1.820) {0};
+\fill[okSky!60] (2.320,-1.560) rectangle (2.840,-2.080);
+\node[sm] at (2.580,-1.820) {1};
+\fill[okSky!60] (2.880,-1.560) rectangle (3.400,-2.080);
+\node[sm] at (3.140,-1.820) {2};
+\fill[okSky!60] (3.440,-1.560) rectangle (3.960,-2.080);
+\node[sm] at (3.700,-1.820) {3};
+\fill[okSky!60] (2.320,-2.120) rectangle (2.840,-2.640);
+\node[sm] at (2.580,-2.380) {1};
+\fill[okSky!60] (2.880,-2.120) rectangle (3.400,-2.640);
+\node[sm] at (3.140,-2.380) {2};
+\fill[okSky!60] (3.440,-2.120) rectangle (3.960,-2.640);
+\node[sm] at (3.700,-2.380) {3};
+\fill[okRed!45] (2.880,-2.680) rectangle (3.400,-3.200);
+\node[sm] at (3.140,-2.940) {3};
+\fill[okRed!45] (3.440,-2.680) rectangle (3.960,-3.200);
+\node[sm] at (3.700,-2.940) {4};
+\fill[okRed!45] (3.440,-3.240) rectangle (3.960,-3.760);
+\node[sm] at (3.700,-3.500) {5};
+\node[sm, anchor=base] at (0.900,-0.320) {$e_1$};
+\node[sm, anchor=base] at (1.460,-0.320) {$e_2$};
+\node[sm, anchor=base] at (2.020,-0.320) {$e_3$};
+\node[sm, anchor=base] at (2.580,-0.320) {$w_0$};
+\node[sm, anchor=base] at (3.140,-0.320) {$w_1$};
+\node[sm, anchor=base] at (3.700,-0.320) {$w_2$};
+\node[sm, anchor=east] at (0.520,-0.700) {$e_0$};
+\node[sm, anchor=east] at (1.080,-1.260) {$e_1$};
+\node[sm, anchor=east] at (1.640,-1.820) {$e_2$};
+\node[sm, anchor=east] at (2.200,-2.380) {$e_3$};
+\node[sm, anchor=east] at (2.760,-2.940) {$w_0$};
+\node[sm, anchor=east] at (3.320,-3.500) {$w_1$};
+\node[ti, anchor=north west, align=left, text=black!70] at (0,-2.408) {number in a cell:\\ weight of the pair,\\ wt$\,e_i=0$,\\ wt$\,w_k=k+1$};
+\node[ti, anchor=base west, text=black!70] at (4.360,-0.320) {up to higher powers of $t$:};
+\fill[okGreen!45] (4.360,-0.530) rectangle (4.580,-0.730);
+\node[sm, anchor=north west, align=left] at (4.690,-0.505) {$e_i\wedge e_j=\tfrac12\,(U^+_{ij}-U^-_{ij})$, \ $j<b$};
+\fill[okOrange!45] (4.360,-1.050) rectangle (4.580,-1.250);
+\node[sm, anchor=north west, align=left] at (4.690,-1.025) {$e_i\wedge e_b=T_{i,0}-T_{b,0}-U_{i,b}$, \ odd $n$};
+\fill[okSky!60] (4.360,-1.570) rectangle (4.580,-1.770);
+\node[sm, anchor=north west, align=left] at (4.690,-1.545) {$e_i\wedge w_k=T_{i,0}-T_{i,1+k}$};
+\fill[okRed!45] (4.360,-2.090) rectangle (4.580,-2.290);
+\node[sm, anchor=north west, align=left] at (4.690,-2.065) {$w_r\wedge w_s=2\,(U^+_{rs}+U^-_{rs}+T_{r,0}$\\ \hspace*{0.3cm}${}+T_{r,1+r}-T_{s,0}-T_{s,1+r})$};
+\node[sm, anchor=north west, align=left] at (4.360,-3.170) {\begin{tabular}{@{}l@{\enspace}l@{\enspace}r@{}} $T_{i,t}$ & $a(b+1)$ & 16\\ $U^\pm_{rs}$ & $2\binom b2$ & 6\\ $U_{i,b}$ & $(a-b)\,b$ & 3\\ \cline{3-3} products & $\lceil n^2/2\rceil$ & \textbf{25}\end{tabular}};
+\node[pl] at (9.950,0.30) {\textbf{(b)}~Lean 4.37.0, no dependency};
+\draw[black!55, line width=0.6pt, rounded corners=1.5pt, fill=white] (9.950,-0.100) rectangle (12.570,-0.500);
+\node[ti, anchor=west] at (10.050,-0.300) {\texttt{Field}};
+\node[ti, anchor=east] at (12.470,-0.300) {100};
+\node[ti, anchor=west, text=black!70] at (12.990,-0.300) {fields, sums, pairs};
+\draw[black!55, line width=0.6pt, rounded corners=1.5pt, fill=white] (9.950,-0.755) rectangle (12.570,-1.155);
+\node[ti, anchor=west] at (10.050,-0.955) {\texttt{LinAlg}};
+\node[ti, anchor=east] at (12.470,-0.955) {11};
+\node[ti, anchor=west, text=black!70] at (12.990,-0.955) {linear algebra, congruence};
+\draw[-stealth, black!65, line width=0.5pt] (11.260,-0.500) -- (11.260,-0.755);
+\draw[okBlue, line width=0.6pt, rounded corners=1.5pt, fill=white] (9.950,-1.410) rectangle (12.570,-1.810);
+\node[ti, anchor=west] at (10.050,-1.610) {\texttt{ExactRank}};
+\node[ti, anchor=east] at (12.470,-1.610) {9};
+\node[ti, anchor=west, text=okBlue] at (12.990,-1.610) {Theorem 1};
+\draw[-stealth, black!65, line width=0.5pt] (11.260,-1.155) -- (11.260,-1.410);
+\draw[okBlue, line width=0.6pt, rounded corners=1.5pt, fill=white] (9.950,-2.065) rectangle (12.570,-2.465);
+\node[ti, anchor=west] at (10.050,-2.265) {\texttt{KoszulBorderLB}};
+\node[ti, anchor=east] at (12.470,-2.265) {33};
+\node[ti, anchor=west, text=okBlue] at (12.990,-2.265) {Theorem 2a};
+\draw[-stealth, black!65, line width=0.5pt] (11.260,-1.810) -- (11.260,-2.065);
+\draw[okBlue, line width=0.6pt, rounded corners=1.5pt, fill=white] (9.950,-2.720) rectangle (12.570,-3.120);
+\node[ti, anchor=west] at (10.050,-2.920) {\texttt{ExactBorderUB}};
+\node[ti, anchor=east] at (12.470,-2.920) {12};
+\node[ti, anchor=west, text=okBlue] at (12.990,-2.920) {Theorems 3 and 4};
+\draw[-stealth, black!65, line width=0.5pt] (11.260,-2.465) -- (11.260,-2.720);
+\draw[okBlue, line width=0.6pt, rounded corners=1.5pt, fill=white] (9.950,-3.375) rectangle (12.570,-3.775);
+\node[ti, anchor=west] at (10.050,-3.575) {\texttt{WedgeRank}};
+\node[ti, anchor=east] at (12.470,-3.575) {4};
+\node[ti, anchor=west, text=okBlue] at (12.990,-3.575) {Theorem 2b, all results};
+\draw[-stealth, black!65, line width=0.5pt] (11.260,-3.120) -- (11.260,-3.375);
+\draw[black!55, line width=0.6pt, rounded corners=1.5pt, fill=white] (9.950,-4.030) rectangle (12.570,-4.430);
+\node[ti, anchor=west] at (10.050,-4.230) {\texttt{Audit}};
+\node[ti, anchor=west, text=black!70] at (12.990,-4.230) {axioms of 169 theorems};
+\draw[-stealth, black!65, line width=0.5pt] (11.260,-3.775) -- (11.260,-4.030);
+\draw[black!40, line width=0.4pt] (12.570,-0.300) -- (12.770,-0.300);
+\draw[black!40, line width=0.4pt] (12.570,-0.955) -- (12.770,-0.955);
+\draw[black!40, line width=0.4pt] (12.570,-1.610) -- (12.770,-1.610);
+\draw[black!40, line width=0.4pt] (12.570,-2.265) -- (12.770,-2.265);
+\draw[-stealth, black!40, line width=0.4pt] (12.770,-0.300) -- (12.770,-3.575) -- (12.570,-3.575);
+\node[pl] at (0,-4.920) {\textbf{(c)}~Controls: $19+1$};
+\node[chip, fill=okRed] at (0.230,-5.340) {N01};
+\node[chip, fill=okRed] at (0.750,-5.340) {N02};
+\node[chip, fill=okRed] at (1.270,-5.340) {N03};
+\node[chip, fill=okRed] at (1.790,-5.340) {N04};
+\node[chip, fill=okRed] at (2.310,-5.340) {N05};
+\node[chip, fill=okRed] at (2.830,-5.340) {N07};
+\node[chip, fill=okRed] at (3.350,-5.340) {N08};
+\node[chip, fill=okRed] at (3.870,-5.340) {N09};
+\node[chip, fill=okRed] at (4.390,-5.340) {N10};
+\node[ti, anchor=base west, text=okRed!85!black] at (0.00,-5.700) {9 changed inputs refused by the exact checks};
+\node[chip, fill=okBlue] at (0.230,-6.060) {M01};
+\node[chip, fill=okBlue] at (0.750,-6.060) {M02};
+\node[chip, fill=okBlue] at (1.270,-6.060) {M03};
+\node[chip, fill=okBlue] at (1.790,-6.060) {M04};
+\node[chip, fill=okBlue] at (2.310,-6.060) {M05};
+\node[chip, fill=okBlue] at (2.830,-6.060) {M06};
+\node[chip, fill=okBlue] at (3.350,-6.060) {M07};
+\node[chip, fill=okBlue] at (3.870,-6.060) {M08};
+\node[chip, fill=okBlue] at (4.390,-6.060) {M09};
+\node[chip, fill=okBlue] at (4.910,-6.060) {M10};
+\node[ti, anchor=base west, text=okBlue!85!black] at (0.00,-6.420) {10 changes refused by Lean};
+\node[chip, fill=okPurple!75!black] at (0.230,-6.780) {N06};
+\node[ti, anchor=base west, text=okPurple!75!black] at (0.60,-6.850) {unchanged: $K_3$ and $K_4$ are singular over $\mathbb F_2$};
+\node[pl] at (6.350,-4.920) {\textbf{(d)}~Two reference runs, one digest};
+\node[ti, anchor=east, align=right] at (8.430,-5.440) {\textbf{x86\_64}\\ AMD EPYC 7B12};
+\fill[okSky] (8.550,-5.240) rectangle (9.679,-5.440);
+\node[ti, anchor=west] at (9.749,-5.340) {28.2 s};
+\fill[okBlue] (8.550,-5.510) rectangle (11.784,-5.710);
+\node[ti, anchor=west] at (11.854,-5.610) {80.8 s};
+\node[ti, anchor=east, align=right] at (8.430,-6.300) {\textbf{aarch64}\\ Arm Cortex-A78/A55};
+\fill[okSky] (8.550,-6.100) rectangle (10.382,-6.300);
+\node[ti, anchor=west] at (10.452,-6.200) {45.8 s};
+\fill[okBlue] (8.550,-6.370) rectangle (12.232,-6.570);
+\node[ti, anchor=west] at (12.302,-6.470) {92.1 s};
+\node[ti, anchor=base west] at (8.550,-7.040) {\textcolor{okSky}{\rule[-0.05ex]{0.2cm}{0.16cm}}~\texttt{lake build}\quad\textcolor{okBlue}{\rule[-0.05ex]{0.2cm}{0.16cm}}~\texttt{leanchecker -{}-fresh Audit}};
+\end{tikzpicture}
+\caption{The upper bound and its verification. \textbf{(a)}~The basis is split into $e_0,\dots,e_{a-1}$ of weight 0 and $w_0,\dots,w_{b-1}$ of weights $1,\dots,b$, with $a=\lfloor(n+1)/2\rfloor$ and $b=\lfloor n/2\rfloor$. Every coordinate of $\wedge_n$ is a combination of a few products of four families, with coefficients in $\mathbb Z[\tfrac12]$. The factors carry $t$ to the weight, and the output of a pair carries $t^{D-\mathrm{wt}}$ with $D=2\lfloor n/2\rfloor$. The largest weight of a pair is $D-1$. \textbf{(b)}~The Lean files and their imports, with the number of public theorems listed in \texttt{Audit.lean}, all 169 in total (including \texttt{finSum\_zero} in \texttt{Field}). \textbf{(c)}~The changes that have to be refused, and one confirmation without a change. \textbf{(d)}~Times of the two reference runs, on two instruction sets. They were made before 37 comment lines were edited and one \texttt{Audit.lean} print line was added; the compiled mathematical declarations are identical, and exact-folder dual-ISA \texttt{--fresh Audit} passed with digest \texttt{caa6dd4a\dots}.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Sharpness of \texorpdfstring{$\charF F \ne 2$}{char F != 2} at \texorpdfstring{$n = 3$}{n = 3} and Open Problems}
+\label{sec:char2}
+
+Theorem~\ref{thm:2a} requires $\charF F \ne 2$ for every $n \ge 3$ (via $C_n K_n = 2 I_N$), and for $n \ge 4$ the upper-bound curves $U_{r,s}^\pm$ of Theorem~\ref{thm:3} also use $h = 2^{-1}$ (at $n = 2, 3$ we have $b = 1$ and no matched pair curves, so the upper bound uses no halves and only the lower bound needs $\charF F \ne 2$). A natural question is whether this hypothesis is merely an artifact of the Koszul flattening and half-split proof, or whether the border rank of $\wedge_n$ genuinely drops in characteristic~$2$. It genuinely drops already at $n = 3$.
+
+\subsection{Exact Characteristic-\texorpdfstring{$2$}{2} Border Rank at \texorpdfstring{$n = 3$}{n = 3}}
+\label{sec:char2n3}
+
+In any field $F$ with $\charF F = 2$, we have $-1 = 1$, so identifying $\Lambda^2(F^3) \cong F^3$ via the Hodge correspondence $(1, 2) \leftrightarrow e_0$, $(0, 2) \leftrightarrow e_1$, $(0, 1) \leftrightarrow e_2$ transforms $\wedge_3$ into the symmetric $3 \times 3$ determinant/permanent tensor
+\[
+\wedge_3 \cong \det\nolimits_3 = \operatorname{per}_3 = \sum_{\sigma \in S_3} e_{\sigma(0)} \otimes e_{\sigma(1)} \otimes e_{\sigma(2)} \in (F^3)^{\otimes 3}.
+\]
+Consider the four symmetric rank-$1$ polynomial curves over $\F_2[t]$ given by $v^{\otimes 3}$ for
+\[
+v_1 = e_0 + t e_1 + t e_2, \qquad v_2 = e_0 + t e_1, \qquad v_3 = e_0 + t e_2, \qquad v_4 = e_0.
+\]
+Expanding this inclusion--exclusion degeneration of $\operatorname{per}_3$ (cf.\ Landsberg--Teitler~\cite{LandsbergTeitler2010} \S11 and Pullagurla~\cite{Pullagurla2026Char2Det3} Prop.~1.4) over $\F_2[t]$ (where $2 = 0$), every term of degree $0$ or $1$ in $t$ occurs an even number of times ($4$ times for $e_0^{\otimes 3}$ and $2$ times for each permutation of $e_0 \otimes e_0 \otimes e_1$ or $e_0 \otimes e_0 \otimes e_2$), while at degree $2$ the square terms $e_0 \otimes e_1 \otimes e_1$ and $e_0 \otimes e_2 \otimes e_2$ cancel in pairs ($v_1^{\otimes 3} + v_2^{\otimes 3}$ and $v_1^{\otimes 3} + v_3^{\otimes 3}$), leaving exclusively the six distinct-index permutations of $e_0 \otimes e_1 \otimes e_2$:
+\begin{equation}
+\label{eq:fourcubes}
+(e_0 + t e_1 + t e_2)^{\otimes 3} + (e_0 + t e_1)^{\otimes 3} + (e_0 + t e_2)^{\otimes 3} + e_0^{\otimes 3}
+= t^2 \sum_{\sigma \in S_3} e_{\sigma(0)} \otimes e_{\sigma(1)} \otimes e_{\sigma(2)} + t^3 E \qquad (\text{in } \F_2[t]),
+\end{equation}
+where $E$ is the sum of the six permutations of $e_1 \otimes e_1 \otimes e_2$ and $e_1 \otimes e_2 \otimes e_2$. Because~\eqref{eq:fourcubes} has coefficients in $\{0, 1\} \subseteq \F_2$, it holds verbatim over \emph{every} field $F$ of characteristic~$2$, establishing $\brank_F(\wedge_3) \le 4$.
+
+On the lower-bound side, Derksen and Makam~\cite{DerksenMakam2019} (Lemma~1.11 and Lemma~1.13) and Krishna and Makam~\cite{KrishnaMakam2021} (\S3.1, Prop.~3.5) noted that in characteristic~$2$ the full $9 \times 9$ Koszul flattening $K_3$ of $\det\nolimits_3 \cong \wedge_3$ drops from rank $9$ to rank $8$ (its unique $3 \times 3$ block dropping from rank $3$ to rank $2$, matching Theorem~\ref{thm:2b} and Corollary~\ref{cor:char2rank}). By Lemma~\ref{lem:rank1factor} (valid over \emph{every} field $F$, including $\charF F = 2$), every rank-$1$ curve in $(F[[t]])^3$ has Mode-A Koszul flattening factoring through $3 - 1 = 2$ functionals over $F[[t]]$, stacking into a $2r \times 9$ matrix $\mathcal{V}$ over $F[[t]]$. Append one constant coordinate-projection row $\ell \in F^9$ not vanishing on the $1$-dimensional kernel $\ker K_3$ (for example, $\ell(v) = v(0, (1, 2))$), forming a $(2r + 1) \times 9$ matrix $\tilde{\mathcal{V}}$ over $F[[t]]$. If $2r < 8$ (equivalently $r \le 3$), then $2r + 1 < 9$, so Lemma~\ref{lem:fpskernel} gives $x \in (F[[t]])^9$ with $x(0) \ne 0$ and $\tilde{\mathcal{V}} x = 0$; then $\mathcal{V} x = 0$ implies $K_3 x(0) = 0$ (hence $x(0) \in \ker K_3$), while $\ell \cdot x(0) = 0$ forces $x(0) = 0$, a contradiction. (Equivalently, every $(2r + 1) \times (2r + 1)$ minor of $t^{-D} K_{\mathrm{FPS}}(S) \in F[[t]]^{9 \times 9}$ vanishes identically, so specializing at $t = 0$ yields $\rank_F(K_3) \le 2r$.) Hence $2r \ge \rank_F(K_3) = 8$, i.e., $r \ge 4$.
+
+\begin{remark}[Attribution and Scope Boundary for $\brank_F(\wedge_3) = 4$ in $\charF F = 2$]
+\label{rem:pullagurla}
+Pullagurla~\cite{Pullagurla2026Char2Det3} (Prop.~1.4, building on Landsberg--Teitler~\cite{LandsbergTeitler2010} \S11 and Liu~\cite{Liu2026FiveRowPermanent}) states and establishes the geometric direct-sum result $\brank_F(\det\nolimits_3^{\oplus k}) = 4k$ over \emph{algebraically closed} fields of characteristic~$2$. Extracting the four-cube identity~\eqref{eq:fourcubes} from that proof—which uses only $\{0, 1\}$-coefficients—and pairing it with the rank-$8$ Koszul bound~\cite{KrishnaMakam2021,DerksenMakam2019} yields the one-block formal-power-series identity
+\[
+\brank_F(\wedge_3) = \brank_F(\det\nolimits_3) = 4 < 5 = \ceil{3^2 / 2} = R_F(\wedge_3)
+\]
+over \emph{arbitrary} fields $F$ of characteristic~$2$, including $\F_2$ itself. Thus the $\charF F \ne 2$ hypothesis in Theorems~\ref{thm:2a} and~\ref{thm:3} is sharp already at $n = 3$. This sharpness check is verified over $\F_2$ in \pathcode{repro/checks.py} (\code{S01}, including an exhaustive enumeration of all $7^3 = 343$ nonzero rank-$1$ tensors over $\F_2$ confirming maximum flattening rank $2$, plus fail-closed rejection of~\eqref{eq:fourcubes} over $\F_3$ and after dropping the fourth cube); it is not mechanized in Lean.
+\end{remark}
+
+\subsection{Open Problems}
+\label{sec:open}
+
+Three concrete problems lie outside the hypotheses proved in our Lean formalization and remain open:
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=4pt]
+  \item \textbf{Exact Algebraic Border Rank in Characteristic $2$ for $n \ge 4$.}
+  Over every field $F$ with $\charF F = 2$, we know $\brank_F(\wedge_2) = 2$ (from \code{wedge\_border\_lb\_two}, which holds in every characteristic) and $\brank_F(\wedge_3) = 4$ (Remark~\ref{rem:pullagurla}). For $n \ge 4$, appending $\binom{n}{3}$ constant coordinate-projection rows (one coordinate $v(x, (y, z))$ per triple block $0 \le x < y < z < n$) to the stacked $r(n - 1) \times N$ matrix $\mathcal{V}$ from Lemma~\ref{lem:rank1factor} shows by Theorem~\ref{thm:2b} and Lemma~\ref{lem:fpskernel} that $r(n - 1) + \binom{n}{3} \ge N = n\binom{n}{2}$, yielding the Koszul lower bound
+  \[
+  \brank_F(\wedge_n) \ge \left\lceil \frac{n\binom{n}{2} - \binom{n}{3}}{n - 1} \right\rceil = \left\lceil \frac{n(n + 1)}{3} \right\rceil.
+  \]
+  On the upper-bound side (desk remark, checked over $\F_2$ for $n = 4, \dots, 8$ in \pathcode{repro/checks.py} \code{S01}, not mechanized in Lean), starting from the $4$-curve degree-$2$ witness~\eqref{eq:fourcubes} at $n = 3$ and inductively stepping from $m$ to $m + 1$ by adding Wu's $m + 1$ denominator-free $\Z[t]$ curves~\cite{Wu2024} (Thm.~5)—namely $t (e_m + t e_i) \otimes (e_m - t e_i) \otimes (e_i \wedge e_m)$ for $0 \le i < m$ plus one shared curve $-t e_m \otimes e_m \otimes \sum_{i=0}^{m-1} (e_i \wedge e_m)$, which remain valid modulo~$2$—produces $\binom{n}{2} + n - 2$ curves of degree~$2$. Hence, for every $n \ge 4$ and $\charF F = 2$,
+  \[
+  \left\lceil \frac{n(n + 1)}{3} \right\rceil \le \brank_F(\wedge_n) \le \binom{n}{2} + n - 2.
+  \]
+  In particular, this narrows the open interval at $n = 4$ from $\{7, 8, 9\}$ to $\{7, 8\}$, and gives $[10, 13]$ at $n = 5$, $[14, 19]$ at $n = 6$, $[19, 26]$ at $n = 7$, and $[24, 34]$ at $n = 8$. Determining the exact value—and whether $\brank_{\F_2}(\wedge_n)$ remains strictly below $\ceil{n^2 / 2}$ for all $n \ge 4$—is an inviting open question.
+
+  \item \textbf{Higher-Order Exterior Products $\wedge^k$ ($k \ge 3$).}
+  Our theorems treat the bilinear ($k = 2$) exterior product $F^n \times F^n \to \Lambda^2(F^n)$. Determining exact border ranks for higher-degree maps $V \otimes \Lambda^r V \to \Lambda^{r+1} V$ ($r \ge 2$) or multilinear maps $V^{\times k} \to \Lambda^k V$ ($k \ge 3$) remains open; over $\C$, Gondi~\cite{Gondi2025} (Remark~6.1.2, Eq.~(6.1.3)) establishes the lower bound $\brank_{\C}(T_{(1^r),(1^{r+1})}) \ge \binom{n}{r+1} \frac{n}{n - r}$ for $r < n - 1$, raising the question of whether an analogous half-split monomial degeneration matches it sharply.
+
+  \item \textbf{Algebraic vs.\ Geometric, Cactus, and Smoothable Border Rank Over Finite Fields.}
+  Over small finite fields (such as $\F_3$), comparing formal-power-series algebraic border rank~\eqref{eq:borderdef} against geometric secant-variety membership, cactus rank, and smoothable rank~\cite{BuczynskiJelisiejew2017,BuczynskaBuczynski2021} for $\wedge_n$ and related $\GL(V)$-invariant tensors remains open.
+\end{enumerate}
+
+\section{Pure-\texorpdfstring{\code{Init}}{Init} Lean~4.37.0 Formalization and Independent Verification}
+\label{sec:verification}
+
+\subsection{Explicit Three-Tier Mechanization Boundary}
+\label{sec:tiers}
+
+To keep the boundary between machine-checked theorems, finite exact computations, and mathematical commentary completely transparent, every claim in this paper sits in one of three explicit tiers:
+
+\begin{description}[leftmargin=1.4em,itemsep=4pt,style=nextline]
+  \item[Tier 1 — Machine-Checked Pure-\code{Init} Lean~4.37.0 (\pathcode{repro/lean/}).]
+  Covers \textbf{100\% of Theorems~\ref{thm:1}, \ref{thm:2a}, \ref{thm:2b}, \ref{thm:3}, and~\ref{thm:4}} for all $n \ge 2$ and every field $F$ satisfying the stated characteristic hypothesis, together with concrete non-vacuity field instances \code{GF2} ($\charF = 2$), \code{GF3} ($\charF = 3$), and \code{QRat} ($\charF = 0$) in \code{WedgeRank.}\allowbreak\code{nonvacuity\_all\_three\_characteristics} and \code{ExactBorderUB.}\allowbreak\code{qrat\_concrete\_separations} ($n = 4, \dots, 8$). The package has zero external dependencies (\code{packages = []} in \pathcode{lake-manifest.json}, no Mathlib), zero \code{sorry}, zero custom \code{axiom}, zero \code{native\_decide}, and zero \code{unsafe} code. All $169/169$ public theorems depend exclusively on the standard Lean~4 kernel axioms $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$.
+  \item[Tier 2 — Zero-Float Exact Python Suite (\pathcode{repro/checks.py}).]
+  Executes strictly with arbitrary-precision integers, \code{Fraction} rationals, and modular residues (enforced by static AST inspection in \code{repro/verify\_all.py}: zero floats and zero true division \code{/}). Independently verifies $10/10$ positive families (\code{P01}--\code{P10}: ordinary rank over $\Z, \F_2, \F_3$ for $n = 2..12$; $C_n K_n = 2 I_N$ and exact ranks of $K_n$ over $\F_3, \F_5, \F_2$ for $n = 2..8$; half-split degeneration over $\Q, \F_3, \F_5$ and degree-$D - 1$ reduction over $\Q$ for $n = 2..14$), $1/1$ characteristic-$2$ sharpness check (\code{S01}: four-cube witness, exhaustive $343$-product flattening bound over $\F_2$, and $n = 4..8$ bounds), $9/9$ mutated-input rejections (\code{N01}--\code{N05}, \code{N07}--\code{N10}), and $1$ unmutated characteristic-$2$ singularity confirmation (\code{N06}), with deterministic output SHA-256 \code{afeab0d1d2f92f51\dots}.
+  \item[Tier 3 — Explicit Desk-Only Remarks (Not Mechanized in Lean).]
+  Four auxiliary items are explicitly outside Lean: (a)~equivalence of $F[[t]]$ algebraic border rank with $\C$ Zariski-closure border rank (Remark~\ref{rem:algvsgeom}); (b)~reading off $\dim_F(\ker K_n) = \binom{n}{3}$ and $\rank_F(K_n) = n\binom{n}{2} - \binom{n}{3}$ by counting from Theorem~\ref{thm:2b}'s coordinatewise characterization (Corollary~\ref{cor:char2rank}, checked for $n = 2..8$ in Tier~2); (c)~lowering the degeneration degree from $D = 2\floor{n/2}$ to $D - 1 = 2\floor{n/2} - 1$ by dividing $c_\alpha(t)_p$ by $t$ (Remark~\ref{rem:degreereduction}, checked for $n = 2..14$ in Tier~2); and (d)~the characteristic-$2$ sharpness witness $\brank_F(\wedge_3) = 4$ and $n \ge 4$ desk bounds (Section~\ref{sec:char2}, checked over $\F_2$ for $n = 3..8$ in Tier~2).
+\end{description}
+
+\subsection{Lean Module Architecture and Axiom Audit}
+\label{sec:leanarch}
+
+The Lean~4.37.0 package (\code{leanprover/lean4:v4.37.0}, commit \code{8ace68f13a4e\dots}) consists of $10$ files ($7$ \pathcode{.lean} modules plus \pathcode{lean-toolchain}, \pathcode{lakefile.toml}, and \pathcode{lake-manifest.json}), totaling $5{,}770$ lines ($5{,}752$ lines of Lean source) and $310{,}295$ bytes ($309{,}982$ bytes of Lean source). Table~\ref{tab:lean} gives the exact file-by-file theorem inventory matching \pathcode{repro/lean/Audit.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete file-by-file inventory of the zero-dependency pure-\code{Init} Lean~4.37.0 package \pathcode{repro/lean/}. All $169/169$ public theorems are audited via \code{\#print axioms} in \pathcode{Audit.lean} (including \code{@[simp] theorem WedgeRank.finSum\_zero} at \pathcode{Field.lean:322}).}
+\label{tab:lean}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{4.40cm}R{0.80cm}R{0.80cm}R{0.95cm}Y@{}}
+\toprule
+File & Lines & Public & Private & Core Definitions \& Mechanized Theorems \\
+\midrule
+{\scriptsize\code{WedgeRank/Field.lean}} & 905 & 100 & 1 & \code{Field}, \code{CharEqTwo}, \code{CharNeTwo}, \code{CharZero}, \code{finSum}, \code{finSum\_zero}, \code{Pair}, \code{choose2}, \code{GF2}, \code{QRat} \\
+{\scriptsize\code{WedgeRank/LinAlg.lean}} & 709 & 11 & 2 & \code{steinitz\_card\_le}, \code{steinitz\_kernel\_reduce}, \code{conjMat}, \code{IsAlt}, \code{isAlt\_conjMat}, \code{exists\_sendToLast} \\
+{\scriptsize\code{WedgeRank/ExactRank.lean}} & 800 & 9 & 6 & \code{altBasis}, \code{wedgeTensor}, \code{HasTensorRank}, \code{alt\_span\_rank\_lb}, \code{wedge\_rank\_upper\_bound\_char\_\{ne,eq\}\_two}, \code{wedge\_exact\_rank\_all\_fields} (Thm.~\ref{thm:1}) \\
+{\scriptsize\code{WedgeRank/KoszulBorderLB.lean}} & 1{,}419 & 33 & 2 & \code{FPS}, \code{fpsInv}, \code{fps\_exists\_nonzero\_kernel}, \code{HasBorderRank}, \code{koszulApply}, \code{koszulInvApply}, \code{koszul\_wedge\_eval}, \code{koszulInv\_comp\_koszul}, \code{koszulFPS\_rank1\_factor}, \code{koszul\_border\_lb\_all\_n} (Thm.~\ref{thm:2a}) \\
+{\scriptsize\code{WedgeRank/ExactBorderUB.lean}} & 1{,}530 & 12 & 21 & \code{hasBorderRank\_of\_weighted}, \code{blockA}, \code{blockB}, \code{halfWt}, \code{border\_curve\_count}, \code{wedge\_border\_ub\_all\_n}, \code{wedge\_exact\_border\_rank\_all\_n} (Thm.~\ref{thm:3}), \code{wedge\_rank\_border\_separation\_all\_n} (Thm.~\ref{thm:4}), \code{qrat\_concrete\_separations} \\
+{\scriptsize\code{WedgeRank.lean}} & 206 & 4 & 0 & \code{GF3}, \code{GF3.charNeTwo}, \code{koszul\_wedge\_char2\_kernel\_iff} (Thm.~\ref{thm:2b}), \code{wedge\_complete\_rank\_and\_border\_rank}, \code{nonvacuity\_all\_three\_characteristics} \\
+{\scriptsize\code{Audit.lean}} & 183 & — & — & $169$ \code{\#print axioms} statements covering $100\%$ of public theorems \\
+\midrule
+\textbf{Total} ($7$ \pathcode{.lean} files) & \textbf{5{,}752} & \textbf{169} & \textbf{32} & Zero Mathlib; \code{packages = []} in \pathcode{lake-manifest.json} ($10$ files, $5{,}770$ lines, $310{,}295$~B) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Across all $169$ public theorems audited in \pathcode{Audit.lean}, the exact kernel axiom distribution is: $63$ theorems depend on \emph{no axioms at all} (including \code{WedgeRank.finSum\_zero} and core field/sum lemmas), $29$ depend only on \code{propext}, $2$ on \code{Quot.sound}, $2$ on $\{\code{Quot.sound}, \code{propext}\}$, $4$ on $\{\code{Classical.choice}, \code{propext}\}$, and $69$ on $\{\code{Classical.choice}, \code{Quot.sound}, \code{propext}\}$. Zero theorems use \code{sorryAx}, custom axioms, \code{Lean.ofReduceBool}, or \code{Lean.trustCompiler}.
+
+\subsection{Dual-ISA \texorpdfstring{\code{leanchecker --fresh}}{leanchecker --fresh}, \texorpdfstring{\code{x86\_64}}{x86\_64}-Only Second Kernel (\texorpdfstring{\code{nanoda}}{nanoda}), and Adversarial Controls}
+\label{sec:runs}
+
+All verification records are stored in \code{repro/lean\_verification\_receipt.json} and \code{repro/source\_edits.json}:
+\begin{enumerate}[label=(\arabic*),nosep,leftmargin=2em]
+  \item \textbf{Dual-ISA Reference Runs (Pre-Edit Archive \code{a8e9739f\dots}).}
+  Before polishing $37$ comment lines across \code{WedgeRank.lean} and the \code{WedgeRank/} modules \code{KoszulBorderLB.lean} and \code{ExactBorderUB.lean}, and adding \code{\#print axioms} for \code{WedgeRank.finSum\_zero} to \code{Audit.lean} (omitted in the initial script because of its leading \code{@[simp]} attribute), the package passed \code{lake --wfail build WedgeRank Audit}, \code{lake env leanchecker -v WedgeRank}, and cold-start \code{lake env leanchecker -v --fresh Audit} on both \code{x86\_64} and \code{aarch64} with byte-identical digest \code{837d268817ec87db\dots} ($168$ theorems in the earlier \code{Audit.lean}). In those reference runs, three of the ten Lean checks (\code{M04}, \code{M05}, \code{M07}) supplied \code{(by decide)} for \code{Field.CharNeTwo GF2}; Lean refused them for lacking a \code{Decidable} instance rather than for characteristic~$2$ (the same text over \code{GF3} was refused identically).
+  \item \textbf{Byte-Identical Export and Independent Rust Type Checker (\code{nanoda}, \code{x86\_64}-only).}
+  On \code{x86\_64} only, \code{local\_run} (\code{verify.py --with-lean}), \code{lake env leanexport Audit} (\code{lean4export 3.1.0}), and the independent Rust type checker \code{nanoda} ran on the $35$-edit intermediate \pathcode{lean/} snapshot (source-sum digest \code{81634cf8\dots}, differing from the final published \code{9e0357db\dots} tree only by two comment lines in \pathcode{KoszulBorderLB.lean} and the added \code{\#print axioms} line in \pathcode{Audit.lean}). Before and after those comment edits, \code{lean4export} produced a byte-identical $384{,}883{,}025$-byte ($7{,}187{,}650$-line) export (SHA-256 \code{f45c5c555a4d22d7\dots}), confirming that zero mathematical declarations changed, and \code{nanoda} (\code{x86\_64}-only) verified all $63{,}316$ declarations (including \code{Init}) with $0$ type errors under $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$. Furthermore, \pathcode{repro/verify\_all.py} deterministically reverses all $37$ comment edits and the \pathcode{Audit.lean} addition in \pathcode{source\_edits.json} in memory to reconstruct the exact reference archive \code{a8e9739f\dots} byte for byte.
+  \item \textbf{Settled Dual-ISA Replay on the Exact Public Folder (\code{caa6dd4a\dots}).}
+  With all $169/169$ public theorems in \pathcode{Audit.lean} and repaired paired texts for \code{M04}, \code{M05}, and \code{M07} (\code{by unfold Field.CharNeTwo; decide}, accepted over \code{GF3} and refuted over \code{GF2}), \code{python3 -I -B verify.py --with-lean} passed end-to-end on read-only copies of the final \code{9e0357db\dots} \pathcode{repro/lean/} tree on both \code{x86\_64} and \code{aarch64} with byte-identical digest \code{caa6dd4a27974fe6\dots} (Table~\ref{tab:runs}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Dual-ISA \code{leanchecker -v --fresh Audit} verification runs and \code{x86\_64}-only second-kernel (\code{nanoda}) check recorded in \pathcode{repro/lean\_verification\_receipt.json}. All timings are single runs on distinct processors.}
+\label{tab:runs}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.55cm}P{1.20cm}P{2.85cm}R{0.85cm}R{0.95cm}R{1.10cm}Y@{}}
+\toprule
+Run & ISA & Processor & Thms & \code{build} & \code{--fresh} & Outcome \& Digest \\
+\midrule
+Exact public folder & \code{x86\_64} & AMD EPYC 7B12 & 169 & 24.6~s & 84.7~s & PASS ($129.5$~s total), \code{caa6dd4a\dots} (final \code{9e0357db\dots}) \\
+Exact public folder & \code{aarch64} & Arm Cortex-A720/X4 & 169 & 24.8~s & 65.1~s & PASS ($120.4$~s total), \code{caa6dd4a\dots} (final \code{9e0357db\dots}) \\
+Pre-edit reference & \code{x86\_64} & AMD EPYC 7B12 & 168 & 28.2~s & 80.8~s & PASS ($126.5$~s total), \code{837d2688\dots} \\
+Pre-edit reference & \code{aarch64} & Arm Cortex-A78/A55 & 168 & 45.8~s & 92.1~s & PASS ($174.4$~s total), \code{837d2688\dots} \\
+Second kernel (\code{nanoda}) & \code{x86\_64} & Intel Xeon E5-1650 v4 & 63{,}316 decls & — & — & $0$ type errors (\code{x86\_64}-only, $35$-edit snapshot \code{81634cf8\dots}); export \code{f45c5c55\dots} ($384.9$~MB) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:controls} details the full taxonomy of fail-closed controls. In particular, we explicitly distinguish the $9$ false mutated Lean statements from \code{M07}: the statement \code{HasBorderRank 4 (wedgeTensor (F := GF2) 4) 8} is actually \emph{true} (witnessed by $8$ explicit curves over $\F_2$ in \pathcode{checks.py} \code{S01}), and Lean's refusal of \code{M07} verifies that Theorem~\ref{thm:3}'s $\charF F \ne 2$ proof cannot be instantiated over $\F_2$. Similarly, \code{N06} mutates no input and serves as an explicit unmutated singularity confirmation for $K_3$ and $K_4$ over $\F_2$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete fail-closed adversarial and singularity control taxonomy in the public reproduction package (\pathcode{repro/}).}
+\label{tab:controls}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.15cm}R{1.05cm}Y@{}}
+\toprule
+Control Suite & Count & Exact Scope and Fail-Closed Verification Mechanism \\
+\midrule
+Lean paired statement changes (\code{M01}--\code{M07}, \code{M10}) & 8/8 & Each text with the right constant/field is accepted by Lean, and the changed text is refused with its exact expected error (\code{M01}--\code{M03}, \code{M06}, \code{M10}: bounds tightened by $1$ or strict gap at $n=3$; \code{M04}, \code{M05}, \code{M07}: accepted on \code{GF3}, refuted on \code{GF2} via \code{unfold Field.CharNeTwo; decide}). Seven are false statements; \code{M07} is a true statement over $\F_2$ whose Theorem~\ref{thm:3} proof is refused. \\
+Lean module source mutations (\code{M08}, \code{M09}) & 2/2 & Flipping the sign of $e_r$ in \code{pPlusB} and replacing $h = 2^{-1}$ by $1$ in \code{pPlusA} inside a copy of \pathcode{ExactBorderUB.lean}; first error verified inside \code{all\_weighted\_eval}. \\
+Python mutated-input rejections (\code{N01}--\code{N05}, \code{N07}--\code{N10}) & 9/9 & Dropping a curve at $n=4, 6$ (\code{N01}--\code{N02}), corrupting $w_1/2 \to w_1$ (\code{N03}), removing the $w_1$ shift in $T_{1,2}$ (\code{N04}), collapsing $\wt(w_1)$ to $1$ (\code{N05}), perturbing one entry of $C_5$ (\code{N07}), dropping one entry of a char-$2$ triple vector (\code{N08}), dropping an ordinary-rank term (\code{N09}), zeroing a $\F_2$ factor (\code{N10}). \\
+Unmutated char-$2$ singularity check (\code{N06}) & 1/1 & Confirms directly on unmutated matrices that $\rank_{\F_2}(K_3) = 8 < 9$ and $\rank_{\F_2}(K_4) = 20 < 24$. \\
+\code{leanchecker} tamper controls (\pathcode{verify.py}) & 2/2 & Refuses (i)~a false theorem \code{HasBorderRank 4 (wedgeTensor 4) 7} planted with \code{debug.skipKernelTC} (which derives \code{False} under standard axioms only), and (ii)~a damaged \pathcode{KoszulBorderLB.olean} with zeroed header bytes. \\
+In-memory damaged copies (\pathcode{verify\_all.py}) & 22/22 & Mutates \pathcode{SHA256SUMS}, \pathcode{expected\_output.json}, \pathcode{checks.py} (injecting float \code{0.5}), Lean files (\code{sorry}, \code{axiom}, missing \code{Audit.lean} entry, dependency), \pathcode{README.md}, \pathcode{source\_edits.json}, \pathcode{lean\_mutants.json}, and the receipt; all $22$ refused for the exact intended reason. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Offline Reproduction Protocol}
+\label{sec:repro}
+
+The accompanying reproduction directory \pathcode{repro/} contains $20$ files ($19$ hashed in \pathcode{repro/SHA256SUMS} plus \pathcode{SHA256SUMS} itself, $452{,}456$ bytes total; \pathcode{SHA256SUMS} SHA-256 \code{f2acd5cc43b1f9b7\dots}). All checks run strictly offline without writing into \pathcode{repro/} (working on read-only copies) using Python~3.12+ standard library only, plus Lean~4.37.0 for kernel replay:
+\begin{verbatim}
+python3 -I -B repro/verify_all.py
+python3 -I -B repro/checks.py
+python3 -I -B repro/verify.py --with-lean
+python3 -I -B repro/verify.py --with-lean --toolchain /path/to/lean-4.37.0-linux
+\end{verbatim}
+The fast offline check \code{verify\_all.py} completes in roughly $1$~second. Full kernel replay via \code{verify.py --with-lean} builds the Lean package with \code{lake --wfail build}, checks all $169/169$ axioms, runs \code{lake env leanchecker -v --fresh Audit}, tests both \code{leanchecker} tamper controls, and runs all $10$ paired/source Lean mutants; it requires up to $2.5$~GB RAM and $2$--$4$~minutes on an idle machine.
+
+\section{Concluding Remarks and Compounding Leverage}
+\label{sec:conclusion}
+
+We have determined the exact algebraic border rank $\brank_F(\wedge_n) = \ceil{n^2 / 2} = \floor{(n^2 + 1) / 2}$ and exact linear rank--border-rank separation $R_F(\wedge_n) - \brank_F(\wedge_n) = \floor{n / 2} - 1$ of the canonical exterior product tensor $\wedge_n$ for every $n \ge 2$ and every field $F$ of characteristic $\ne 2$, characterized the exact characteristic-$2$ kernel of the Mode-A Koszul flattening $K_n$ for all $n$, and formalized all five theorems end-to-end in zero-dependency pure-\code{Init} Lean~4.37.0.
+
+Beyond closing the open border-rank intervals for $\wedge_n$ ($n \ge 6$) and lifting the theory from $\C$ to every field of characteristic $\ne 2$, two proof mechanisms in \code{WedgeRank} carry direct compounding leverage for neighboring structured tensors:
+\begin{enumerate}[label=(\arabic*),nosep,leftmargin=2em]
+  \item \textbf{Monomial weight reduction with half-split shifts} (\code{hasBorderRank\_of\_weighted} + the $6$-term identity~\eqref{eq:sixterm}) collapses formal-power-series degenerations over arbitrary fields of characteristic $\ne 2$ to finite constant-field weighted identities with denominators dividing $2$ and linear degree, providing a clean template for skew-symmetric, Clifford, and Lie-algebra structure tensors.
+  \item \textbf{Explicit block-diagonal integer Koszul left inverses} ($C_n K_n = c I_N$) paired with the elementary $F[[t]]$ DVR right-kernel theorem (\code{fps\_exists\_nonzero\_kernel}) turn injective flattenings into characteristic-aware border-rank lower bounds without representation theory, automatically isolating the exact prime divisors of $c$ where characteristic-dependent rank drops occur.
+\end{enumerate}
+
+\FloatBarrier
+{\small\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
