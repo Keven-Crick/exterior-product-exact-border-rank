@@ -5,7 +5,7 @@ Version 2.0 (see LICENSE).
 
 This folder belongs to the paper *Exact Border Rank of the Exterior Product Tensor wedge_n Over Every Field of
 Characteristic Not 2: ceil(n^2/2), Characteristic-2 Koszul Kernel, and Linear Rank Separation* (Keven Crick, version
-1.0.0). It holds a Lean 4 package, exact checks in Python and two offline runners. No check needs the network, and the
+1.0.1). It holds a Lean 4 package, exact checks in Python and two offline runners. No check needs the network, and the
 mathematics uses no floating-point number.
 
 ## The results
@@ -205,18 +205,22 @@ The complete check of exactly this folder, `verify.py --with-lean` (all 169/169 
 
 * **Formalization.** Theorem 1 was proved by Liu (2026, Theorem 6.1) and Arab (2026, Theorem 2), after Ye and Lim
   (2018), Krishna and Makam (2021, for n = 3) and the algorithm in Fawzi et al. (2022). New here is the proof in Lean.
-* **Rediscovery + Extension.** Theorem 2a is due to Wu (2024, Corollary 1) over C, recovered by another route for n >= 3
-  by Gondi (2025, Remark 6.1.2), using representation theory (with the n = 3 case over every field of characteristic not 2
-  already proved by Derksen and Makam, 2019, arXiv:1709.06131v1, Lemma 1.11). Here it holds for all n >= 2 and every
-  field of characteristic not 2, by the explicit matrix C_n. For Theorem 3, n = 2 is elementary; n = 3 was already proved
-  over every field of characteristic not 2 by Derksen and Makam (2019, Lemma 1.11 and Corollary 1.12; Wu, Section 5.2,
-  also gives a denominator-free curve for T_3); and n = 4, 5 are in Wu over C (Propositions 5 and 6, Corollary 2, with a
-  curve of Conner for n = 4 and earlier results of Strassen and of Conner, Gesmundo, Landsberg and Ventura). Here all
-  cases hold for every field of characteristic not 2 with denominators dividing 2.
-* **Original Discovery.** Theorem 2b for general n (for n = 3 Derksen and Makam, Lemma 1.11, and Krishna and Makam,
-  Section 3.1, found that the rank drops from 9 to 8),
-  Theorem 3 for n >= 6, which closes the intervals in the table, and Theorem 4. No counterpart was found in a search dated
-  28 December 2026 in arXiv, Crossref, OpenAlex, Zenodo, Hexagon and GitHub. MathSciNet, zbMATH, closed archives and
+* **Rediscovery + Extension + Formalization.** Theorem 2a is due to Wu (2024, Corollary 1) over C, recovered for n >= 3
+  by Gondi (2025, Remark 6.1.2), with n = 3 over every field of characteristic not 2 proved by Derksen and Makam (2019,
+  Lemma 1.11); furthermore, M. Drake Stapleton (15 December 2026, doi:10.5281/zenodo.25219672, Concept 25219671, Theorem 1)
+  computed the exact integral Smith normal form of the signed-Hodge Landsberg-Ottaviani Koszul flattening of det_n at all
+  splits (r, s) with r + s = n - 1, which at (r, s) = (1, n - 2) (isomorphic via Hodge duality to wedge_n) already yields
+  both full rank in characteristic not 2 (Theorem 2a) and characteristic-2 nullity C(n, 3) / rank n*C(n, 2) - C(n, 3)
+  (Theorem 2b's counting corollary, extending Derksen and Makam Lemma 1.11 and Krishna and Makam Section 3.1 at n = 3).
+  Here Theorems 2a and 2b add the explicit integer left inverse C_n K_n = 2 I_N, a formal F[[t]] DVR right-kernel proof
+  over arbitrary finite fields, the explicit coordinatewise characterization and triple-indicator basis of ker K_n in
+  characteristic 2, and the pure-Init Lean 4.37.0 formalization (Stapleton reports Lean 4 not run). For Theorem 3, n = 2
+  is elementary; n = 3 is in Derksen and Makam (2019, Lemma 1.11 and Corollary 1.12); and n = 4, 5 are in Wu over C
+  (Propositions 5 and 6, Corollary 2, with a curve of Conner for n = 4 and earlier results of Strassen and of Conner,
+  Gesmundo, Landsberg and Ventura). Here all cases hold for every field of characteristic not 2 with denominators dividing 2.
+* **Original Discovery.** Theorem 3 for n >= 6 (closing the open intervals in the table via a closed-form Z[1/2][t]
+  half-split degeneration) and Theorem 4 (exact linear gap floor(n/2) - 1). No counterpart was found in a search updated
+  29 December 2026 in arXiv, Crossref, OpenAlex, Zenodo, Hexagon and GitHub. MathSciNet, zbMATH, closed archives and
   private repositories were not searched exhaustively. No claim of priority is made.
 * **Independent Verification.** Two instruction sets, two type checkers, exact checks in Python that were written from the
   definitions, and changes that have to be refused.

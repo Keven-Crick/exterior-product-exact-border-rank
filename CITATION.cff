@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this manuscript, its pure-Init Lean 4.37.0 formalization, or its exact zero-float verification suite, please cite it as below together with the foundational prior art listed under references, especially Derek Wu (arXiv:2405.05895v1) and Suhas Vadan Gondi (arXiv:2508.17845v2) for complex Koszul border-rank lower bounds, Harm Derksen and Visu Makam (2019, arXiv:1709.06131v1) for arbitrary-char-not-2 n = 3 border rank, Yilin Liu (hexagon:2611.01113v1) and Mohammad Arab (doi:10.5281/zenodo.24876544) for exact ordinary tensor rank, and Krishna-Makam (2021) and Pullagurla (doi:10.5281/zenodo.25594955) for characteristic-2 sharpness at n = 3."
+message: "If you use this manuscript, its pure-Init Lean 4.37.0 formalization, or its exact zero-float verification suite, please cite it as below together with the foundational prior art listed under references, especially M. Drake Stapleton (doi:10.5281/zenodo.25219672, Theorem 1), Derek Wu (arXiv:2405.05895v1) and Suhas Vadan Gondi (arXiv:2508.17845v2) for complex Koszul border-rank lower bounds, Harm Derksen and Visu Makam (2019, arXiv:1709.06131v1) for arbitrary-char-not-2 n = 3 border rank, Yilin Liu (hexagon:2611.01113v1) and Mohammad Arab (doi:10.5281/zenodo.24876544) for exact ordinary tensor rank, and Krishna-Makam (2021) and Pullagurla (doi:10.5281/zenodo.25594955) for characteristic-2 sharpness at n = 3."
 type: software
 title: "Exact Border Rank of the Exterior Product Tensor wedge_n Over Every Field of Characteristic Not 2: ceil(n^2/2), Characteristic-2 Koszul Kernel, and Linear Rank Separation"
-version: 1.0.0
-date-released: "2026-12-28"
-doi: "10.5281/zenodo.25728690"
+version: 1.0.1
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25737912"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/exterior-product-exact-border-rank"
 authors:
@@ -192,3 +192,10 @@ references:
     end: 635
     year: 2021
     doi: "10.1007/978-3-030-79876-5_37"
+  - type: article
+    title: "Unified All-n, All-Split SL_n Koszul-Schur Integral Smith Normal Form, All-m I_Bool-SPD Separation, and Codimension-3 Z-Parity Syzygy Hierarchy on HC_6"
+    authors:
+      - family-names: "Stapleton"
+        given-names: "M. Drake"
+    year: 2026
+    doi: "10.5281/zenodo.25219672"
